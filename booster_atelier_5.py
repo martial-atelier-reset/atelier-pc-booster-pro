@@ -8,9 +8,11 @@ import sys
 import threading
 import time
 import string
+import io
 import json
 from datetime import datetime, timedelta
 import customtkinter as ctk
+import tkinter as tk
 from tkinter import messagebox, filedialog
 from tkinter import font as tkfont
 from PIL import Image, ImageTk
@@ -278,8 +280,8 @@ def charger_config_contact():
 # --- DICTIONNAIRE DE TRADUCTION COMPLET (FR / EN) ---
 TRADUCTIONS = {
     "fr": {
-        "app_title": "Atelier PC Booster Pro v5.1.0",
-        "header_title": "⚡ OPTIMISATION, MAINTENANCE & RÉCUPÉRATION ATELIER (V5.1.0)",
+        "app_title": "Atelier PC Booster Pro v5.2.0",
+        "header_title": "⚡ OPTIMISATION, MAINTENANCE & RÉCUPÉRATION ATELIER (V5.2.0)",
         "btn_notice": "📖 Notice & Aide",
         "btn_contact": "💬 Contact & Feedback",
         "btn_contact_tt": "Cliquez ici pour envoyer vos retours d'expérience et suggestions par e-mail.",
@@ -316,7 +318,7 @@ TRADUCTIONS = {
         "task_dns_tt": "Vide le cache de résolution DNS local pour résoudre\nles problèmes d'accès aux sites web.",
         "btn_run_maintenance": "🚀 Lancer la Maintenance",
         "log_header": "📜 Journal d'exécution :",
-        "log_start_ready": "Système v5.1.0 prêt.",
+        "log_start_ready": "Système v5.2.0 prêt.",
 
         "btn_scan_sys": "🔍 Analyser le Matériel & Composants",
         "btn_hw_report": "📄 Exporter Rapport Matériel HTML",
@@ -372,7 +374,7 @@ TRADUCTIONS = {
         "rec_step2_title": "🔑 Étape 2 : Sécurité & Mots de Passe (Comptes Locaux Windows)",
         "rec_btn_reset_pwd": "🔓 Vider / Réinitialiser le mot de passe (Compte Local)",
 
-        "safemode_title": "🛟 Gestion du Mode Sans Échec (Safe Boot)",
+        "safemode_title": "🛡 Gestion du Mode Sans Échec (Safe Boot)",
         "btn_cancel_safemode": "❌ Annuler Mode Sans Échec",
         "btn_cancel_safemode_tt": "Supprime la configuration du mode sans échec au démarrage.",
         "btn_set_safemode": "🔄 Redémarrer en Mode Sans Échec",
@@ -407,8 +409,8 @@ TRADUCTIONS = {
         "dns_google": "Google Public DNS",
     },
     "en": {
-        "app_title": "Atelier PC Booster Pro v5.1.0",
-        "header_title": "⚡ WORKSHOP OPTIMIZATION, MAINTENANCE & RECOVERY (V5.1.0)",
+        "app_title": "Atelier PC Booster Pro v5.2.0",
+        "header_title": "⚡ WORKSHOP OPTIMIZATION, MAINTENANCE & RECOVERY (V5.2.0)",
         "btn_notice": "📖 Manual & Help",
         "btn_contact": "💬 Contact & Feedback",
         "btn_contact_tt": "Click here to send your feedback and suggestions via email.",
@@ -445,7 +447,7 @@ TRADUCTIONS = {
         "task_dns_tt": "Flushes the local DNS resolution cache to resolve\nwebsite connectivity issues.",
         "btn_run_maintenance": "🚀 Run Maintenance",
         "log_header": "📜 Execution Log:",
-        "log_start_ready": "System v5.1.0 ready.",
+        "log_start_ready": "System v5.2.0 ready.",
 
         "btn_scan_sys": "🔍 Scan Hardware & Components",
         "btn_hw_report": "📄 Export Hardware HTML Report",
@@ -501,7 +503,7 @@ TRADUCTIONS = {
         "rec_step2_title": "🔑 Step 2: Security Management & Passwords (Windows Local Accounts)",
         "rec_btn_reset_pwd": "🔓 Clear / Reset Password (Local Account)",
 
-        "safemode_title": "🛟 Safe Mode Management (Safe Boot)",
+        "safemode_title": "🛡 Safe Mode Management (Safe Boot)",
         "btn_cancel_safemode": "❌ Cancel Safe Mode",
         "btn_cancel_safemode_tt": "Removes Safe Mode startup configuration.",
         "btn_set_safemode": "🔄 Reboot into Safe Mode",
@@ -536,8 +538,8 @@ TRADUCTIONS = {
         "dns_google": "Google Public DNS",
     },
     "de": {
-        "app_title": "Atelier PC Booster Pro v5.1.0",
-        "header_title": "⚡ WERKSTATT: OPTIMIERUNG, WARTUNG & DATENRETTUNG (V5.1.0)",
+        "app_title": "Atelier PC Booster Pro v5.2.0",
+        "header_title": "⚡ WERKSTATT: OPTIMIERUNG, WARTUNG & DATENRETTUNG (V5.2.0)",
         "btn_notice": "📖 Handbuch & Hilfe",
         "btn_contact": "💬 Kontakt & Feedback",
         "btn_contact_tt": "Klicken Sie hier, um Ihre Erfahrungen und Vorschläge per E-Mail zu senden.",
@@ -574,7 +576,7 @@ TRADUCTIONS = {
         "task_dns_tt": "Leert den lokalen DNS-Auflösungscache, um Probleme\nbeim Zugriff auf Websites zu beheben.",
         "btn_run_maintenance": "🚀 Wartung starten",
         "log_header": "📜 Ausführungsprotokoll:",
-        "log_start_ready": "System v5.1.0 bereit.",
+        "log_start_ready": "System v5.2.0 bereit.",
 
         "btn_scan_sys": "🔍 Hardware & Komponenten analysieren",
         "btn_hw_report": "📄 Hardwarebericht exportieren",
@@ -630,7 +632,7 @@ TRADUCTIONS = {
         "rec_step2_title": "🔑 Schritt 2: Sicherheit & Kennwörter (Lokale Windows-Konten)",
         "rec_btn_reset_pwd": "🔓 Kennwort löschen / zurücksetzen (Lokales Konto)",
 
-        "safemode_title": "🛟 Abgesicherter Modus (Safe Boot)",
+        "safemode_title": "🛡 Abgesicherter Modus (Safe Boot)",
         "btn_cancel_safemode": "❌ Abgesicherten Modus abbrechen",
         "btn_cancel_safemode_tt": "Entfernt die Konfiguration des abgesicherten Modus beim Start.",
         "btn_set_safemode": "🔄 Im abgesicherten Modus neu starten",
@@ -665,8 +667,8 @@ TRADUCTIONS = {
         "dns_google": "Google Public DNS",
     },
     "es": {
-        "app_title": "Atelier PC Booster Pro v5.1.0",
-        "header_title": "⚡ TALLER: OPTIMIZACIÓN, MANTENIMIENTO Y RECUPERACIÓN DE DATOS (V5.1.0)",
+        "app_title": "Atelier PC Booster Pro v5.2.0",
+        "header_title": "⚡ TALLER: OPTIMIZACIÓN, MANTENIMIENTO Y RECUPERACIÓN DE DATOS (V5.2.0)",
         "btn_notice": "📖 Manual y Ayuda",
         "btn_contact": "💬 Contacto y Opiniones",
         "btn_contact_tt": "Haga clic aquí para enviar por correo sus comentarios y sugerencias.",
@@ -703,7 +705,7 @@ TRADUCTIONS = {
         "task_dns_tt": "Vacía la caché local de resolución DNS para solucionar los problemas\nde acceso a sitios web.",
         "btn_run_maintenance": "🚀 Iniciar mantenimiento",
         "log_header": "📜 Registro de ejecución:",
-        "log_start_ready": "Sistema v5.1.0 listo.",
+        "log_start_ready": "Sistema v5.2.0 listo.",
 
         "btn_scan_sys": "🔍 Analizar hardware y componentes",
         "btn_hw_report": "📄 Exportar informe de hardware en HTML",
@@ -759,7 +761,7 @@ TRADUCTIONS = {
         "rec_step2_title": "🔑 Paso 2: Seguridad y contraseñas (cuentas locales de Windows)",
         "rec_btn_reset_pwd": "🔓 Borrar / restablecer contraseña (cuenta local)",
 
-        "safemode_title": "🛟 Gestión del modo seguro (Safe Boot)",
+        "safemode_title": "🛡 Gestión del modo seguro (Safe Boot)",
         "btn_cancel_safemode": "❌ Cancelar el modo seguro",
         "btn_cancel_safemode_tt": "Elimina la configuración de modo seguro al arrancar.",
         "btn_set_safemode": "🔄 Reiniciar en modo seguro",
@@ -794,8 +796,8 @@ TRADUCTIONS = {
         "dns_google": "Google Public DNS",
     },
     "it": {
-        "app_title": "Atelier PC Booster Pro v5.1.0",
-        "header_title": "⚡ LABORATORIO: OTTIMIZZAZIONE, MANUTENZIONE E RECUPERO DATI (V5.1.0)",
+        "app_title": "Atelier PC Booster Pro v5.2.0",
+        "header_title": "⚡ LABORATORIO: OTTIMIZZAZIONE, MANUTENZIONE E RECUPERO DATI (V5.2.0)",
         "btn_notice": "📖 Manuale e Guida",
         "btn_contact": "💬 Contatti e Feedback",
         "btn_contact_tt": "Fai clic qui per inviare per e-mail le tue impressioni e i tuoi suggerimenti.",
@@ -832,7 +834,7 @@ TRADUCTIONS = {
         "task_dns_tt": "Svuota la cache locale di risoluzione DNS per risolvere i problemi\ndi accesso ai siti web.",
         "btn_run_maintenance": "🚀 Avvia manutenzione",
         "log_header": "📜 Registro di esecuzione:",
-        "log_start_ready": "Sistema v5.1.0 pronto.",
+        "log_start_ready": "Sistema v5.2.0 pronto.",
 
         "btn_scan_sys": "🔍 Analizza hardware e componenti",
         "btn_hw_report": "📄 Esporta report hardware in HTML",
@@ -888,7 +890,7 @@ TRADUCTIONS = {
         "rec_step2_title": "🔑 Passo 2: Sicurezza e password (account locali di Windows)",
         "rec_btn_reset_pwd": "🔓 Cancella / reimposta password (account locale)",
 
-        "safemode_title": "🛟 Gestione della modalità provvisoria (Safe Boot)",
+        "safemode_title": "🛡 Gestione della modalità provvisoria (Safe Boot)",
         "btn_cancel_safemode": "❌ Annulla modalità provvisoria",
         "btn_cancel_safemode_tt": "Rimuove la configurazione della modalità provvisoria all'avvio.",
         "btn_set_safemode": "🔄 Riavvia in modalità provvisoria",
@@ -995,12 +997,21 @@ def degrade_titre_notice(largeur, hauteur=58):
     return img
 
 
+NOTICE_SIMPLE = {
+    'fr': "🙂 Le mode Simple : bilan, maintenance en 1 clic et guide\n════════════════════════════════════════════════════════════════════════════\n\n1. À quoi sert le mode Simple ?\n\nDepuis la version 5.2.0, le logiciel s'ouvre sur le mode Simple : un seul écran, pensé pour tout le monde, même pour quelqu'un qui n'a jamais réparé un PC. Il fait le point sur l'ordinateur, propose un entretien en un clic et, si un problème demande un outil plus puissant, guide l'utilisateur pas à pas.\n\n  • La bascule « 🙂 Simple / 🛠 Atelier », en haut à côté du drapeau, passe d'un mode à l'autre à tout moment.\n  • Le mode Atelier, ce sont les 9 onglets décrits dans la suite de cette notice, sans aucun changement.\n  • Au survol d'une option ou d'un bouton, son explication s'affiche dans le cadre d'aide sous le gros bouton vert.\n\n------------------------------------------------------------------------------------\n\n2. Le bilan automatique (lecture seule)\n\nDès l'ouverture, le logiciel analyse le PC sans rien modifier. Chaque ligne reçoit un feu de couleur : vert = tout va bien, orange = à surveiller, rouge = à traiter, gris = information non disponible.\n\n  • Fichiers inutiles : temporaires du compte, temporaires de Windows et cache des navigateurs. Au survol de la ligne, le détail s'affiche (ex. « Cache Chrome : 2,4 Go »).\n  • Espace libre sur le disque de Windows : orange sous 20 %, rouge sous 10 %.\n  • Santé des disques : état signalé par Windows, usure des SSD, erreurs de lecture et alertes S.M.A.R.T.\n  • Mises à jour Windows en attente, et redémarrage nécessaire pour les terminer.\n  • Programmes lancés au démarrage du PC : orange au-delà de 15.\n  • Fichiers de Windows : contrôle rapide en lecture seule (DISM /CheckHealth), quelques secondes seulement.\n\nLe bouton « 🔄 Relancer le bilan » refait l'analyse à tout moment. Sur une ligne orange ou rouge, un bouton propose la suite : « Me guider », « Faire de la place »…\n\n------------------------------------------------------------------------------------\n\n3. Le bouton « Nettoyer et réparer mon PC »\n\nUn seul clic enchaîne des actions sans risque, déjà éprouvées dans l'onglet Optimisation. Une barre de progression montre chaque étape :\n\n  1. Création d'un point de restauration (retour en arrière toujours possible).\n  2. Suppression des fichiers temporaires du compte et de Windows.\n  3. Vidage du cache des navigateurs (option cochée par défaut).\n  4. Cookies et corbeille : seulement si ces options sont cochées. Un navigateur ouvert garde ses cookies.\n  5. Nettoyage des anciennes mises à jour Windows (DISM) : une fenêtre noire s'ouvre, c'est normal.\n  6. Vidage du cache DNS, puis nouveau bilan pour voir les feux changer.\n\n  💡 Jamais touchés : documents, photos, mots de passe, programmes installés. Le dossier Prefetch n'est pas vidé, pour ne pas ralentir les démarrages suivants. Si le disque de Windows est en danger, le bouton devient orange « 🛡 Sauvegarder mes fichiers d'abord » : nettoyer un disque mourant peut l'achever.\n\n------------------------------------------------------------------------------------\n\n4. Le compte-rendu et le journal technique\n\n  • 📄 Compte-rendu : après le nettoyage, une page « avant / après » à enregistrer ou imprimer (place libérée, état des disques, détail des fichiers supprimés). Elle est rangée dans C:\\Rapport_HDD\\Rapports_Clients.\n  • 🧾 Journal technique : tout ce que fait le logiciel, et les erreurs imprévues, est noté dans C:\\Rapport_HDD\\journal_technique.log. En cas de souci, joignez ce fichier à votre message via « Contact & Feedback ».\n\n------------------------------------------------------------------------------------\n\n5. Le guide pas à pas\n\nQuand un problème demande un outil du mode Atelier, le bouton « Me guider » emmène l'utilisateur au bon endroit et l'accompagne jusqu'au bout :\n\n  • un bandeau jaune « 🧭 Mode guidé — étape 2/4 » s'affiche, avec « ✖ Quitter le guide » ;\n  • seul le bouton à utiliser clignote, avec une bulle d'aide juste à côté ;\n  • l'étape suivante arrive toute seule dès qu'on clique sur le bon bouton ;\n  • à la fin, retour automatique au mode Simple et nouveau bilan.\n\nTrois parcours sont prévus :\n\n  • Windows abîmé : le profil « Approfondi » (SFC + DISM) est choisi, puis le guide attend la fin de la réparation.\n  • Démarrage chargé : Autoruns se télécharge et s'ouvre, recentré sur le logiciel ; l'aide reste au premier plan 14 secondes, puis explique quoi décocher (ligne jaune = programme disparu, ligne rose = éditeur non vérifié).\n  • Disque en danger : sauvegarde des dossiers essentiels sur un disque externe. Le guide refuse une destination située sur le même disque physique ou trop petite, copie les photos et documents en premier, vérifie la copie puis donne des conseils.\n\n  💡 Démonstration : un clic droit sur le titre « 🩺 Bilan de votre PC » lance n'importe quel guide, même sans problème réel. Pratique pour montrer le logiciel à un client.\n\n------------------------------------------------------------------------------------\n\n6. Partager l'appli et les mises à jour\n\n  • 📤 Partager l'appli (sous la bascule) : QR code vers la page du projet, partage Facebook, WhatsApp, X, LinkedIn ou e-mail, « Copier le lien » et « Enregistrer le QR code » en grand format, prêt à imprimer.\n  • ⬆ Mise à jour : quand une nouvelle version est publiée, une fenêtre affiche ses nouveautés au démarrage. « Ne plus me le rappeler pour cette version » la fait taire ; le bouton orange de l'en-tête permet de la rouvrir.\n\n",
+    'en': "🙂 Simple mode: check-up, one-click maintenance and guide\n════════════════════════════════════════════════════════════════════════════\n\n1. What is Simple mode for?\n\nSince version 5.2.0, the software opens in Simple mode: a single screen designed for everyone, even someone who has never repaired a PC. It checks the computer, offers one-click maintenance and, when a problem needs a more powerful tool, guides the user step by step.\n\n  • The “🙂 Simple / 🛠 Workshop” switch, at the top next to the flag, changes mode at any time.\n  • Workshop mode is the 9 tabs described in the rest of this manual, unchanged.\n  • When you hover over an option or a button, its explanation appears in the help box below the big green button.\n\n------------------------------------------------------------------------------------\n\n2. The automatic check-up (read-only)\n\nAs soon as it opens, the software analyses the PC without changing anything. Each line gets a coloured light: green = all good, orange = keep an eye on it, red = needs attention, grey = information not available.\n\n  • Unneeded files: account temporary files, Windows temporary files and browser cache. Hover over the line to see the breakdown (e.g. “Chrome cache: 2.4 GB”).\n  • Free space on the Windows drive: orange below 20%, red below 10%.\n  • Drive health: status reported by Windows, SSD wear, read errors and S.M.A.R.T. alerts.\n  • Pending Windows updates, and any restart needed to finish them.\n  • Programs launched at PC startup: orange above 15.\n  • Windows files: quick read-only check (DISM /CheckHealth), only a few seconds.\n\nThe “🔄 Run check-up again” button repeats the analysis at any time. On an orange or red line, a button offers the next step: “Guide me”, “Free up space”…\n\n------------------------------------------------------------------------------------\n\n3. The “Clean and fix my PC” button\n\nA single click chains safe actions, already proven in the Optimization tab. A progress bar shows each step:\n\n  1. Creation of a restore point (you can always go back).\n  2. Removal of the account's and Windows' temporary files.\n  3. Clearing of the browser cache (option ticked by default).\n  4. Cookies and recycle bin: only if those options are ticked. An open browser keeps its cookies.\n  5. Cleanup of old Windows updates (DISM): a black window opens, that's normal.\n  6. DNS cache flush, then a new check-up to see the lights change.\n\n  💡 Never touched: documents, photos, passwords, installed programs. The Prefetch folder is not emptied, so the next startups are not slowed down. If the Windows drive is at risk, the button turns orange, “🛡 Back up my files first”: cleaning a dying drive can finish it off.\n\n------------------------------------------------------------------------------------\n\n4. The report and the technical log\n\n  • 📄 Report: after cleaning, a “before / after” page to save or print (space freed, drive status, breakdown of the deleted files). It is stored in C:\\Rapport_HDD\\Rapports_Clients.\n  • 🧾 Technical log: everything the software does, and any unexpected error, is written to C:\\Rapport_HDD\\journal_technique.log. If something goes wrong, attach this file to your message via “Contact & Feedback”.\n\n------------------------------------------------------------------------------------\n\n5. The step-by-step guide\n\nWhen a problem needs a Workshop tool, the “Guide me” button takes the user to the right place and stays with them until the end:\n\n  • a yellow banner, “🧭 Guided mode — step 2/4”, appears with “✖ Exit the guide”;\n  • only the button to use flashes, with a help bubble right next to it;\n  • the next step comes by itself as soon as the right button is clicked;\n  • at the end, automatic return to Simple mode and a new check-up.\n\nThree paths are available:\n\n  • Damaged Windows: the “Thorough” profile (SFC + DISM) is selected, then the guide waits for the repair to finish.\n  • Busy startup: Autoruns downloads and opens, centred on the software; the help stays in front for 14 seconds, then explains what to untick (yellow line = program gone, pink line = unverified publisher).\n  • Drive at risk: backup of the essential folders to an external drive. The guide refuses a destination on the same physical disk or too small, copies photos and documents first, checks the copy, then gives advice.\n\n  💡 Demo: right-click the “🩺 Your PC check-up” title to start any guide, even without a real problem. Handy for showing the software to a customer.\n\n------------------------------------------------------------------------------------\n\n6. Sharing the app and updates\n\n  • 📤 Share the app (below the switch): QR code to the project page, sharing on Facebook, WhatsApp, X, LinkedIn or by e-mail, “Copy the link” and “Save the QR code” in large format, ready to print.\n  • ⬆ Update: when a new version is published, a window shows what's new at startup. “Don't remind me about this version” silences it; the orange button in the header reopens it.\n\n",
+    'de': '🙂 Der einfache Modus: Check-up, Wartung mit einem Klick und Anleitung\n════════════════════════════════════════════════════════════════════════════\n\n1. Wofür ist der einfache Modus gut?\n\nSeit Version 5.2.0 startet die Software im einfachen Modus: ein einziger Bildschirm für alle, auch für jemanden, der noch nie einen PC repariert hat. Er prüft den Computer, bietet eine Wartung mit einem Klick und führt Schritt für Schritt, wenn ein Problem ein stärkeres Werkzeug braucht.\n\n  • Der Umschalter „🙂 Einfach / 🛠 Werkstatt“ oben neben der Flagge wechselt jederzeit den Modus.\n  • Der Werkstatt-Modus sind die 9 Tabs, die im weiteren Handbuch beschrieben sind, unverändert.\n  • Fährt man mit der Maus über eine Option oder Schaltfläche, erscheint ihre Erklärung im Hilfefeld unter der großen grünen Schaltfläche.\n\n------------------------------------------------------------------------------------\n\n2. Der automatische Check-up (nur lesend)\n\nGleich beim Start analysiert die Software den PC, ohne etwas zu ändern. Jede Zeile erhält eine Ampelfarbe: grün = alles in Ordnung, orange = im Auge behalten, rot = handeln, grau = Information nicht verfügbar.\n\n  • Unnötige Dateien: temporäre Dateien des Kontos und von Windows sowie Browser-Cache. Beim Überfahren der Zeile erscheint die Aufschlüsselung (z. B. „Chrome-Cache: 2,4 GB“).\n  • Freier Speicher auf dem Windows-Laufwerk: orange unter 20 %, rot unter 10 %.\n  • Zustand der Laufwerke: von Windows gemeldeter Status, SSD-Verschleiß, Lesefehler und S.M.A.R.T.-Warnungen.\n  • Ausstehende Windows-Updates und ein eventuell nötiger Neustart.\n  • Programme, die mit dem PC starten: orange ab mehr als 15.\n  • Windows-Dateien: schnelle Prüfung nur lesend (DISM /CheckHealth), nur wenige Sekunden.\n\nDie Schaltfläche „🔄 Check-up wiederholen“ wiederholt die Analyse jederzeit. Bei einer orangen oder roten Zeile schlägt eine Schaltfläche den nächsten Schritt vor: „Mich führen“, „Platz schaffen“…\n\n------------------------------------------------------------------------------------\n\n3. Die Schaltfläche „Meinen PC reinigen und reparieren“\n\nEin einziger Klick verkettet ungefährliche Aktionen, die sich im Tab Optimierung bereits bewährt haben. Ein Fortschrittsbalken zeigt jeden Schritt:\n\n  1. Erstellung eines Wiederherstellungspunkts (ein Zurück ist immer möglich).\n  2. Löschen der temporären Dateien des Kontos und von Windows.\n  3. Leeren des Browser-Caches (Option standardmäßig angehakt).\n  4. Cookies und Papierkorb: nur wenn diese Optionen angehakt sind. Ein geöffneter Browser behält seine Cookies.\n  5. Bereinigung alter Windows-Updates (DISM): ein schwarzes Fenster öffnet sich, das ist normal.\n  6. Leeren des DNS-Caches, dann ein neuer Check-up, um die Ampeln wechseln zu sehen.\n\n  💡 Nie angetastet: Dokumente, Fotos, Passwörter, installierte Programme. Der Prefetch-Ordner wird nicht geleert, damit die nächsten Starts nicht langsamer werden. Ist das Windows-Laufwerk gefährdet, wird die Schaltfläche orange, „🛡 Zuerst meine Dateien sichern“: eine sterbende Festplatte zu reinigen, kann ihr den Rest geben.\n\n------------------------------------------------------------------------------------\n\n4. Der Bericht und das technische Protokoll\n\n  • 📄 Bericht: nach der Reinigung eine „Vorher / nachher“-Seite zum Speichern oder Drucken (freigegebener Platz, Zustand der Laufwerke, Aufschlüsselung der gelöschten Dateien). Sie liegt in C:\\Rapport_HDD\\Rapports_Clients.\n  • 🧾 Technisches Protokoll: alles, was die Software tut, und jeder unerwartete Fehler werden in C:\\Rapport_HDD\\journal_technique.log festgehalten. Bei Problemen hängen Sie diese Datei über „Kontakt & Feedback“ an Ihre Nachricht an.\n\n------------------------------------------------------------------------------------\n\n5. Die Schritt-für-Schritt-Anleitung\n\nBraucht ein Problem ein Werkzeug des Werkstatt-Modus, bringt die Schaltfläche „Mich führen“ den Benutzer an die richtige Stelle und begleitet ihn bis zum Ende:\n\n  • ein gelbes Band „🧭 Geführter Modus — Schritt 2/4“ erscheint, mit „✖ Anleitung beenden“;\n  • nur die zu benutzende Schaltfläche blinkt, mit einer Hilfeblase direkt daneben;\n  • der nächste Schritt kommt von selbst, sobald die richtige Schaltfläche geklickt wird;\n  • am Ende automatische Rückkehr zum einfachen Modus und ein neuer Check-up.\n\nDrei Abläufe sind vorgesehen:\n\n  • Beschädigtes Windows: das Profil „Gründlich“ (SFC + DISM) wird gewählt, dann wartet die Anleitung das Ende der Reparatur ab.\n  • Überladener Autostart: Autoruns wird geladen und geöffnet, zentriert über der Software; die Hilfe bleibt 14 Sekunden im Vordergrund und erklärt dann, was abzuhaken ist (gelbe Zeile = Programm verschwunden, rosa Zeile = Herausgeber nicht verifiziert).\n  • Laufwerk gefährdet: Sicherung der wichtigen Ordner auf eine externe Festplatte. Die Anleitung lehnt ein Ziel auf derselben physischen Festplatte oder mit zu wenig Platz ab, kopiert Fotos und Dokumente zuerst, prüft die Kopie und gibt dann Tipps.\n\n  💡 Vorführung: ein Rechtsklick auf den Titel „🩺 Check-up Ihres PCs“ startet jede Anleitung, auch ohne echtes Problem. Praktisch, um die Software einem Kunden zu zeigen.\n\n------------------------------------------------------------------------------------\n\n6. Die App teilen und Updates\n\n  • 📤 App teilen (unter dem Umschalter): QR-Code zur Projektseite, Teilen über Facebook, WhatsApp, X, LinkedIn oder E-Mail, „Link kopieren“ und „QR-Code speichern“ im Großformat, druckbereit.\n  • ⬆ Update: wird eine neue Version veröffentlicht, zeigt beim Start ein Fenster ihre Neuigkeiten. „Für diese Version nicht mehr erinnern“ schaltet es stumm; die orange Schaltfläche im Kopfbereich öffnet es wieder.\n\n',
+    'es': '🙂 El modo Sencillo: revisión, mantenimiento en un clic y guía\n════════════════════════════════════════════════════════════════════════════\n\n1. ¿Para qué sirve el modo Sencillo?\n\nDesde la versión 5.2.0, el programa se abre en modo Sencillo: una sola pantalla pensada para todos, incluso para quien nunca ha reparado un PC. Revisa el ordenador, propone un mantenimiento en un clic y, cuando un problema necesita una herramienta más potente, guía al usuario paso a paso.\n\n  • El selector «🙂 Sencillo / 🛠 Taller», arriba junto a la bandera, cambia de modo en cualquier momento.\n  • El modo Taller son las 9 pestañas descritas en el resto de este manual, sin ningún cambio.\n  • Al pasar el ratón sobre una opción o un botón, su explicación aparece en el recuadro de ayuda bajo el gran botón verde.\n\n------------------------------------------------------------------------------------\n\n2. La revisión automática (solo lectura)\n\nEn cuanto se abre, el programa analiza el PC sin modificar nada. Cada línea recibe un semáforo: verde = todo bien, naranja = a vigilar, rojo = hay que actuar, gris = información no disponible.\n\n  • Archivos inútiles: temporales de la cuenta, temporales de Windows y caché de los navegadores. Al pasar el ratón por la línea aparece el detalle (p. ej. «Caché de Chrome: 2,4 GB»).\n  • Espacio libre en el disco de Windows: naranja por debajo del 20 %, rojo por debajo del 10 %.\n  • Salud de los discos: estado indicado por Windows, desgaste de los SSD, errores de lectura y alertas S.M.A.R.T.\n  • Actualizaciones de Windows pendientes y reinicio necesario para terminarlas.\n  • Programas que se inician con el PC: naranja a partir de 16.\n  • Archivos de Windows: comprobación rápida de solo lectura (DISM /CheckHealth), solo unos segundos.\n\nEl botón «🔄 Repetir la revisión» rehace el análisis en cualquier momento. En una línea naranja o roja, un botón propone el siguiente paso: «Guiarme», «Liberar espacio»…\n\n------------------------------------------------------------------------------------\n\n3. El botón «Limpiar y reparar mi PC»\n\nUn solo clic encadena acciones sin riesgo, ya probadas en la pestaña Optimización. Una barra de progreso muestra cada etapa:\n\n  1. Creación de un punto de restauración (siempre se puede volver atrás).\n  2. Eliminación de los archivos temporales de la cuenta y de Windows.\n  3. Vaciado de la caché de los navegadores (opción marcada por defecto).\n  4. Cookies y papelera: solo si esas opciones están marcadas. Un navegador abierto conserva sus cookies.\n  5. Limpieza de actualizaciones antiguas de Windows (DISM): se abre una ventana negra, es normal.\n  6. Vaciado de la caché DNS y nueva revisión para ver cambiar los semáforos.\n\n  💡 Nunca se tocan: documentos, fotos, contraseñas, programas instalados. La carpeta Prefetch no se vacía, para no ralentizar los siguientes arranques. Si el disco de Windows está en peligro, el botón se vuelve naranja, «🛡 Copiar primero mis archivos»: limpiar un disco moribundo puede rematarlo.\n\n------------------------------------------------------------------------------------\n\n4. El informe y el registro técnico\n\n  • 📄 Informe: tras la limpieza, una página «antes / después» para guardar o imprimir (espacio liberado, estado de los discos, detalle de los archivos eliminados). Se guarda en C:\\Rapport_HDD\\Rapports_Clients.\n  • 🧾 Registro técnico: todo lo que hace el programa, y los errores imprevistos, se anota en C:\\Rapport_HDD\\journal_technique.log. Si hay un problema, adjunte este archivo a su mensaje mediante «Contacto y opiniones».\n\n------------------------------------------------------------------------------------\n\n5. La guía paso a paso\n\nCuando un problema necesita una herramienta del modo Taller, el botón «Guiarme» lleva al usuario al lugar correcto y lo acompaña hasta el final:\n\n  • aparece una franja amarilla «🧭 Modo guiado — paso 2/4», con «✖ Salir de la guía»;\n  • solo parpadea el botón que hay que usar, con una burbuja de ayuda justo al lado;\n  • el siguiente paso llega solo en cuanto se pulsa el botón correcto;\n  • al final, regreso automático al modo Sencillo y nueva revisión.\n\nHay tres recorridos:\n\n  • Windows dañado: se elige el perfil «A fondo» (SFC + DISM) y la guía espera a que termine la reparación.\n  • Inicio cargado: Autoruns se descarga y se abre, centrado sobre el programa; la ayuda permanece delante 14 segundos y luego explica qué desmarcar (línea amarilla = programa desaparecido, línea rosa = editor no verificado).\n  • Disco en peligro: copia de las carpetas esenciales en un disco externo. La guía rechaza un destino en el mismo disco físico o demasiado pequeño, copia primero fotos y documentos, verifica la copia y da consejos.\n\n  💡 Demostración: un clic derecho en el título «🩺 Revisión de su PC» lanza cualquier guía, incluso sin un problema real. Práctico para mostrar el programa a un cliente.\n\n------------------------------------------------------------------------------------\n\n6. Compartir la app y las actualizaciones\n\n  • 📤 Compartir la app (bajo el selector): código QR hacia la página del proyecto, compartir en Facebook, WhatsApp, X, LinkedIn o por correo, «Copiar el enlace» y «Guardar el código QR» en gran formato, listo para imprimir.\n  • ⬆ Actualización: cuando se publica una nueva versión, una ventana muestra sus novedades al arrancar. «No volver a avisarme de esta versión» la silencia; el botón naranja de la cabecera permite reabrirla.\n\n',
+    'it': "🙂 La modalità Semplice: controllo, manutenzione in un clic e guida\n════════════════════════════════════════════════════════════════════════════\n\n1. A cosa serve la modalità Semplice?\n\nDalla versione 5.2.0 il software si apre in modalità Semplice: una sola schermata pensata per tutti, anche per chi non ha mai riparato un PC. Fa il punto sul computer, propone una manutenzione in un clic e, quando un problema richiede uno strumento più potente, guida l'utente passo dopo passo.\n\n  • Il selettore «🙂 Semplice / 🛠 Officina», in alto accanto alla bandiera, cambia modalità in qualsiasi momento.\n  • La modalità Officina sono le 9 schede descritte nel resto di questo manuale, senza alcuna modifica.\n  • Passando il mouse su un'opzione o un pulsante, la spiegazione compare nel riquadro di aiuto sotto il grande pulsante verde.\n\n------------------------------------------------------------------------------------\n\n2. Il controllo automatico (sola lettura)\n\nAppena aperto, il software analizza il PC senza modificare nulla. Ogni riga riceve un semaforo: verde = tutto bene, arancione = da tenere d'occhio, rosso = da trattare, grigio = informazione non disponibile.\n\n  • File inutili: file temporanei dell'account, di Windows e cache dei browser. Passando il mouse sulla riga compare il dettaglio (es. «Cache di Chrome: 2,4 GB»).\n  • Spazio libero sul disco di Windows: arancione sotto il 20%, rosso sotto il 10%.\n  • Salute dei dischi: stato segnalato da Windows, usura degli SSD, errori di lettura e avvisi S.M.A.R.T.\n  • Aggiornamenti di Windows in sospeso e riavvio necessario per completarli.\n  • Programmi avviati all'accensione del PC: arancione oltre 15.\n  • File di Windows: controllo rapido in sola lettura (DISM /CheckHealth), pochi secondi.\n\nIl pulsante «🔄 Ripeti il controllo» rifà l'analisi in qualsiasi momento. Su una riga arancione o rossa, un pulsante propone il passo successivo: «Guidami», «Liberare spazio»…\n\n------------------------------------------------------------------------------------\n\n3. Il pulsante «Pulisci e ripara il mio PC»\n\nUn solo clic concatena azioni senza rischi, già collaudate nella scheda Ottimizzazione. Una barra di avanzamento mostra ogni passo:\n\n  1. Creazione di un punto di ripristino (si può sempre tornare indietro).\n  2. Eliminazione dei file temporanei dell'account e di Windows.\n  3. Svuotamento della cache dei browser (opzione spuntata per impostazione predefinita).\n  4. Cookie e cestino: solo se queste opzioni sono spuntate. Un browser aperto conserva i suoi cookie.\n  5. Pulizia dei vecchi aggiornamenti di Windows (DISM): si apre una finestra nera, è normale.\n  6. Svuotamento della cache DNS, poi un nuovo controllo per vedere cambiare i semafori.\n\n  💡 Mai toccati: documenti, foto, password, programmi installati. La cartella Prefetch non viene svuotata, per non rallentare gli avvii successivi. Se il disco di Windows è a rischio, il pulsante diventa arancione, «🛡 Prima salvare i miei file»: pulire un disco morente può dargli il colpo di grazia.\n\n------------------------------------------------------------------------------------\n\n4. Il resoconto e il registro tecnico\n\n  • 📄 Resoconto: dopo la pulizia, una pagina «prima / dopo» da salvare o stampare (spazio liberato, stato dei dischi, dettaglio dei file eliminati). Si trova in C:\\Rapport_HDD\\Rapports_Clients.\n  • 🧾 Registro tecnico: tutto ciò che fa il software, e gli errori imprevisti, viene annotato in C:\\Rapport_HDD\\journal_technique.log. In caso di problemi, allegate questo file al messaggio tramite «Contatto e feedback».\n\n------------------------------------------------------------------------------------\n\n5. La guida passo passo\n\nQuando un problema richiede uno strumento della modalità Officina, il pulsante «Guidami» porta l'utente nel posto giusto e lo accompagna fino alla fine:\n\n  • compare una fascia gialla «🧭 Modalità guidata — passo 2/4», con «✖ Esci dalla guida»;\n  • lampeggia solo il pulsante da usare, con una nuvoletta di aiuto proprio accanto;\n  • il passo successivo arriva da solo appena si clicca il pulsante giusto;\n  • alla fine, ritorno automatico alla modalità Semplice e nuovo controllo.\n\nSono previsti tre percorsi:\n\n  • Windows danneggiato: viene scelto il profilo «Approfondito» (SFC + DISM), poi la guida attende la fine della riparazione.\n  • Avvio carico: Autoruns si scarica e si apre, centrato sul software; l'aiuto resta in primo piano 14 secondi, poi spiega cosa togliere (riga gialla = programma scomparso, riga rosa = editore non verificato).\n  • Disco a rischio: backup delle cartelle essenziali su un disco esterno. La guida rifiuta una destinazione sullo stesso disco fisico o troppo piccola, copia per prime foto e documenti, verifica la copia e poi dà consigli.\n\n  💡 Dimostrazione: un clic destro sul titolo «🩺 Controllo del vostro PC» avvia qualsiasi guida, anche senza un problema reale. Comodo per mostrare il software a un cliente.\n\n------------------------------------------------------------------------------------\n\n6. Condividere l'app e gli aggiornamenti\n\n  • 📤 Condividi l'app (sotto il selettore): codice QR verso la pagina del progetto, condivisione su Facebook, WhatsApp, X, LinkedIn o via e-mail, «Copia il link» e «Salva il codice QR» in grande formato, pronto da stampare.\n  • ⬆ Aggiornamento: quando esce una nuova versione, all'avvio una finestra ne mostra le novità. «Non ricordarmelo più per questa versione» la silenzia; il pulsante arancione nell'intestazione la riapre.\n\n",
+}
+
+
 NOTICE_DIAGNOSTIC = {
-    'fr': "🩺 Onglet 9 : Diagnostic Pro (Diagnostiquer, Documenter, Rendre un rapport propre)\n════════════════════════════════════════════════════════════════════════════\n\n1. À quoi ça sert exactement ? (Le problème et la solution)\n\n  • Le problème : un client apporte un PC « qui rame » ou « qui plante ». Sans méthode, on passe du temps à fouiller Windows, et à la fin on n'a rien de propre à lui remettre ni de trace de ce qui a été fait.\n\n  • La solution : cet onglet rassemble tous les contrôles d'un diagnostic (santé de Windows, plantages, mémoire, disque, pilotes, clé Windows), produit un rapport client en une page et garde un journal de toutes vos interventions.\n\n  • Nouveau : la page est maintenant organisée en accordéon, plus aérée. Le dossier client, le gros bouton « Tout analyser » et la console de résultats restent toujours visibles ; les outils sont rangés dans trois sections qui se déplient (une seule ouverte à la fois).\n\n------------------------------------------------------------------------------------\n\n2. Le dossier client (les trois champs du haut)\n\n  • 👤 Nom du client : apparaît en tête du rapport et dans le journal.\n  • 🎫 N° de ticket : votre numéro d'intervention, pour retrouver facilement un dossier.\n  • 📝 Remarques du technicien : votre commentaire libre, recopié tel quel dans le rapport client.\n  • Tous les résultats s'affichent dans la console, en bas de l'onglet.\n\n------------------------------------------------------------------------------------\n\n3. 🚀 Tout analyser et 💡 Recommandations (les deux boutons du haut, toujours visibles)\n\n  • Qu'est-ce que c'est ? Le bouton principal. Il enchaîne tout seul la santé de Windows, les plantages, les pilotes & latences, la clé OEM et les recommandations, puis ouvre directement le rapport client.\n  • Quand l'utiliser ? Pour un diagnostic complet en un seul clic. Les trois sections ci-dessous servent à lancer un outil précis quand vous en avez besoin.\n  • 💡 Recommandations (bouton violet, à droite) : analyse les problèmes détectés et propose les actions et les outils adaptés (sauvegarde, remplacement de disque, BlueScreenView, test mémoire…). Ces conseils sont aussi repris dans le rapport client.\n\n------------------------------------------------------------------------------------\n\n4. Section « 🔎 Diagnostic détaillé »\n\nA. 🩺 Santé de Windows\n  • Qu'est-ce que c'est ? Un contrôle général : activation de Windows, antivirus, pare-feu, mises à jour disponibles, redémarrage en attente, chiffrement BitLocker et espace libre sur le disque système.\n  • Comment lire le résultat ? Chaque ligne est marquée : ✅ tout va bien, ⚠ à surveiller, ❌ problème à traiter.\n  • À savoir : la recherche de mises à jour peut durer jusqu'à une minute. L'outil reste utilisable pendant ce temps.\n\nB. 💥 Analyse des plantages\n  • Qu'est-ce que c'est ? Un examen des 30 derniers jours : écrans bleus, arrêts brutaux (coupure ou plantage), erreurs de disque ou de matériel et applications qui se ferment toutes seules.\n  • Comment lire le résultat ? Les erreurs graves (par exemple un disque qui signale un défaut) sont séparées des simples avertissements de communication, qui sont fréquents et rarement inquiétants. L'outil termine par des pistes probables (disque, mémoire, pilote, alimentation).\n  • Pourquoi c'est utile ? Cela permet de savoir où chercher au lieu de changer des pièces au hasard.\n\nC. 🧠 Test mémoire (RAM)\n  • Qu'est-ce que c'est ? Lance le diagnostic mémoire intégré à Windows.\n  • À savoir : le PC doit redémarrer pour faire le test. Le résultat s'affiche au retour sur le bureau. Pensez à prévenir le client.\n\nD. 🛟 Point de restauration\n  • Qu'est-ce que c'est ? Crée tout de suite un point de restauration Windows, une photo de l'état du système à laquelle on peut revenir en cas de problème.\n  • Conseil : faites-le avant toute réparation ou installation importante.\n\n------------------------------------------------------------------------------------\n\n5. Section « 💽 Disque & réparation »\n\n  • Le menu « C: » sert à choisir le lecteur à contrôler.\n\nA. 🔍 CHKDSK : scan (lecture seule)\n  • Analyse le lecteur sans rien modifier. Sans risque, à utiliser en premier.\n\nB. 🛠️ CHKDSK : réparer (/f /r)\n  • Corrige les erreurs et tente de récupérer les secteurs défectueux. Sur le disque système, la réparation se fait au prochain redémarrage et peut durer longtemps.\n  • Conseil : si le scan signale des erreurs, sauvegardez d'abord les données du client avant de lancer la réparation.\n\nC. ⚙️ Pilotes & latences\n  • Qu'est-ce que c'est ? Un bilan complet : périphériques en erreur, pilotes non signés ou anciens, latences DPC/ISR (responsables des grésillements audio et des micro-saccades), temps de démarrage de Windows, programmes lancés au démarrage, et l'état des disques.\n  • À savoir (important) : l'usure ne concerne que les SSD (cycles d'écriture). Sur un disque dur, « 0 % d'usure » ne veut PAS dire « bonne santé ». Ce sont les erreurs de lecture non corrigées qui signalent des secteurs défectueux, sur tout type de disque : c'est l'alerte à prendre au sérieux.\n\nD. 🔑 Clé Windows (OEM)\n  • Qu'est-ce que c'est ? Récupère la clé de licence Windows gravée dans la carte mère (BIOS/UEFI). Elle sert à réactiver Windows après une réinstallation, et elle est reprise dans le rapport client.\n  • À savoir : rien ne s'affiche si le PC n'a pas de clé OEM intégrée (PC assemblé, licence Retail ou numérique).\n\nE. 📦 Exporter les pilotes\n  • Qu'est-ce que c'est ? Sauvegarde tous les pilotes tiers du PC dans un dossier de votre choix.\n  • Quand l'utiliser ? Avant une réinstallation de Windows, pour pouvoir remettre les bons pilotes ensuite.\n\nF. 📥 Importer les pilotes\n  • Qu'est-ce que c'est ? Réinstalle en une fois tous les pilotes d'un dossier de sauvegarde (le dossier créé par « Exporter les pilotes »).\n  • À savoir : à utiliser après une réinstallation, en binôme avec l'export. Droits administrateur requis, et un redémarrage est conseillé à la fin.\n\n------------------------------------------------------------------------------------\n\n6. Section « 🧾 Rapport & journal »\n\nA. 🧾 Créer le rapport client\n  • Génère une page HTML propre : travaux réalisés, santé de Windows, disques, pilotes & performances, clé OEM, matériel et vos remarques. Elle s'ouvre dans le navigateur et s'imprime en PDF avec Ctrl+P.\n  • Pour un rapport complet, lancez d'abord les contrôles dont vous voulez voir le résultat (ou utilisez simplement « Tout analyser »).\n\nB. 📂 Dossier des rapports\n  • Ouvre le dossier C:\\Rapport_HDD\\Rapports_Clients où sont rangés tous les rapports.\n\nC. 📒 Enregistrer au journal\n  • Ajoute l'intervention en cours (client, ticket, actions réalisées) au journal de l'atelier.\n  • Fichier : C:\\Rapport_HDD\\journal_interventions.jsonl\n\nD. 📖 Voir le journal\n  • Affiche la liste de vos interventions passées pour retrouver ce qui a été fait, quand, et pour qui.\n\n------------------------------------------------------------------------------------\n\n7. Les options liées dans l'onglet Optimisation\n\n  • Dans l'onglet 1, vous trouvez aussi un profil d'intervention, une action de fin de traitement (par exemple éteindre ou redémarrer le PC) et la création automatique d'un point de restauration avant de commencer.\n  • Ces réglages travaillent avec le journal : ce qui est fait dans l'onglet 1 est noté pour le rapport.",
-    'en': '🩺 Tab 9: Pro Diagnostics (Diagnose, Document, Hand Over a Clean Report)\n════════════════════════════════════════════════════════════════════════════\n\n1. What is it for, exactly? (The problem and the solution)\n\n  • The problem: a customer brings in a PC that is "slow" or "keeps crashing". Without a method you spend time digging through Windows, and in the end you have nothing clean to hand over and no record of what was done.\n\n  • The solution: this tab gathers all the checks of a diagnosis (Windows health, crashes, memory, disk, drivers, Windows key), produces a one-page customer report and keeps a log of all your jobs.\n\n  • New: the page is now laid out as an accordion, less cluttered. The customer file, the big "Analyze everything" button and the results console stay visible at all times; the tools are grouped in three sections that fold open (one at a time).\n\n------------------------------------------------------------------------------------\n\n2. The customer file (the three fields at the top)\n\n  • 👤 Customer name: shown at the top of the report and in the log.\n  • 🎫 Ticket no.: your job number, to find a file easily later.\n  • 📝 Technician notes: your free comment, copied as-is into the customer report.\n  • All results appear in the console at the bottom of the tab.\n\n------------------------------------------------------------------------------------\n\n3. 🚀 Analyze everything and 💡 Recommendations (the two top buttons, always visible)\n\n  • What is it? The main button. It automatically runs Windows health, crashes, drivers & latency, the OEM key and the recommendations, then opens the customer report directly.\n  • When to use it? For a full diagnosis in a single click. The three sections below are for running a specific tool when you need it.\n  • 💡 Recommendations (purple button, on the right): analyzes the detected problems and suggests the right actions and tools (backup, drive replacement, BlueScreenView, memory test…). These tips are also included in the customer report.\n\n------------------------------------------------------------------------------------\n\n4. Section "🔎 Detailed diagnostic"\n\nA. 🩺 Windows health\n  • What is it? A general check: Windows activation, antivirus, firewall, available updates, pending restart, BitLocker encryption and free space on the system drive.\n  • How to read the result? Each line is marked: ✅ all good, ⚠ keep an eye on it, ❌ problem to fix.\n  • Good to know: the update search can take up to a minute. The tool stays usable meanwhile.\n\nB. 💥 Crash analysis\n  • What is it? A review of the last 30 days: blue screens, hard shutdowns (power loss or crash), disk or hardware errors and applications that close by themselves.\n  • How to read the result? Serious errors (for example a disk reporting a fault) are kept apart from simple communication warnings, which are common and rarely worrying. The tool ends with likely leads (disk, memory, driver, power supply).\n  • Why is it useful? It tells you where to look instead of replacing parts at random.\n\nC. 🧠 Memory test (RAM)\n  • What is it? Starts the memory diagnostic built into Windows.\n  • Good to know: the PC must restart to run the test. The result shows when you are back on the desktop. Warn the customer.\n\nD. 🛟 Restore point\n  • What is it? Creates a Windows restore point right now, a snapshot of the system you can go back to if something goes wrong.\n  • Tip: do it before any important repair or installation.\n\n------------------------------------------------------------------------------------\n\n5. Section "💽 Disk & repair"\n\n  • The "C:" menu chooses which drive to check.\n\nA. 🔍 CHKDSK: scan (read-only)\n  • Scans the drive without changing anything. Risk-free, use it first.\n\nB. 🛠️ CHKDSK: repair (/f /r)\n  • Fixes errors and tries to recover bad sectors. On the system drive the repair runs at the next restart and can take a long time.\n  • Tip: if the scan reports errors, back up the customer\'s data first before launching the repair.\n\nC. ⚙️ Drivers & latency\n  • What is it? A full review: devices in error, unsigned or old drivers, DPC/ISR latency (the cause of audio crackle and stutters), Windows boot time, programs launched at startup, and the state of the disks.\n  • Good to know (important): wear only applies to SSDs (write cycles). On a hard drive, "0% wear" does NOT mean "healthy". It is the uncorrected read errors that indicate bad sectors, on any drive type: that is the alert to take seriously.\n\nD. 🔑 Windows key (OEM)\n  • What is it? Recovers the Windows license key embedded in the motherboard (BIOS/UEFI). It reactivates Windows after a reinstall, and it is included in the customer report.\n  • Good to know: nothing shows if the PC has no embedded OEM key (custom PC, Retail or digital license).\n\nE. 📦 Export drivers\n  • What is it? Saves all the PC\'s third-party drivers to a folder of your choice.\n  • When to use it? Before reinstalling Windows, so you can put the right drivers back afterwards.\n\nF. 📥 Import drivers\n  • What is it? Reinstalls all the drivers from a backup folder in one go (the folder created by "Export drivers").\n  • Good to know: use it after a reinstall, as a pair with the export. Administrator rights required, and a restart is recommended at the end.\n\n------------------------------------------------------------------------------------\n\n6. Section "🧾 Report & log"\n\nA. 🧾 Create customer report\n  • Generates a clean HTML page: work done, Windows health, drives, drivers & performance, OEM key, hardware and your notes. It opens in the browser and prints to PDF with Ctrl+P.\n  • For a complete report, first run the checks whose results you want to see (or simply use "Analyze everything").\n\nB. 📂 Reports folder\n  • Opens the folder C:\\Rapport_HDD\\Rapports_Clients where all the reports are stored.\n\nC. 📒 Save to log\n  • Adds the current job (customer, ticket, actions done) to the workshop log.\n  • File: C:\\Rapport_HDD\\journal_interventions.jsonl\n\nD. 📖 View the log\n  • Shows the list of your past jobs so you can find what was done, when and for whom.\n\n------------------------------------------------------------------------------------\n\n7. Related options in the Optimization tab\n\n  • In tab 1 you will also find a job profile, an end-of-job action (for example shut down or restart the PC) and the automatic creation of a restore point before starting.\n  • These settings work together with the log: what is done in tab 1 is noted for the report.',
-    'de': '🩺 Reiter 9: Pro-Diagnose (Diagnostizieren, Dokumentieren, einen sauberen Bericht übergeben)\n════════════════════════════════════════════════════════════════════════════\n\n1. Wozu dient das genau? (Das Problem und die Lösung)\n\n  • Das Problem: Ein Kunde bringt einen PC, der „langsam ist" oder „ständig abstürzt". Ohne Methode verliert man Zeit beim Durchsuchen von Windows und hat am Ende nichts Sauberes zum Übergeben und keine Spur dessen, was getan wurde.\n\n  • Die Lösung: Dieser Reiter vereint alle Prüfungen einer Diagnose (Windows-Zustand, Abstürze, Speicher, Laufwerk, Treiber, Windows-Schlüssel), erstellt einen einseitigen Kundenbericht und führt ein Protokoll aller Aufträge.\n\n  • Neu: Die Seite ist jetzt als Akkordeon aufgebaut, übersichtlicher. Die Kundendaten, die große Schaltfläche „Alles analysieren" und die Ergebnis-Konsole bleiben immer sichtbar; die Werkzeuge sind in drei aufklappbaren Bereichen gruppiert (immer nur einer offen).\n\n------------------------------------------------------------------------------------\n\n2. Die Kundendaten (die drei Felder oben)\n\n  • 👤 Kundenname: erscheint oben im Bericht und im Protokoll.\n  • 🎫 Ticket-Nr.: Ihre Auftragsnummer, um einen Vorgang später leicht zu finden.\n  • 📝 Hinweise des Technikers: Ihr freier Kommentar, unverändert in den Kundenbericht übernommen.\n  • Alle Ergebnisse erscheinen in der Konsole unten im Reiter.\n\n------------------------------------------------------------------------------------\n\n3. 🚀 Alles analysieren und 💡 Empfehlungen (die beiden oberen Schaltflächen, immer sichtbar)\n\n  • Was ist das? Die Hauptschaltfläche. Sie führt automatisch Windows-Zustand, Abstürze, Treiber & Latenz, den OEM-Schlüssel und die Empfehlungen aus und öffnet dann direkt den Kundenbericht.\n  • Wann verwenden? Für eine vollständige Diagnose mit einem Klick. Die drei Bereiche darunter dienen dazu, bei Bedarf ein bestimmtes Werkzeug zu starten.\n  • 💡 Empfehlungen (violette Schaltfläche, rechts): analysiert die erkannten Probleme und schlägt passende Aktionen und Werkzeuge vor (Datensicherung, Laufwerkstausch, BlueScreenView, Speichertest …). Diese Hinweise erscheinen auch im Kundenbericht.\n\n------------------------------------------------------------------------------------\n\n4. Bereich „🔎 Detaildiagnose"\n\nA. 🩺 Windows-Zustand\n  • Was ist das? Eine allgemeine Prüfung: Windows-Aktivierung, Virenschutz, Firewall, verfügbare Updates, ausstehender Neustart, BitLocker-Verschlüsselung und freier Speicher auf dem Systemlaufwerk.\n  • Wie liest man das Ergebnis? Jede Zeile ist markiert: ✅ alles in Ordnung, ⚠ im Auge behalten, ❌ zu behebendes Problem.\n  • Gut zu wissen: Die Update-Suche kann bis zu einer Minute dauern. Das Werkzeug bleibt in dieser Zeit nutzbar.\n\nB. 💥 Absturzanalyse\n  • Was ist das? Eine Durchsicht der letzten 30 Tage: Bluescreens, harte Abschaltungen (Stromausfall oder Absturz), Laufwerks- oder Hardwarefehler und Anwendungen, die sich von selbst schließen.\n  • Wie liest man das Ergebnis? Schwere Fehler (zum Beispiel ein Laufwerk, das einen Defekt meldet) werden von einfachen Kommunikationswarnungen getrennt, die häufig und selten beunruhigend sind. Das Werkzeug endet mit wahrscheinlichen Spuren (Laufwerk, Speicher, Treiber, Netzteil).\n  • Warum ist das nützlich? Es zeigt, wo man suchen muss, statt wahllos Teile zu tauschen.\n\nC. 🧠 Speichertest (RAM)\n  • Was ist das? Startet die in Windows integrierte Speicherdiagnose.\n  • Gut zu wissen: Der PC muss für den Test neu starten. Das Ergebnis erscheint nach der Rückkehr zum Desktop. Weisen Sie den Kunden darauf hin.\n\nD. 🛟 Wiederherstellungspunkt\n  • Was ist das? Erstellt sofort einen Windows-Wiederherstellungspunkt, eine Momentaufnahme des Systems, zu der man bei Problemen zurückkehren kann.\n  • Tipp: Machen Sie das vor jeder wichtigen Reparatur oder Installation.\n\n------------------------------------------------------------------------------------\n\n5. Bereich „💽 Laufwerk & Reparatur"\n\n  • Das Menü „C:" wählt das zu prüfende Laufwerk.\n\nA. 🔍 CHKDSK: Scan (nur lesend)\n  • Prüft das Laufwerk, ohne etwas zu verändern. Risikofrei, zuerst verwenden.\n\nB. 🛠️ CHKDSK: reparieren (/f /r)\n  • Behebt Fehler und versucht, defekte Sektoren wiederherzustellen. Auf dem Systemlaufwerk läuft die Reparatur beim nächsten Neustart und kann lange dauern.\n  • Tipp: Wenn der Scan Fehler meldet, sichern Sie zuerst die Daten des Kunden, bevor Sie die Reparatur starten.\n\nC. ⚙️ Treiber & Latenz\n  • Was ist das? Eine vollständige Bilanz: Geräte mit Fehler, unsignierte oder alte Treiber, DPC/ISR-Latenz (Ursache für Audio-Knistern und Ruckler), Windows-Startzeit, beim Start geladene Programme und der Zustand der Laufwerke.\n  • Gut zu wissen (wichtig): Verschleiß betrifft nur SSDs (Schreibzyklen). Bei einer Festplatte bedeutet „0 % Verschleiß" NICHT „gesund". Es sind die nicht korrigierten Lesefehler, die defekte Sektoren anzeigen, bei jedem Laufwerkstyp: das ist der ernst zu nehmende Alarm.\n\nD. 🔑 Windows-Schlüssel (OEM)\n  • Was ist das? Liest den im Mainboard hinterlegten Windows-Lizenzschlüssel (BIOS/UEFI) aus. Er reaktiviert Windows nach einer Neuinstallation und wird in den Kundenbericht übernommen.\n  • Gut zu wissen: Es wird nichts angezeigt, wenn der PC keinen eingebetteten OEM-Schlüssel hat (Eigenbau-PC, Retail- oder digitale Lizenz).\n\nE. 📦 Treiber exportieren\n  • Was ist das? Sichert alle Treiber von Drittanbietern des PCs in einen Ordner Ihrer Wahl.\n  • Wann verwenden? Vor einer Windows-Neuinstallation, um die richtigen Treiber danach wieder einspielen zu können.\n\nF. 📥 Treiber importieren\n  • Was ist das? Installiert alle Treiber aus einem Sicherungsordner in einem Durchgang neu (der von „Treiber exportieren" erstellte Ordner).\n  • Gut zu wissen: Nach einer Neuinstallation verwenden, als Gegenstück zum Export. Administratorrechte erforderlich, ein Neustart wird am Ende empfohlen.\n\n------------------------------------------------------------------------------------\n\n6. Bereich „🧾 Bericht & Protokoll"\n\nA. 🧾 Kundenbericht erstellen\n  • Erzeugt eine saubere HTML-Seite: ausgeführte Arbeiten, Windows-Zustand, Laufwerke, Treiber & Leistung, OEM-Schlüssel, Hardware und Ihre Hinweise. Sie öffnet sich im Browser und wird mit Strg+P als PDF gedruckt.\n  • Für einen vollständigen Bericht führen Sie zuerst die Prüfungen aus, deren Ergebnis Sie sehen möchten (oder nutzen Sie einfach „Alles analysieren").\n\nB. 📂 Berichtsordner\n  • Öffnet den Ordner C:\\Rapport_HDD\\Rapports_Clients, in dem alle Berichte abgelegt sind.\n\nC. 📒 Im Protokoll speichern\n  • Fügt den aktuellen Auftrag (Kunde, Ticket, ausgeführte Aktionen) dem Werkstattprotokoll hinzu.\n  • Datei: C:\\Rapport_HDD\\journal_interventions.jsonl\n\nD. 📖 Protokoll anzeigen\n  • Zeigt die Liste Ihrer vergangenen Aufträge, um zu finden, was wann und für wen getan wurde.\n\n------------------------------------------------------------------------------------\n\n7. Verknüpfte Optionen im Reiter Optimierung\n\n  • In Reiter 1 finden Sie außerdem ein Auftragsprofil, eine Abschlussaktion (zum Beispiel PC herunterfahren oder neu starten) und die automatische Erstellung eines Wiederherstellungspunkts vor dem Start.\n  • Diese Einstellungen arbeiten mit dem Protokoll zusammen: Was in Reiter 1 getan wird, wird für den Bericht vermerkt.',
-    'es': '🩺 Pestaña 9: Diagnóstico Pro (Diagnosticar, Documentar, Entregar un informe limpio)\n════════════════════════════════════════════════════════════════════════════\n\n1. ¿Para qué sirve exactamente? (El problema y la solución)\n\n  • El problema: un cliente trae un PC que «va lento» o «se bloquea». Sin un método se pierde tiempo hurgando en Windows y, al final, no hay nada limpio que entregar ni rastro de lo que se hizo.\n\n  • La solución: esta pestaña reúne todos los controles de un diagnóstico (estado de Windows, fallos, memoria, disco, controladores, clave de Windows), genera un informe para el cliente de una página y mantiene un diario de todas sus intervenciones.\n\n  • Novedad: la página ahora está organizada en acordeón, más despejada. Los datos del cliente, el gran botón «Analizar todo» y la consola de resultados permanecen siempre visibles; las herramientas se agrupan en tres secciones que se despliegan (solo una abierta a la vez).\n\n------------------------------------------------------------------------------------\n\n2. Los datos del cliente (los tres campos de arriba)\n\n  • 👤 Nombre del cliente: aparece al principio del informe y en el diario.\n  • 🎫 N.º de ticket: su número de intervención, para encontrar fácilmente un expediente.\n  • 📝 Observaciones del técnico: su comentario libre, copiado tal cual en el informe del cliente.\n  • Todos los resultados aparecen en la consola, en la parte inferior de la pestaña.\n\n------------------------------------------------------------------------------------\n\n3. 🚀 Analizar todo y 💡 Recomendaciones (los dos botones de arriba, siempre visibles)\n\n  • ¿Qué es? El botón principal. Ejecuta por sí solo el estado de Windows, los fallos, los controladores y latencia, la clave OEM y las recomendaciones, y luego abre directamente el informe del cliente.\n  • ¿Cuándo usarlo? Para un diagnóstico completo con un solo clic. Las tres secciones de abajo sirven para lanzar una herramienta concreta cuando la necesite.\n  • 💡 Recomendaciones (botón violeta, a la derecha): analiza los problemas detectados y propone las acciones y herramientas adecuadas (copia de seguridad, sustitución del disco, BlueScreenView, prueba de memoria…). Estos consejos también aparecen en el informe del cliente.\n\n------------------------------------------------------------------------------------\n\n4. Sección «🔎 Diagnóstico detallado»\n\nA. 🩺 Estado de Windows\n  • ¿Qué es? Un control general: activación de Windows, antivirus, cortafuegos, actualizaciones disponibles, reinicio pendiente, cifrado BitLocker y espacio libre en la unidad del sistema.\n  • ¿Cómo leer el resultado? Cada línea está marcada: ✅ todo bien, ⚠ a vigilar, ❌ problema a resolver.\n  • A tener en cuenta: la búsqueda de actualizaciones puede durar hasta un minuto. La herramienta sigue utilizable mientras tanto.\n\nB. 💥 Análisis de fallos\n  • ¿Qué es? Un examen de los últimos 30 días: pantallazos azules, apagados bruscos (corte de corriente o bloqueo), errores de disco o de hardware y aplicaciones que se cierran solas.\n  • ¿Cómo leer el resultado? Los errores graves (por ejemplo un disco que señala un defecto) se separan de los simples avisos de comunicación, frecuentes y rara vez preocupantes. La herramienta termina con las pistas probables (disco, memoria, controlador, fuente de alimentación).\n  • ¿Por qué es útil? Permite saber dónde buscar en lugar de cambiar piezas al azar.\n\nC. 🧠 Prueba de memoria (RAM)\n  • ¿Qué es? Inicia el diagnóstico de memoria integrado en Windows.\n  • A tener en cuenta: el PC debe reiniciarse para hacer la prueba. El resultado aparece al volver al escritorio. Avise al cliente.\n\nD. 🛟 Punto de restauración\n  • ¿Qué es? Crea ahora mismo un punto de restauración de Windows, una foto del estado del sistema a la que se puede volver si algo va mal.\n  • Consejo: hágalo antes de cualquier reparación o instalación importante.\n\n------------------------------------------------------------------------------------\n\n5. Sección «💽 Disco y reparación»\n\n  • El menú «C:» sirve para elegir la unidad a controlar.\n\nA. 🔍 CHKDSK: análisis (solo lectura)\n  • Analiza la unidad sin modificar nada. Sin riesgo, úselo primero.\n\nB. 🛠️ CHKDSK: reparar (/f /r)\n  • Corrige los errores e intenta recuperar los sectores defectuosos. En la unidad del sistema la reparación se hace en el próximo reinicio y puede durar mucho.\n  • Consejo: si el análisis señala errores, haga primero una copia de los datos del cliente antes de lanzar la reparación.\n\nC. ⚙️ Controladores y latencia\n  • ¿Qué es? Un balance completo: dispositivos con error, controladores no firmados o antiguos, latencia DPC/ISR (causa de crujidos de audio y microcortes), tiempo de arranque de Windows, programas lanzados al inicio y el estado de los discos.\n  • A tener en cuenta (importante): el desgaste solo afecta a los SSD (ciclos de escritura). En un disco duro, «0 % de desgaste» NO significa «buena salud». Son los errores de lectura no corregidos los que indican sectores defectuosos, en cualquier tipo de disco: esa es la alerta importante.\n\nD. 🔑 Clave de Windows (OEM)\n  • ¿Qué es? Recupera la clave de licencia de Windows grabada en la placa base (BIOS/UEFI). Sirve para reactivar Windows tras una reinstalación y se incluye en el informe del cliente.\n  • A tener en cuenta: no aparece nada si el PC no tiene clave OEM integrada (PC ensamblado, licencia Retail o digital).\n\nE. 📦 Exportar controladores\n  • ¿Qué es? Guarda todos los controladores de terceros del PC en una carpeta de su elección.\n  • ¿Cuándo usarlo? Antes de reinstalar Windows, para poder volver a poner los controladores correctos después.\n\nF. 📥 Importar controladores\n  • ¿Qué es? Reinstala de una vez todos los controladores de una carpeta de copia (la carpeta creada por «Exportar controladores»).\n  • A tener en cuenta: úselo tras una reinstalación, en pareja con la exportación. Requiere derechos de administrador y se recomienda reiniciar al final.\n\n------------------------------------------------------------------------------------\n\n6. Sección «🧾 Informe y diario»\n\nA. 🧾 Crear informe para el cliente\n  • Genera una página HTML limpia: trabajos realizados, estado de Windows, discos, controladores y rendimiento, clave OEM, hardware y sus observaciones. Se abre en el navegador y se imprime en PDF con Ctrl+P.\n  • Para un informe completo, ejecute primero los controles cuyo resultado quiere ver (o use simplemente «Analizar todo»).\n\nB. 📂 Carpeta de informes\n  • Abre la carpeta C:\\Rapport_HDD\\Rapports_Clients donde se guardan todos los informes.\n\nC. 📒 Guardar en el diario\n  • Añade la intervención en curso (cliente, ticket, acciones realizadas) al diario del taller.\n  • Archivo: C:\\Rapport_HDD\\journal_interventions.jsonl\n\nD. 📖 Ver el diario\n  • Muestra la lista de sus intervenciones pasadas para encontrar qué se hizo, cuándo y para quién.\n\n------------------------------------------------------------------------------------\n\n7. Las opciones relacionadas en la pestaña Optimización\n\n  • En la pestaña 1 también encontrará un perfil de intervención, una acción de fin de trabajo (por ejemplo apagar o reiniciar el PC) y la creación automática de un punto de restauración antes de empezar.\n  • Estos ajustes trabajan junto con el diario: lo que se hace en la pestaña 1 se anota para el informe.',
-    'it': "🩺 Scheda 9: Diagnosi Pro (Diagnosticare, Documentare, Consegnare un report pulito)\n════════════════════════════════════════════════════════════════════════════\n\n1. A cosa serve esattamente? (Il problema e la soluzione)\n\n  • Il problema: un cliente porta un PC « lento » o « che si blocca ». Senza un metodo si perde tempo a frugare in Windows e alla fine non c'è nulla di pulito da consegnare né traccia di ciò che è stato fatto.\n\n  • La soluzione: questa scheda riunisce tutti i controlli di una diagnosi (stato di Windows, crash, memoria, disco, driver, chiave di Windows), produce un report per il cliente di una pagina e tiene un giornale di tutti i suoi interventi.\n\n  • Novità: la pagina è ora organizzata ad accordéon, più ariosa. I dati del cliente, il grande pulsante « Analizza tutto » e la console dei risultati restano sempre visibili; gli strumenti sono raggruppati in tre sezioni che si aprono (una sola aperta per volta).\n\n------------------------------------------------------------------------------------\n\n2. I dati del cliente (i tre campi in alto)\n\n  • 👤 Nome del cliente: compare in testa al report e nel giornale.\n  • 🎫 N. ticket: il suo numero di intervento, per ritrovare facilmente una pratica.\n  • 📝 Note del tecnico: il suo commento libero, copiato così com'è nel report per il cliente.\n  • Tutti i risultati appaiono nella console, in fondo alla scheda.\n\n------------------------------------------------------------------------------------\n\n3. 🚀 Analizza tutto e 💡 Raccomandazioni (i due pulsanti in alto, sempre visibili)\n\n  • Cos'è? Il pulsante principale. Esegue da solo lo stato di Windows, i crash, i driver e latenza, la chiave OEM e le raccomandazioni, poi apre direttamente il report per il cliente.\n  • Quando usarlo? Per una diagnosi completa con un solo clic. Le tre sezioni qui sotto servono ad avviare uno strumento preciso quando serve.\n  • 💡 Raccomandazioni (pulsante viola, a destra): analizza i problemi rilevati e propone le azioni e gli strumenti adatti (backup, sostituzione del disco, BlueScreenView, test di memoria…). Questi consigli compaiono anche nel report per il cliente.\n\n------------------------------------------------------------------------------------\n\n4. Sezione « 🔎 Diagnostica dettagliata »\n\nA. 🩺 Stato di Windows\n  • Cos'è? Un controllo generale: attivazione di Windows, antivirus, firewall, aggiornamenti disponibili, riavvio in sospeso, crittografia BitLocker e spazio libero sull'unità di sistema.\n  • Come leggere il risultato? Ogni riga è contrassegnata: ✅ tutto bene, ⚠ da tenere d'occhio, ❌ problema da risolvere.\n  • Da sapere: la ricerca degli aggiornamenti può richiedere fino a un minuto. Lo strumento resta utilizzabile nel frattempo.\n\nB. 💥 Analisi dei crash\n  • Cos'è? Un esame degli ultimi 30 giorni: schermate blu, spegnimenti bruschi (mancanza di corrente o blocco), errori di disco o hardware e applicazioni che si chiudono da sole.\n  • Come leggere il risultato? Gli errori gravi (per esempio un disco che segnala un guasto) sono separati dai semplici avvisi di comunicazione, frequenti e raramente preoccupanti. Lo strumento termina con le piste probabili (disco, memoria, driver, alimentatore).\n  • Perché è utile? Permette di capire dove cercare invece di sostituire pezzi a caso.\n\nC. 🧠 Test memoria (RAM)\n  • Cos'è? Avvia la diagnostica della memoria integrata in Windows.\n  • Da sapere: il PC deve riavviarsi per eseguire il test. Il risultato appare al ritorno sul desktop. Avvisi il cliente.\n\nD. 🛟 Punto di ripristino\n  • Cos'è? Crea subito un punto di ripristino di Windows, un'istantanea del sistema a cui tornare in caso di problemi.\n  • Consiglio: lo faccia prima di qualsiasi riparazione o installazione importante.\n\n------------------------------------------------------------------------------------\n\n5. Sezione « 💽 Disco e riparazione »\n\n  • Il menu « C: » serve a scegliere l'unità da controllare.\n\nA. 🔍 CHKDSK: scansione (sola lettura)\n  • Analizza l'unità senza modificare nulla. Senza rischi, da usare per primo.\n\nB. 🛠️ CHKDSK: ripara (/f /r)\n  • Corregge gli errori e tenta di recuperare i settori danneggiati. Sull'unità di sistema la riparazione avviene al prossimo riavvio e può richiedere molto tempo.\n  • Consiglio: se la scansione segnala errori, faccia prima una copia dei dati del cliente prima di avviare la riparazione.\n\nC. ⚙️ Driver e latenza\n  • Cos'è? Un bilancio completo: dispositivi in errore, driver non firmati o vecchi, latenza DPC/ISR (causa di fruscii audio e microscatti), tempo di avvio di Windows, programmi lanciati all'avvio e lo stato dei dischi.\n  • Da sapere (importante): l'usura riguarda solo gli SSD (cicli di scrittura). Su un disco rigido, « 0 % di usura » NON significa « in salute ». Sono gli errori di lettura non corretti a indicare settori danneggiati, su qualsiasi tipo di disco: è questo l'allarme da prendere sul serio.\n\nD. 🔑 Chiave Windows (OEM)\n  • Cos'è? Recupera la chiave di licenza Windows incisa nella scheda madre (BIOS/UEFI). Serve a riattivare Windows dopo una reinstallazione ed è ripresa nel report per il cliente.\n  • Da sapere: non appare nulla se il PC non ha una chiave OEM integrata (PC assemblato, licenza Retail o digitale).\n\nE. 📦 Esporta i driver\n  • Cos'è? Salva tutti i driver di terze parti del PC in una cartella a sua scelta.\n  • Quando usarlo? Prima di una reinstallazione di Windows, per poter rimettere i driver giusti dopo.\n\nF. 📥 Importa i driver\n  • Cos'è? Reinstalla in una volta tutti i driver di una cartella di backup (la cartella creata da « Esporta i driver »).\n  • Da sapere: da usare dopo una reinstallazione, in coppia con l'esportazione. Richiede i diritti di amministratore e si consiglia un riavvio alla fine.\n\n------------------------------------------------------------------------------------\n\n6. Sezione « 🧾 Report e giornale »\n\nA. 🧾 Crea il report per il cliente\n  • Genera una pagina HTML pulita: lavori eseguiti, stato di Windows, dischi, driver e prestazioni, chiave OEM, hardware e le sue note. Si apre nel browser e si stampa in PDF con Ctrl+P.\n  • Per un report completo, esegua prima i controlli di cui vuole vedere il risultato (o usi semplicemente « Analizza tutto »).\n\nB. 📂 Cartella dei report\n  • Apre la cartella C:\\Rapport_HDD\\Rapports_Clients dove sono conservati tutti i report.\n\nC. 📒 Salva nel giornale\n  • Aggiunge l'intervento in corso (cliente, ticket, azioni eseguite) al giornale del laboratorio.\n  • File: C:\\Rapport_HDD\\journal_interventions.jsonl\n\nD. 📖 Vedi il giornale\n  • Mostra l'elenco dei suoi interventi passati per ritrovare cosa è stato fatto, quando e per chi.\n\n------------------------------------------------------------------------------------\n\n7. Opzioni collegate nella scheda Ottimizzazione\n\n  • Nella scheda 1 trova anche un profilo di intervento, un'azione di fine lavoro (per esempio spegnere o riavviare il PC) e la creazione automatica di un punto di ripristino prima di iniziare.\n  • Queste impostazioni lavorano insieme al giornale: ciò che si fa nella scheda 1 viene annotato per il report.",
+    'fr': "🩺 Onglet 9 : Diagnostic Pro (Diagnostiquer, Documenter, Rendre un rapport propre)\n════════════════════════════════════════════════════════════════════════════\n\n1. À quoi ça sert exactement ? (Le problème et la solution)\n\n  • Le problème : un client apporte un PC « qui rame » ou « qui plante ». Sans méthode, on passe du temps à fouiller Windows, et à la fin on n'a rien de propre à lui remettre ni de trace de ce qui a été fait.\n\n  • La solution : cet onglet rassemble tous les contrôles d'un diagnostic (santé de Windows, plantages, mémoire, disque, pilotes, clé Windows), produit un rapport client en une page et garde un journal de toutes vos interventions.\n\n  • Nouveau : la page est maintenant organisée en accordéon, plus aérée. Le dossier client, le gros bouton « Tout analyser » et la console de résultats restent toujours visibles ; les outils sont rangés dans trois sections qui se déplient (une seule ouverte à la fois).\n\n------------------------------------------------------------------------------------\n\n2. Le dossier client (les trois champs du haut)\n\n  • 👤 Nom du client : apparaît en tête du rapport et dans le journal.\n  • 🎫 N° de ticket : votre numéro d'intervention, pour retrouver facilement un dossier.\n  • 📝 Remarques du technicien : votre commentaire libre, recopié tel quel dans le rapport client.\n  • Tous les résultats s'affichent dans la console, en bas de l'onglet.\n\n------------------------------------------------------------------------------------\n\n3. 🚀 Tout analyser et 💡 Recommandations (les deux boutons du haut, toujours visibles)\n\n  • Qu'est-ce que c'est ? Le bouton principal. Il enchaîne tout seul la santé de Windows, les plantages, les pilotes & latences, la clé OEM et les recommandations, puis ouvre directement le rapport client.\n  • Quand l'utiliser ? Pour un diagnostic complet en un seul clic. Les trois sections ci-dessous servent à lancer un outil précis quand vous en avez besoin.\n  • 💡 Recommandations (bouton violet, à droite) : analyse les problèmes détectés et propose les actions et les outils adaptés (sauvegarde, remplacement de disque, BlueScreenView, test mémoire…). Ces conseils sont aussi repris dans le rapport client.\n\n------------------------------------------------------------------------------------\n\n4. Section « 🔎 Diagnostic détaillé »\n\nA. 🩺 Santé de Windows\n  • Qu'est-ce que c'est ? Un contrôle général : activation de Windows, antivirus, pare-feu, mises à jour disponibles, redémarrage en attente, chiffrement BitLocker et espace libre sur le disque système.\n  • Comment lire le résultat ? Chaque ligne est marquée : ✅ tout va bien, ⚠ à surveiller, ❌ problème à traiter.\n  • À savoir : la recherche de mises à jour peut durer jusqu'à une minute. L'outil reste utilisable pendant ce temps.\n\nB. 💥 Analyse des plantages\n  • Qu'est-ce que c'est ? Un examen des 30 derniers jours : écrans bleus, arrêts brutaux (coupure ou plantage), erreurs de disque ou de matériel et applications qui se ferment toutes seules.\n  • Comment lire le résultat ? Les erreurs graves (par exemple un disque qui signale un défaut) sont séparées des simples avertissements de communication, qui sont fréquents et rarement inquiétants. L'outil termine par des pistes probables (disque, mémoire, pilote, alimentation).\n  • Pourquoi c'est utile ? Cela permet de savoir où chercher au lieu de changer des pièces au hasard.\n\nC. 🧠 Test mémoire (RAM)\n  • Qu'est-ce que c'est ? Lance le diagnostic mémoire intégré à Windows.\n  • À savoir : le PC doit redémarrer pour faire le test. Le résultat s'affiche au retour sur le bureau. Pensez à prévenir le client.\n\nD. 🛡 Point de restauration\n  • Qu'est-ce que c'est ? Crée tout de suite un point de restauration Windows, une photo de l'état du système à laquelle on peut revenir en cas de problème.\n  • Conseil : faites-le avant toute réparation ou installation importante.\n\n------------------------------------------------------------------------------------\n\n5. Section « 💽 Disque & réparation »\n\n  • Le menu « C: » sert à choisir le lecteur à contrôler.\n\nA. 🔍 CHKDSK : scan (lecture seule)\n  • Analyse le lecteur sans rien modifier. Sans risque, à utiliser en premier.\n\nB. 🛠️ CHKDSK : réparer (/f /r)\n  • Corrige les erreurs et tente de récupérer les secteurs défectueux. Sur le disque système, la réparation se fait au prochain redémarrage et peut durer longtemps.\n  • Conseil : si le scan signale des erreurs, sauvegardez d'abord les données du client avant de lancer la réparation.\n\nC. ⚙️ Pilotes & latences\n  • Qu'est-ce que c'est ? Un bilan complet : périphériques en erreur, pilotes non signés ou anciens, latences DPC/ISR (responsables des grésillements audio et des micro-saccades), temps de démarrage de Windows, programmes lancés au démarrage, et l'état des disques.\n  • À savoir (important) : l'usure ne concerne que les SSD (cycles d'écriture). Sur un disque dur, « 0 % d'usure » ne veut PAS dire « bonne santé ». Ce sont les erreurs de lecture non corrigées qui signalent des secteurs défectueux, sur tout type de disque : c'est l'alerte à prendre au sérieux.\n\nD. 🔑 Clé Windows (OEM)\n  • Qu'est-ce que c'est ? Récupère la clé de licence Windows gravée dans la carte mère (BIOS/UEFI). Elle sert à réactiver Windows après une réinstallation, et elle est reprise dans le rapport client.\n  • À savoir : rien ne s'affiche si le PC n'a pas de clé OEM intégrée (PC assemblé, licence Retail ou numérique).\n\nE. 📦 Exporter les pilotes\n  • Qu'est-ce que c'est ? Sauvegarde tous les pilotes tiers du PC dans un dossier de votre choix.\n  • Quand l'utiliser ? Avant une réinstallation de Windows, pour pouvoir remettre les bons pilotes ensuite.\n\nF. 📥 Importer les pilotes\n  • Qu'est-ce que c'est ? Réinstalle en une fois tous les pilotes d'un dossier de sauvegarde (le dossier créé par « Exporter les pilotes »).\n  • À savoir : à utiliser après une réinstallation, en binôme avec l'export. Droits administrateur requis, et un redémarrage est conseillé à la fin.\n\n------------------------------------------------------------------------------------\n\n6. Section « 🧾 Rapport & journal »\n\nA. 🧾 Créer le rapport client\n  • Génère une page HTML propre : travaux réalisés, santé de Windows, disques, pilotes & performances, clé OEM, matériel et vos remarques. Elle s'ouvre dans le navigateur et s'imprime en PDF avec Ctrl+P.\n  • Pour un rapport complet, lancez d'abord les contrôles dont vous voulez voir le résultat (ou utilisez simplement « Tout analyser »).\n\nB. 📂 Dossier des rapports\n  • Ouvre le dossier C:\\Rapport_HDD\\Rapports_Clients où sont rangés tous les rapports.\n\nC. 📒 Enregistrer au journal\n  • Ajoute l'intervention en cours (client, ticket, actions réalisées) au journal de l'atelier.\n  • Fichier : C:\\Rapport_HDD\\journal_interventions.jsonl\n\nD. 📖 Voir le journal\n  • Affiche la liste de vos interventions passées pour retrouver ce qui a été fait, quand, et pour qui.\n\n------------------------------------------------------------------------------------\n\n7. Les options liées dans l'onglet Optimisation\n\n  • Dans l'onglet 1, vous trouvez aussi un profil d'intervention, une action de fin de traitement (par exemple éteindre ou redémarrer le PC) et la création automatique d'un point de restauration avant de commencer.\n  • Ces réglages travaillent avec le journal : ce qui est fait dans l'onglet 1 est noté pour le rapport.",
+    'en': '🩺 Tab 9: Pro Diagnostics (Diagnose, Document, Hand Over a Clean Report)\n════════════════════════════════════════════════════════════════════════════\n\n1. What is it for, exactly? (The problem and the solution)\n\n  • The problem: a customer brings in a PC that is "slow" or "keeps crashing". Without a method you spend time digging through Windows, and in the end you have nothing clean to hand over and no record of what was done.\n\n  • The solution: this tab gathers all the checks of a diagnosis (Windows health, crashes, memory, disk, drivers, Windows key), produces a one-page customer report and keeps a log of all your jobs.\n\n  • New: the page is now laid out as an accordion, less cluttered. The customer file, the big "Analyze everything" button and the results console stay visible at all times; the tools are grouped in three sections that fold open (one at a time).\n\n------------------------------------------------------------------------------------\n\n2. The customer file (the three fields at the top)\n\n  • 👤 Customer name: shown at the top of the report and in the log.\n  • 🎫 Ticket no.: your job number, to find a file easily later.\n  • 📝 Technician notes: your free comment, copied as-is into the customer report.\n  • All results appear in the console at the bottom of the tab.\n\n------------------------------------------------------------------------------------\n\n3. 🚀 Analyze everything and 💡 Recommendations (the two top buttons, always visible)\n\n  • What is it? The main button. It automatically runs Windows health, crashes, drivers & latency, the OEM key and the recommendations, then opens the customer report directly.\n  • When to use it? For a full diagnosis in a single click. The three sections below are for running a specific tool when you need it.\n  • 💡 Recommendations (purple button, on the right): analyzes the detected problems and suggests the right actions and tools (backup, drive replacement, BlueScreenView, memory test…). These tips are also included in the customer report.\n\n------------------------------------------------------------------------------------\n\n4. Section "🔎 Detailed diagnostic"\n\nA. 🩺 Windows health\n  • What is it? A general check: Windows activation, antivirus, firewall, available updates, pending restart, BitLocker encryption and free space on the system drive.\n  • How to read the result? Each line is marked: ✅ all good, ⚠ keep an eye on it, ❌ problem to fix.\n  • Good to know: the update search can take up to a minute. The tool stays usable meanwhile.\n\nB. 💥 Crash analysis\n  • What is it? A review of the last 30 days: blue screens, hard shutdowns (power loss or crash), disk or hardware errors and applications that close by themselves.\n  • How to read the result? Serious errors (for example a disk reporting a fault) are kept apart from simple communication warnings, which are common and rarely worrying. The tool ends with likely leads (disk, memory, driver, power supply).\n  • Why is it useful? It tells you where to look instead of replacing parts at random.\n\nC. 🧠 Memory test (RAM)\n  • What is it? Starts the memory diagnostic built into Windows.\n  • Good to know: the PC must restart to run the test. The result shows when you are back on the desktop. Warn the customer.\n\nD. 🛡 Restore point\n  • What is it? Creates a Windows restore point right now, a snapshot of the system you can go back to if something goes wrong.\n  • Tip: do it before any important repair or installation.\n\n------------------------------------------------------------------------------------\n\n5. Section "💽 Disk & repair"\n\n  • The "C:" menu chooses which drive to check.\n\nA. 🔍 CHKDSK: scan (read-only)\n  • Scans the drive without changing anything. Risk-free, use it first.\n\nB. 🛠️ CHKDSK: repair (/f /r)\n  • Fixes errors and tries to recover bad sectors. On the system drive the repair runs at the next restart and can take a long time.\n  • Tip: if the scan reports errors, back up the customer\'s data first before launching the repair.\n\nC. ⚙️ Drivers & latency\n  • What is it? A full review: devices in error, unsigned or old drivers, DPC/ISR latency (the cause of audio crackle and stutters), Windows boot time, programs launched at startup, and the state of the disks.\n  • Good to know (important): wear only applies to SSDs (write cycles). On a hard drive, "0% wear" does NOT mean "healthy". It is the uncorrected read errors that indicate bad sectors, on any drive type: that is the alert to take seriously.\n\nD. 🔑 Windows key (OEM)\n  • What is it? Recovers the Windows license key embedded in the motherboard (BIOS/UEFI). It reactivates Windows after a reinstall, and it is included in the customer report.\n  • Good to know: nothing shows if the PC has no embedded OEM key (custom PC, Retail or digital license).\n\nE. 📦 Export drivers\n  • What is it? Saves all the PC\'s third-party drivers to a folder of your choice.\n  • When to use it? Before reinstalling Windows, so you can put the right drivers back afterwards.\n\nF. 📥 Import drivers\n  • What is it? Reinstalls all the drivers from a backup folder in one go (the folder created by "Export drivers").\n  • Good to know: use it after a reinstall, as a pair with the export. Administrator rights required, and a restart is recommended at the end.\n\n------------------------------------------------------------------------------------\n\n6. Section "🧾 Report & log"\n\nA. 🧾 Create customer report\n  • Generates a clean HTML page: work done, Windows health, drives, drivers & performance, OEM key, hardware and your notes. It opens in the browser and prints to PDF with Ctrl+P.\n  • For a complete report, first run the checks whose results you want to see (or simply use "Analyze everything").\n\nB. 📂 Reports folder\n  • Opens the folder C:\\Rapport_HDD\\Rapports_Clients where all the reports are stored.\n\nC. 📒 Save to log\n  • Adds the current job (customer, ticket, actions done) to the workshop log.\n  • File: C:\\Rapport_HDD\\journal_interventions.jsonl\n\nD. 📖 View the log\n  • Shows the list of your past jobs so you can find what was done, when and for whom.\n\n------------------------------------------------------------------------------------\n\n7. Related options in the Optimization tab\n\n  • In tab 1 you will also find a job profile, an end-of-job action (for example shut down or restart the PC) and the automatic creation of a restore point before starting.\n  • These settings work together with the log: what is done in tab 1 is noted for the report.',
+    'de': '🩺 Reiter 9: Pro-Diagnose (Diagnostizieren, Dokumentieren, einen sauberen Bericht übergeben)\n════════════════════════════════════════════════════════════════════════════\n\n1. Wozu dient das genau? (Das Problem und die Lösung)\n\n  • Das Problem: Ein Kunde bringt einen PC, der „langsam ist" oder „ständig abstürzt". Ohne Methode verliert man Zeit beim Durchsuchen von Windows und hat am Ende nichts Sauberes zum Übergeben und keine Spur dessen, was getan wurde.\n\n  • Die Lösung: Dieser Reiter vereint alle Prüfungen einer Diagnose (Windows-Zustand, Abstürze, Speicher, Laufwerk, Treiber, Windows-Schlüssel), erstellt einen einseitigen Kundenbericht und führt ein Protokoll aller Aufträge.\n\n  • Neu: Die Seite ist jetzt als Akkordeon aufgebaut, übersichtlicher. Die Kundendaten, die große Schaltfläche „Alles analysieren" und die Ergebnis-Konsole bleiben immer sichtbar; die Werkzeuge sind in drei aufklappbaren Bereichen gruppiert (immer nur einer offen).\n\n------------------------------------------------------------------------------------\n\n2. Die Kundendaten (die drei Felder oben)\n\n  • 👤 Kundenname: erscheint oben im Bericht und im Protokoll.\n  • 🎫 Ticket-Nr.: Ihre Auftragsnummer, um einen Vorgang später leicht zu finden.\n  • 📝 Hinweise des Technikers: Ihr freier Kommentar, unverändert in den Kundenbericht übernommen.\n  • Alle Ergebnisse erscheinen in der Konsole unten im Reiter.\n\n------------------------------------------------------------------------------------\n\n3. 🚀 Alles analysieren und 💡 Empfehlungen (die beiden oberen Schaltflächen, immer sichtbar)\n\n  • Was ist das? Die Hauptschaltfläche. Sie führt automatisch Windows-Zustand, Abstürze, Treiber & Latenz, den OEM-Schlüssel und die Empfehlungen aus und öffnet dann direkt den Kundenbericht.\n  • Wann verwenden? Für eine vollständige Diagnose mit einem Klick. Die drei Bereiche darunter dienen dazu, bei Bedarf ein bestimmtes Werkzeug zu starten.\n  • 💡 Empfehlungen (violette Schaltfläche, rechts): analysiert die erkannten Probleme und schlägt passende Aktionen und Werkzeuge vor (Datensicherung, Laufwerkstausch, BlueScreenView, Speichertest …). Diese Hinweise erscheinen auch im Kundenbericht.\n\n------------------------------------------------------------------------------------\n\n4. Bereich „🔎 Detaildiagnose"\n\nA. 🩺 Windows-Zustand\n  • Was ist das? Eine allgemeine Prüfung: Windows-Aktivierung, Virenschutz, Firewall, verfügbare Updates, ausstehender Neustart, BitLocker-Verschlüsselung und freier Speicher auf dem Systemlaufwerk.\n  • Wie liest man das Ergebnis? Jede Zeile ist markiert: ✅ alles in Ordnung, ⚠ im Auge behalten, ❌ zu behebendes Problem.\n  • Gut zu wissen: Die Update-Suche kann bis zu einer Minute dauern. Das Werkzeug bleibt in dieser Zeit nutzbar.\n\nB. 💥 Absturzanalyse\n  • Was ist das? Eine Durchsicht der letzten 30 Tage: Bluescreens, harte Abschaltungen (Stromausfall oder Absturz), Laufwerks- oder Hardwarefehler und Anwendungen, die sich von selbst schließen.\n  • Wie liest man das Ergebnis? Schwere Fehler (zum Beispiel ein Laufwerk, das einen Defekt meldet) werden von einfachen Kommunikationswarnungen getrennt, die häufig und selten beunruhigend sind. Das Werkzeug endet mit wahrscheinlichen Spuren (Laufwerk, Speicher, Treiber, Netzteil).\n  • Warum ist das nützlich? Es zeigt, wo man suchen muss, statt wahllos Teile zu tauschen.\n\nC. 🧠 Speichertest (RAM)\n  • Was ist das? Startet die in Windows integrierte Speicherdiagnose.\n  • Gut zu wissen: Der PC muss für den Test neu starten. Das Ergebnis erscheint nach der Rückkehr zum Desktop. Weisen Sie den Kunden darauf hin.\n\nD. 🛡 Wiederherstellungspunkt\n  • Was ist das? Erstellt sofort einen Windows-Wiederherstellungspunkt, eine Momentaufnahme des Systems, zu der man bei Problemen zurückkehren kann.\n  • Tipp: Machen Sie das vor jeder wichtigen Reparatur oder Installation.\n\n------------------------------------------------------------------------------------\n\n5. Bereich „💽 Laufwerk & Reparatur"\n\n  • Das Menü „C:" wählt das zu prüfende Laufwerk.\n\nA. 🔍 CHKDSK: Scan (nur lesend)\n  • Prüft das Laufwerk, ohne etwas zu verändern. Risikofrei, zuerst verwenden.\n\nB. 🛠️ CHKDSK: reparieren (/f /r)\n  • Behebt Fehler und versucht, defekte Sektoren wiederherzustellen. Auf dem Systemlaufwerk läuft die Reparatur beim nächsten Neustart und kann lange dauern.\n  • Tipp: Wenn der Scan Fehler meldet, sichern Sie zuerst die Daten des Kunden, bevor Sie die Reparatur starten.\n\nC. ⚙️ Treiber & Latenz\n  • Was ist das? Eine vollständige Bilanz: Geräte mit Fehler, unsignierte oder alte Treiber, DPC/ISR-Latenz (Ursache für Audio-Knistern und Ruckler), Windows-Startzeit, beim Start geladene Programme und der Zustand der Laufwerke.\n  • Gut zu wissen (wichtig): Verschleiß betrifft nur SSDs (Schreibzyklen). Bei einer Festplatte bedeutet „0 % Verschleiß" NICHT „gesund". Es sind die nicht korrigierten Lesefehler, die defekte Sektoren anzeigen, bei jedem Laufwerkstyp: das ist der ernst zu nehmende Alarm.\n\nD. 🔑 Windows-Schlüssel (OEM)\n  • Was ist das? Liest den im Mainboard hinterlegten Windows-Lizenzschlüssel (BIOS/UEFI) aus. Er reaktiviert Windows nach einer Neuinstallation und wird in den Kundenbericht übernommen.\n  • Gut zu wissen: Es wird nichts angezeigt, wenn der PC keinen eingebetteten OEM-Schlüssel hat (Eigenbau-PC, Retail- oder digitale Lizenz).\n\nE. 📦 Treiber exportieren\n  • Was ist das? Sichert alle Treiber von Drittanbietern des PCs in einen Ordner Ihrer Wahl.\n  • Wann verwenden? Vor einer Windows-Neuinstallation, um die richtigen Treiber danach wieder einspielen zu können.\n\nF. 📥 Treiber importieren\n  • Was ist das? Installiert alle Treiber aus einem Sicherungsordner in einem Durchgang neu (der von „Treiber exportieren" erstellte Ordner).\n  • Gut zu wissen: Nach einer Neuinstallation verwenden, als Gegenstück zum Export. Administratorrechte erforderlich, ein Neustart wird am Ende empfohlen.\n\n------------------------------------------------------------------------------------\n\n6. Bereich „🧾 Bericht & Protokoll"\n\nA. 🧾 Kundenbericht erstellen\n  • Erzeugt eine saubere HTML-Seite: ausgeführte Arbeiten, Windows-Zustand, Laufwerke, Treiber & Leistung, OEM-Schlüssel, Hardware und Ihre Hinweise. Sie öffnet sich im Browser und wird mit Strg+P als PDF gedruckt.\n  • Für einen vollständigen Bericht führen Sie zuerst die Prüfungen aus, deren Ergebnis Sie sehen möchten (oder nutzen Sie einfach „Alles analysieren").\n\nB. 📂 Berichtsordner\n  • Öffnet den Ordner C:\\Rapport_HDD\\Rapports_Clients, in dem alle Berichte abgelegt sind.\n\nC. 📒 Im Protokoll speichern\n  • Fügt den aktuellen Auftrag (Kunde, Ticket, ausgeführte Aktionen) dem Werkstattprotokoll hinzu.\n  • Datei: C:\\Rapport_HDD\\journal_interventions.jsonl\n\nD. 📖 Protokoll anzeigen\n  • Zeigt die Liste Ihrer vergangenen Aufträge, um zu finden, was wann und für wen getan wurde.\n\n------------------------------------------------------------------------------------\n\n7. Verknüpfte Optionen im Reiter Optimierung\n\n  • In Reiter 1 finden Sie außerdem ein Auftragsprofil, eine Abschlussaktion (zum Beispiel PC herunterfahren oder neu starten) und die automatische Erstellung eines Wiederherstellungspunkts vor dem Start.\n  • Diese Einstellungen arbeiten mit dem Protokoll zusammen: Was in Reiter 1 getan wird, wird für den Bericht vermerkt.',
+    'es': '🩺 Pestaña 9: Diagnóstico Pro (Diagnosticar, Documentar, Entregar un informe limpio)\n════════════════════════════════════════════════════════════════════════════\n\n1. ¿Para qué sirve exactamente? (El problema y la solución)\n\n  • El problema: un cliente trae un PC que «va lento» o «se bloquea». Sin un método se pierde tiempo hurgando en Windows y, al final, no hay nada limpio que entregar ni rastro de lo que se hizo.\n\n  • La solución: esta pestaña reúne todos los controles de un diagnóstico (estado de Windows, fallos, memoria, disco, controladores, clave de Windows), genera un informe para el cliente de una página y mantiene un diario de todas sus intervenciones.\n\n  • Novedad: la página ahora está organizada en acordeón, más despejada. Los datos del cliente, el gran botón «Analizar todo» y la consola de resultados permanecen siempre visibles; las herramientas se agrupan en tres secciones que se despliegan (solo una abierta a la vez).\n\n------------------------------------------------------------------------------------\n\n2. Los datos del cliente (los tres campos de arriba)\n\n  • 👤 Nombre del cliente: aparece al principio del informe y en el diario.\n  • 🎫 N.º de ticket: su número de intervención, para encontrar fácilmente un expediente.\n  • 📝 Observaciones del técnico: su comentario libre, copiado tal cual en el informe del cliente.\n  • Todos los resultados aparecen en la consola, en la parte inferior de la pestaña.\n\n------------------------------------------------------------------------------------\n\n3. 🚀 Analizar todo y 💡 Recomendaciones (los dos botones de arriba, siempre visibles)\n\n  • ¿Qué es? El botón principal. Ejecuta por sí solo el estado de Windows, los fallos, los controladores y latencia, la clave OEM y las recomendaciones, y luego abre directamente el informe del cliente.\n  • ¿Cuándo usarlo? Para un diagnóstico completo con un solo clic. Las tres secciones de abajo sirven para lanzar una herramienta concreta cuando la necesite.\n  • 💡 Recomendaciones (botón violeta, a la derecha): analiza los problemas detectados y propone las acciones y herramientas adecuadas (copia de seguridad, sustitución del disco, BlueScreenView, prueba de memoria…). Estos consejos también aparecen en el informe del cliente.\n\n------------------------------------------------------------------------------------\n\n4. Sección «🔎 Diagnóstico detallado»\n\nA. 🩺 Estado de Windows\n  • ¿Qué es? Un control general: activación de Windows, antivirus, cortafuegos, actualizaciones disponibles, reinicio pendiente, cifrado BitLocker y espacio libre en la unidad del sistema.\n  • ¿Cómo leer el resultado? Cada línea está marcada: ✅ todo bien, ⚠ a vigilar, ❌ problema a resolver.\n  • A tener en cuenta: la búsqueda de actualizaciones puede durar hasta un minuto. La herramienta sigue utilizable mientras tanto.\n\nB. 💥 Análisis de fallos\n  • ¿Qué es? Un examen de los últimos 30 días: pantallazos azules, apagados bruscos (corte de corriente o bloqueo), errores de disco o de hardware y aplicaciones que se cierran solas.\n  • ¿Cómo leer el resultado? Los errores graves (por ejemplo un disco que señala un defecto) se separan de los simples avisos de comunicación, frecuentes y rara vez preocupantes. La herramienta termina con las pistas probables (disco, memoria, controlador, fuente de alimentación).\n  • ¿Por qué es útil? Permite saber dónde buscar en lugar de cambiar piezas al azar.\n\nC. 🧠 Prueba de memoria (RAM)\n  • ¿Qué es? Inicia el diagnóstico de memoria integrado en Windows.\n  • A tener en cuenta: el PC debe reiniciarse para hacer la prueba. El resultado aparece al volver al escritorio. Avise al cliente.\n\nD. 🛡 Punto de restauración\n  • ¿Qué es? Crea ahora mismo un punto de restauración de Windows, una foto del estado del sistema a la que se puede volver si algo va mal.\n  • Consejo: hágalo antes de cualquier reparación o instalación importante.\n\n------------------------------------------------------------------------------------\n\n5. Sección «💽 Disco y reparación»\n\n  • El menú «C:» sirve para elegir la unidad a controlar.\n\nA. 🔍 CHKDSK: análisis (solo lectura)\n  • Analiza la unidad sin modificar nada. Sin riesgo, úselo primero.\n\nB. 🛠️ CHKDSK: reparar (/f /r)\n  • Corrige los errores e intenta recuperar los sectores defectuosos. En la unidad del sistema la reparación se hace en el próximo reinicio y puede durar mucho.\n  • Consejo: si el análisis señala errores, haga primero una copia de los datos del cliente antes de lanzar la reparación.\n\nC. ⚙️ Controladores y latencia\n  • ¿Qué es? Un balance completo: dispositivos con error, controladores no firmados o antiguos, latencia DPC/ISR (causa de crujidos de audio y microcortes), tiempo de arranque de Windows, programas lanzados al inicio y el estado de los discos.\n  • A tener en cuenta (importante): el desgaste solo afecta a los SSD (ciclos de escritura). En un disco duro, «0 % de desgaste» NO significa «buena salud». Son los errores de lectura no corregidos los que indican sectores defectuosos, en cualquier tipo de disco: esa es la alerta importante.\n\nD. 🔑 Clave de Windows (OEM)\n  • ¿Qué es? Recupera la clave de licencia de Windows grabada en la placa base (BIOS/UEFI). Sirve para reactivar Windows tras una reinstalación y se incluye en el informe del cliente.\n  • A tener en cuenta: no aparece nada si el PC no tiene clave OEM integrada (PC ensamblado, licencia Retail o digital).\n\nE. 📦 Exportar controladores\n  • ¿Qué es? Guarda todos los controladores de terceros del PC en una carpeta de su elección.\n  • ¿Cuándo usarlo? Antes de reinstalar Windows, para poder volver a poner los controladores correctos después.\n\nF. 📥 Importar controladores\n  • ¿Qué es? Reinstala de una vez todos los controladores de una carpeta de copia (la carpeta creada por «Exportar controladores»).\n  • A tener en cuenta: úselo tras una reinstalación, en pareja con la exportación. Requiere derechos de administrador y se recomienda reiniciar al final.\n\n------------------------------------------------------------------------------------\n\n6. Sección «🧾 Informe y diario»\n\nA. 🧾 Crear informe para el cliente\n  • Genera una página HTML limpia: trabajos realizados, estado de Windows, discos, controladores y rendimiento, clave OEM, hardware y sus observaciones. Se abre en el navegador y se imprime en PDF con Ctrl+P.\n  • Para un informe completo, ejecute primero los controles cuyo resultado quiere ver (o use simplemente «Analizar todo»).\n\nB. 📂 Carpeta de informes\n  • Abre la carpeta C:\\Rapport_HDD\\Rapports_Clients donde se guardan todos los informes.\n\nC. 📒 Guardar en el diario\n  • Añade la intervención en curso (cliente, ticket, acciones realizadas) al diario del taller.\n  • Archivo: C:\\Rapport_HDD\\journal_interventions.jsonl\n\nD. 📖 Ver el diario\n  • Muestra la lista de sus intervenciones pasadas para encontrar qué se hizo, cuándo y para quién.\n\n------------------------------------------------------------------------------------\n\n7. Las opciones relacionadas en la pestaña Optimización\n\n  • En la pestaña 1 también encontrará un perfil de intervención, una acción de fin de trabajo (por ejemplo apagar o reiniciar el PC) y la creación automática de un punto de restauración antes de empezar.\n  • Estos ajustes trabajan junto con el diario: lo que se hace en la pestaña 1 se anota para el informe.',
+    'it': "🩺 Scheda 9: Diagnosi Pro (Diagnosticare, Documentare, Consegnare un report pulito)\n════════════════════════════════════════════════════════════════════════════\n\n1. A cosa serve esattamente? (Il problema e la soluzione)\n\n  • Il problema: un cliente porta un PC « lento » o « che si blocca ». Senza un metodo si perde tempo a frugare in Windows e alla fine non c'è nulla di pulito da consegnare né traccia di ciò che è stato fatto.\n\n  • La soluzione: questa scheda riunisce tutti i controlli di una diagnosi (stato di Windows, crash, memoria, disco, driver, chiave di Windows), produce un report per il cliente di una pagina e tiene un giornale di tutti i suoi interventi.\n\n  • Novità: la pagina è ora organizzata ad accordéon, più ariosa. I dati del cliente, il grande pulsante « Analizza tutto » e la console dei risultati restano sempre visibili; gli strumenti sono raggruppati in tre sezioni che si aprono (una sola aperta per volta).\n\n------------------------------------------------------------------------------------\n\n2. I dati del cliente (i tre campi in alto)\n\n  • 👤 Nome del cliente: compare in testa al report e nel giornale.\n  • 🎫 N. ticket: il suo numero di intervento, per ritrovare facilmente una pratica.\n  • 📝 Note del tecnico: il suo commento libero, copiato così com'è nel report per il cliente.\n  • Tutti i risultati appaiono nella console, in fondo alla scheda.\n\n------------------------------------------------------------------------------------\n\n3. 🚀 Analizza tutto e 💡 Raccomandazioni (i due pulsanti in alto, sempre visibili)\n\n  • Cos'è? Il pulsante principale. Esegue da solo lo stato di Windows, i crash, i driver e latenza, la chiave OEM e le raccomandazioni, poi apre direttamente il report per il cliente.\n  • Quando usarlo? Per una diagnosi completa con un solo clic. Le tre sezioni qui sotto servono ad avviare uno strumento preciso quando serve.\n  • 💡 Raccomandazioni (pulsante viola, a destra): analizza i problemi rilevati e propone le azioni e gli strumenti adatti (backup, sostituzione del disco, BlueScreenView, test di memoria…). Questi consigli compaiono anche nel report per il cliente.\n\n------------------------------------------------------------------------------------\n\n4. Sezione « 🔎 Diagnostica dettagliata »\n\nA. 🩺 Stato di Windows\n  • Cos'è? Un controllo generale: attivazione di Windows, antivirus, firewall, aggiornamenti disponibili, riavvio in sospeso, crittografia BitLocker e spazio libero sull'unità di sistema.\n  • Come leggere il risultato? Ogni riga è contrassegnata: ✅ tutto bene, ⚠ da tenere d'occhio, ❌ problema da risolvere.\n  • Da sapere: la ricerca degli aggiornamenti può richiedere fino a un minuto. Lo strumento resta utilizzabile nel frattempo.\n\nB. 💥 Analisi dei crash\n  • Cos'è? Un esame degli ultimi 30 giorni: schermate blu, spegnimenti bruschi (mancanza di corrente o blocco), errori di disco o hardware e applicazioni che si chiudono da sole.\n  • Come leggere il risultato? Gli errori gravi (per esempio un disco che segnala un guasto) sono separati dai semplici avvisi di comunicazione, frequenti e raramente preoccupanti. Lo strumento termina con le piste probabili (disco, memoria, driver, alimentatore).\n  • Perché è utile? Permette di capire dove cercare invece di sostituire pezzi a caso.\n\nC. 🧠 Test memoria (RAM)\n  • Cos'è? Avvia la diagnostica della memoria integrata in Windows.\n  • Da sapere: il PC deve riavviarsi per eseguire il test. Il risultato appare al ritorno sul desktop. Avvisi il cliente.\n\nD. 🛡 Punto di ripristino\n  • Cos'è? Crea subito un punto di ripristino di Windows, un'istantanea del sistema a cui tornare in caso di problemi.\n  • Consiglio: lo faccia prima di qualsiasi riparazione o installazione importante.\n\n------------------------------------------------------------------------------------\n\n5. Sezione « 💽 Disco e riparazione »\n\n  • Il menu « C: » serve a scegliere l'unità da controllare.\n\nA. 🔍 CHKDSK: scansione (sola lettura)\n  • Analizza l'unità senza modificare nulla. Senza rischi, da usare per primo.\n\nB. 🛠️ CHKDSK: ripara (/f /r)\n  • Corregge gli errori e tenta di recuperare i settori danneggiati. Sull'unità di sistema la riparazione avviene al prossimo riavvio e può richiedere molto tempo.\n  • Consiglio: se la scansione segnala errori, faccia prima una copia dei dati del cliente prima di avviare la riparazione.\n\nC. ⚙️ Driver e latenza\n  • Cos'è? Un bilancio completo: dispositivi in errore, driver non firmati o vecchi, latenza DPC/ISR (causa di fruscii audio e microscatti), tempo di avvio di Windows, programmi lanciati all'avvio e lo stato dei dischi.\n  • Da sapere (importante): l'usura riguarda solo gli SSD (cicli di scrittura). Su un disco rigido, « 0 % di usura » NON significa « in salute ». Sono gli errori di lettura non corretti a indicare settori danneggiati, su qualsiasi tipo di disco: è questo l'allarme da prendere sul serio.\n\nD. 🔑 Chiave Windows (OEM)\n  • Cos'è? Recupera la chiave di licenza Windows incisa nella scheda madre (BIOS/UEFI). Serve a riattivare Windows dopo una reinstallazione ed è ripresa nel report per il cliente.\n  • Da sapere: non appare nulla se il PC non ha una chiave OEM integrata (PC assemblato, licenza Retail o digitale).\n\nE. 📦 Esporta i driver\n  • Cos'è? Salva tutti i driver di terze parti del PC in una cartella a sua scelta.\n  • Quando usarlo? Prima di una reinstallazione di Windows, per poter rimettere i driver giusti dopo.\n\nF. 📥 Importa i driver\n  • Cos'è? Reinstalla in una volta tutti i driver di una cartella di backup (la cartella creata da « Esporta i driver »).\n  • Da sapere: da usare dopo una reinstallazione, in coppia con l'esportazione. Richiede i diritti di amministratore e si consiglia un riavvio alla fine.\n\n------------------------------------------------------------------------------------\n\n6. Sezione « 🧾 Report e giornale »\n\nA. 🧾 Crea il report per il cliente\n  • Genera una pagina HTML pulita: lavori eseguiti, stato di Windows, dischi, driver e prestazioni, chiave OEM, hardware e le sue note. Si apre nel browser e si stampa in PDF con Ctrl+P.\n  • Per un report completo, esegua prima i controlli di cui vuole vedere il risultato (o usi semplicemente « Analizza tutto »).\n\nB. 📂 Cartella dei report\n  • Apre la cartella C:\\Rapport_HDD\\Rapports_Clients dove sono conservati tutti i report.\n\nC. 📒 Salva nel giornale\n  • Aggiunge l'intervento in corso (cliente, ticket, azioni eseguite) al giornale del laboratorio.\n  • File: C:\\Rapport_HDD\\journal_interventions.jsonl\n\nD. 📖 Vedi il giornale\n  • Mostra l'elenco dei suoi interventi passati per ritrovare cosa è stato fatto, quando e per chi.\n\n------------------------------------------------------------------------------------\n\n7. Opzioni collegate nella scheda Ottimizzazione\n\n  • Nella scheda 1 trova anche un profilo di intervento, un'azione di fine lavoro (per esempio spegnere o riavviare il PC) e la creazione automatica di un punto di ripristino prima di iniziare.\n  • Queste impostazioni lavorano insieme al giornale: ciò che si fa nella scheda 1 viene annotato per il report.",
 }
 
 
@@ -1011,11 +1022,11 @@ class NoticeWindow(ctk.CTkToplevel):
         self.lang = lang
         
         title_text = choisir(lang,
-                             "📖 Notice & Aide — Atelier PC Booster Pro v5.1.0",
-                             "📖 Manual & Help — Atelier PC Booster Pro v5.1.0",
-                             "📖 Handbuch & Hilfe — Atelier PC Booster Pro v5.1.0",
-                             "📖 Manual y Ayuda — Atelier PC Booster Pro v5.1.0",
-                             "📖 Manuale e Guida — Atelier PC Booster Pro v5.1.0")
+                             "📖 Notice & Aide — Atelier PC Booster Pro v5.2.0",
+                             "📖 Manual & Help — Atelier PC Booster Pro v5.2.0",
+                             "📖 Handbuch & Hilfe — Atelier PC Booster Pro v5.2.0",
+                             "📖 Manual y Ayuda — Atelier PC Booster Pro v5.2.0",
+                             "📖 Manuale e Guida — Atelier PC Booster Pro v5.2.0")
         self.title(title_text)
         self.resizable(False, True)
 
@@ -1084,7 +1095,8 @@ class NoticeWindow(ctk.CTkToplevel):
                 "6. Récupération",
                 "7. Utilitaires",
                 "8. Gamers & Runtimes",
-                "9. Diagnostic Pro"
+                "9. Diagnostic Pro",
+                "★ Mode Simple"
             ],
             [
                 "1. Optimization",
@@ -1095,7 +1107,8 @@ class NoticeWindow(ctk.CTkToplevel):
                 "6. Recovery",
                 "7. Utilities",
                 "8. Gamers",
-                "9. Pro Diagnostics"
+                "9. Pro Diagnostics",
+                "★ Simple mode"
             ],
             [
                 "1. Optimierung",
@@ -1106,10 +1119,11 @@ class NoticeWindow(ctk.CTkToplevel):
                 "6. Rettung",
                 "7. Tools",
                 "8. Gamer & Runtimes",
-                "9. Diagnose Pro"
+                "9. Diagnose Pro",
+                "★ Einfacher Modus"
             ],
-            ["1. Optimización", "2. Info sistema", "3. Bloatware", "4. Discos", "5. DNS", "6. Recuperación", "7. Utilidades", "8. Gamers y Runtimes", "9. Diagnóstico Pro"],
-            ["1. Ottimizzazione", "2. Info sistema", "3. Bloatware", "4. Dischi", "5. DNS", "6. Recupero", "7. Utility", "8. Gamer e Runtime", "9. Diagnosi Pro"]
+            ["1. Optimización", "2. Info sistema", "3. Bloatware", "4. Discos", "5. DNS", "6. Recuperación", "7. Utilidades", "8. Gamers y Runtimes", "9. Diagnóstico Pro", "★ Modo Sencillo"],
+            ["1. Ottimizzazione", "2. Info sistema", "3. Bloatware", "4. Dischi", "5. DNS", "6. Recupero", "7. Utility", "8. Gamer e Runtime", "9. Diagnosi Pro", "★ Modalità Semplice"]
         )
 
         self.notice_tabs = {}
@@ -1874,7 +1888,7 @@ class NoticeWindow(ctk.CTkToplevel):
                 "\n"
                 "Each tool in this tab has a very precise, surgical role during a troubleshooting intervention:\n"
                 "\n"
-                "📥 Tool missing? When you click \"Launch\", if the program is not yet in the assets_arcade folder, the software offers to download it from the publisher's official website (always the latest version), then launches it. For publishers that offer no direct link (GPU-Z, WirelessKeyView), it opens the official page and tells you where to place the file. Nothing is downloaded without your consent.\n"
+                "📥 Tool missing? When you click \"Launch\", if the program is not yet in the assets_arcade folder, the software offers to download it from the publisher's official website (always the latest version), then launches it. For publishers that offer no direct link (GPU-Z, WirelessKeyView), it opens the official page and tells you where to place the file. Nothing is downloaded without your consent. If an automatic link no longer works, the software switches to the official page; as soon as the tool lands in your download folders (Windows, Firefox, Chrome, Edge…), it offers to put it in place and launch it.\n"
                 "\n"
                 "🛡️ Malwarebytes AdwCleaner\n"
                 "  • What is it for: A utility specialized in hunting down and removing unwanted advertising software (adware), potentially unwanted programs (PUPs), advertising toolbars and browser hijackers.\n"
@@ -1922,7 +1936,7 @@ class NoticeWindow(ctk.CTkToplevel):
                 "\n"
                 "🧩 MiniTool Partition Wizard\n"
                 "  • What is it for: An advanced partition management tool, for everything beyond simple S.M.A.R.T. monitoring and optimization: creating, resizing, moving, merging or deleting partitions, formatting a drive, or converting a disk between MBR and GPT.\n"
-                "  • What it brings to the system: Lets you prepare a brand-new drive, reorganize space on a customer's disk, or recover a disk whose partition table has become unusable. Structural operations (resizing, deleting, converting) carry a real risk of data loss if interrupted: always back up the customer's important data first (see the 🛟 Recovery & Accounts tab).\n"
+                "  • What it brings to the system: Lets you prepare a brand-new drive, reorganize space on a customer's disk, or recover a disk whose partition table has become unusable. Structural operations (resizing, deleting, converting) carry a real risk of data loss if interrupted: always back up the customer's important data first (see the 🛡 Recovery & Accounts tab).\n"
                 "\n"
                 "💥 BlueScreenView (NirSoft)\n"
                 "  • What is it for: A small free NirSoft utility that reads the \"minidump\" files Windows saves at each blue screen (BSOD) and shows, for every crash, the error code and the driver (.sys) most likely responsible.\n"
@@ -2392,7 +2406,7 @@ class NoticeWindow(ctk.CTkToplevel):
                 "\n"
                 "Jedes Tool in diesem Tab hat bei einem Reparatureinsatz eine ganz präzise, chirurgische Aufgabe:\n"
                 "\n"
-                "📥 Werkzeug fehlt? Beim Klick auf „Starten“ bietet die Software, falls das Programm noch nicht im Ordner assets_arcade liegt, an, es von der offiziellen Website des Herstellers herunterzuladen (immer die neueste Version) und startet es dann. Bei Herstellern ohne direkten Link (GPU-Z, WirelessKeyView) öffnet sie die offizielle Seite und zeigt, wohin die Datei gehört. Ohne Ihre Zustimmung wird nichts heruntergeladen.\n"
+                "📥 Werkzeug fehlt? Beim Klick auf „Starten“ bietet die Software, falls das Programm noch nicht im Ordner assets_arcade liegt, an, es von der offiziellen Website des Herstellers herunterzuladen (immer die neueste Version) und startet es dann. Bei Herstellern ohne direkten Link (GPU-Z, WirelessKeyView) öffnet sie die offizielle Seite und zeigt, wohin die Datei gehört. Ohne Ihre Zustimmung wird nichts heruntergeladen. Funktioniert ein automatischer Link nicht mehr, wechselt die Software zur offiziellen Seite; sobald das Werkzeug in Ihren Download-Ordnern ankommt (Windows, Firefox, Chrome, Edge…), bietet sie an, es einzuräumen und zu starten.\n"
                 "\n"
                 "🛡️ Malwarebytes AdwCleaner\n"
                 "  • Wofür es gut ist: Ein Hilfsprogramm, das auf das Aufspüren und Entfernen unerwünschter Werbesoftware (Adware), potenziell unerwünschter Programme (PUPs), Werbe-Symbolleisten und Browser-Hijacker spezialisiert ist.\n"
@@ -2440,7 +2454,7 @@ class NoticeWindow(ctk.CTkToplevel):
                 "\n"
                 "🧩 MiniTool Partition Wizard\n"
                 "  • Wofür es gut ist: Ein Tool für die erweiterte Partitionsverwaltung, für alles, was über die reine S.M.A.R.T.-Überwachung und Optimierung hinausgeht: Partitionen erstellen, vergrößern, verkleinern, verschieben, zusammenführen oder löschen, ein Laufwerk formatieren oder eine Festplatte zwischen MBR und GPT konvertieren.\n"
-                "  • Nutzen für das System: Ermöglicht die Vorbereitung eines neuen Laufwerks, die Neuordnung des Speicherplatzes auf der Festplatte eines Kunden oder die Rettung einer Festplatte, deren Partitionstabelle unbrauchbar geworden ist. Strukturelle Eingriffe (Vergrößern, Löschen, Konvertieren) bergen ein echtes Risiko des Datenverlusts bei Unterbrechung: Sichern Sie daher immer zuerst die wichtigen Kundendaten (siehe den Tab 🛟 Datenrettung & Konten).\n"
+                "  • Nutzen für das System: Ermöglicht die Vorbereitung eines neuen Laufwerks, die Neuordnung des Speicherplatzes auf der Festplatte eines Kunden oder die Rettung einer Festplatte, deren Partitionstabelle unbrauchbar geworden ist. Strukturelle Eingriffe (Vergrößern, Löschen, Konvertieren) bergen ein echtes Risiko des Datenverlusts bei Unterbrechung: Sichern Sie daher immer zuerst die wichtigen Kundendaten (siehe den Tab 🛡 Datenrettung & Konten).\n"
                 "\n"
                 "💥 BlueScreenView (NirSoft)\n"
                 "  • Wofür es gut ist: Ein kleines kostenloses Werkzeug von NirSoft, das die „Minidump“-Dateien liest, die Windows bei jedem Bluescreen (BSOD) speichert, und für jeden Absturz den Fehlercode und den wahrscheinlich verantwortlichen Treiber (.sys) anzeigt.\n"
@@ -2910,7 +2924,7 @@ class NoticeWindow(ctk.CTkToplevel):
                 "\n"
                 "Cada herramienta de esta pestaña tiene una función quirúrgica muy precisa durante una intervención de reparación:\n"
                 "\n"
-                "📥 ¿Falta una herramienta? Al hacer clic en «Iniciar», si el programa aún no está en la carpeta assets_arcade, el software ofrece descargarlo desde el sitio oficial del editor (siempre la última versión) y luego lo ejecuta. Para los editores que no ofrecen un enlace directo (GPU-Z, WirelessKeyView), abre la página oficial e indica dónde colocar el archivo. No se descarga nada sin su consentimiento.\n"
+                "📥 ¿Falta una herramienta? Al hacer clic en «Iniciar», si el programa aún no está en la carpeta assets_arcade, el software ofrece descargarlo desde el sitio oficial del editor (siempre la última versión) y luego lo ejecuta. Para los editores que no ofrecen un enlace directo (GPU-Z, WirelessKeyView), abre la página oficial e indica dónde colocar el archivo. No se descarga nada sin su consentimiento. Si un enlace automático ya no funciona, el programa pasa a la página oficial; en cuanto la herramienta llega a sus carpetas de descarga (Windows, Firefox, Chrome, Edge…), propone colocarla y ejecutarla.\n"
                 "\n"
                 "🛡️ Malwarebytes AdwCleaner\n"
                 "  • Para qué sirve: una utilidad especializada en rastrear y eliminar el software publicitario no deseado (adware), los programas potencialmente no deseados (PUP), las barras de herramientas publicitarias y los secuestradores de navegador.\n"
@@ -2958,7 +2972,7 @@ class NoticeWindow(ctk.CTkToplevel):
                 "\n"
                 "🧩 MiniTool Partition Wizard\n"
                 "  • Para qué sirve: una herramienta de gestión avanzada de particiones, para todo lo que va más allá de la simple supervisión S.M.A.R.T. y la optimización: crear, redimensionar, mover, fusionar o eliminar particiones, formatear una unidad, o convertir un disco entre MBR y GPT.\n"
-                "  • Aportación al sistema: permite preparar un disco nuevo, reorganizar el espacio en el disco de un cliente, o recuperar un disco cuya tabla de particiones se ha vuelto inutilizable. Las operaciones estructurales (redimensionar, eliminar, convertir) conllevan un riesgo real de pérdida de datos en caso de interrupción: haga siempre una copia de seguridad de los datos importantes del cliente primero (vea la pestaña 🛟 Recuperación y cuentas).\n"
+                "  • Aportación al sistema: permite preparar un disco nuevo, reorganizar el espacio en el disco de un cliente, o recuperar un disco cuya tabla de particiones se ha vuelto inutilizable. Las operaciones estructurales (redimensionar, eliminar, convertir) conllevan un riesgo real de pérdida de datos en caso de interrupción: haga siempre una copia de seguridad de los datos importantes del cliente primero (vea la pestaña 🛡 Recuperación y cuentas).\n"
                 "\n"
                 "💥 BlueScreenView (NirSoft)\n"
                 "  • Para qué sirve: una pequeña utilidad gratuita de NirSoft que lee los archivos «minidump» que Windows guarda en cada pantallazo azul (BSOD) y muestra, para cada fallo, el código de error y el controlador (.sys) probablemente responsable.\n"
@@ -3428,7 +3442,7 @@ class NoticeWindow(ctk.CTkToplevel):
                 "\n"
                 "Ogni strumento presente in questa scheda ha un ruolo chirurgico ben preciso durante un intervento di assistenza:\n"
                 "\n"
-                "📥 Strumento mancante? Facendo clic su «Avvia», se il programma non è ancora nella cartella assets_arcade, il software propone di scaricarlo dal sito ufficiale dell'editore (sempre l'ultima versione) e poi lo avvia. Per gli editori che non offrono un link diretto (GPU-Z, WirelessKeyView), apre la pagina ufficiale e indica dove posizionare il file. Nulla viene scaricato senza il tuo consenso.\n"
+                "📥 Strumento mancante? Facendo clic su «Avvia», se il programma non è ancora nella cartella assets_arcade, il software propone di scaricarlo dal sito ufficiale dell'editore (sempre l'ultima versione) e poi lo avvia. Per gli editori che non offrono un link diretto (GPU-Z, WirelessKeyView), apre la pagina ufficiale e indica dove posizionare il file. Nulla viene scaricato senza il tuo consenso. Se un link automatico non funziona più, il software passa alla pagina ufficiale; appena lo strumento arriva nelle cartelle di download (Windows, Firefox, Chrome, Edge…), propone di sistemarlo e avviarlo.\n"
                 "\n"
                 "🛡️ Malwarebytes AdwCleaner\n"
                 "  • A cosa serve: un'utility specializzata nella ricerca e nella rimozione di software pubblicitario indesiderato (adware), programmi potenzialmente indesiderati (PUP), barre degli strumenti pubblicitarie e dirottatori del browser.\n"
@@ -3476,7 +3490,7 @@ class NoticeWindow(ctk.CTkToplevel):
                 "\n"
                 "🧩 MiniTool Partition Wizard\n"
                 "  • A cosa serve: uno strumento di gestione avanzata delle partizioni, per tutto ciò che va oltre il semplice monitoraggio S.M.A.R.T. e l'ottimizzazione: creare, ridimensionare, spostare, unire o eliminare partizioni, formattare un'unità, oppure convertire un disco tra MBR e GPT.\n"
-                "  • Contributo al sistema: permette di preparare un disco nuovo, riorganizzare lo spazio sul disco di un cliente, oppure recuperare un disco la cui tabella delle partizioni è diventata inutilizzabile. Le operazioni strutturali (ridimensionare, eliminare, convertire) comportano un rischio reale di perdita di dati in caso di interruzione: eseguire sempre prima un backup dei dati importanti del cliente (vedere la scheda 🛟 Recupero e account).\n"
+                "  • Contributo al sistema: permette di preparare un disco nuovo, riorganizzare lo spazio sul disco di un cliente, oppure recuperare un disco la cui tabella delle partizioni è diventata inutilizzabile. Le operazioni strutturali (ridimensionare, eliminare, convertire) comportano un rischio reale di perdita di dati in caso di interruzione: eseguire sempre prima un backup dei dati importanti del cliente (vedere la scheda 🛡 Recupero e account).\n"
                 "\n"
                 "💥 BlueScreenView (NirSoft)\n"
                 "  • A cosa serve: una piccola utility gratuita di NirSoft che legge i file « minidump » salvati da Windows a ogni schermata blu (BSOD) e mostra, per ogni crash, il codice di errore e il driver (.sys) probabilmente responsabile.\n"
@@ -3798,7 +3812,7 @@ class NoticeWindow(ctk.CTkToplevel):
                 "------------------------------------------------------------------------------------\n\n"
                 "2. Rôle et description de chaque logiciel de la boîte à outils\n\n"
                 "Chaque outil présent dans cet onglet a un rôle chirurgical bien précis lors d'une intervention de dépannage :\n\n"
-                "📥 Outil absent ? Au clic sur « Lancer », si le programme n'est pas encore dans le dossier assets_arcade, le logiciel propose de le télécharger depuis le site officiel de l'éditeur (toujours la dernière version), puis le lance. Pour les éditeurs qui n'offrent pas de lien direct (GPU-Z, WirelessKeyView), il ouvre la page officielle et indique où placer le fichier. Rien n'est téléchargé sans votre accord.\n\n"
+                "📥 Outil absent ? Au clic sur « Lancer », si le programme n'est pas encore dans le dossier assets_arcade, le logiciel propose de le télécharger depuis le site officiel de l'éditeur (toujours la dernière version), puis le lance. Pour les éditeurs qui n'offrent pas de lien direct (GPU-Z, WirelessKeyView), il ouvre la page officielle et indique où placer le fichier. Rien n'est téléchargé sans votre accord. Si un lien automatique ne fonctionne plus, le logiciel bascule sur la page officielle ; dès que l'outil arrive dans vos dossiers de téléchargement (Windows, Firefox, Chrome, Edge…), il propose de le ranger et de le lancer.\n\n"
                 "🛡️ Malwarebytes AdwCleaner\n"
                 "  • À quoi ça sert : Un utilitaire spécialisé dans la traque et la suppression des logiciels publicitaires indésirables (adwares), des programmes potentiellement indésirables (PUPs), des barres d'outils publicitaires et des pirates de navigateurs.\n"
                 "  • Apport au système : Redonne instantanément de la fluidité aux navigateurs web pollués par des pop-ups intempestifs et nettoie les raccourcis corrompus par des régies publicitaires.\n\n"
@@ -3837,7 +3851,7 @@ class NoticeWindow(ctk.CTkToplevel):
                 "\n"
                 "🧩 MiniTool Partition Wizard\n"
                 "  • À quoi ça sert : Un outil de gestion avancée des partitions, pour tout ce qui dépasse la simple surveillance S.M.A.R.T. et l'optimisation : créer, redimensionner, déplacer, fusionner ou supprimer des partitions, formater un disque, ou convertir un disque entre MBR et GPT.\n"
-                "  • Apport au système : Permet de préparer un disque neuf, de réorganiser l'espace sur le disque d'un client, ou de récupérer un disque dont la table des partitions est devenue inutilisable. Les opérations structurelles (redimensionner, supprimer, convertir) comportent un vrai risque de perte de données en cas d'interruption : sauvegardez toujours les données importantes du client au préalable (voir l'onglet 🛟 Récupération & Comptes).\n"
+                "  • Apport au système : Permet de préparer un disque neuf, de réorganiser l'espace sur le disque d'un client, ou de récupérer un disque dont la table des partitions est devenue inutilisable. Les opérations structurelles (redimensionner, supprimer, convertir) comportent un vrai risque de perte de données en cas d'interruption : sauvegardez toujours les données importantes du client au préalable (voir l'onglet 🛡 Récupération & Comptes).\n"
                 "\n"
                 "💥 BlueScreenView (NirSoft)\n"
                 "  • À quoi ça sert : Un petit utilitaire gratuit de NirSoft qui lit les fichiers « minidump » enregistrés par Windows à chaque écran bleu (BSOD) et affiche, pour chaque plantage, le code d'erreur et le pilote (.sys) probablement responsable.\n"
@@ -3896,8 +3910,9 @@ class NoticeWindow(ctk.CTkToplevel):
             )
 
         self.txt_9.insert("1.0", NOTICE_DIAGNOSTIC.get(self.lang, NOTICE_DIAGNOSTIC["en"]))
+        self.txt_10.insert("1.0", NOTICE_SIMPLE.get(self.lang, NOTICE_SIMPLE["en"]))
 
-        for idx in range(1, 10):
+        for idx in range(1, 11):
             box = getattr(self, f"txt_{idx}", None)
             if box:
                 self.mettre_en_forme_texte(box)
@@ -4040,7 +4055,10 @@ class LanguageSelectionWindow(ctk.CTkToplevel):
     def confirm_and_launch(self):
         chosen_lang = self.lang_mapping.get(self.lang_optionmenu.get(), "fr") if hasattr(self, "lang_optionmenu") else "fr"
         self.parent.init_app(chosen_lang)
-        self.destroy()
+        # On cache tout de suite, on détruit un peu plus tard : Tk a encore un « focus » en attente sur le
+        # bouton cliqué, et le détruire immédiatement écrivait une erreur (sans conséquence) dans le journal.
+        self.withdraw()
+        self.after(500, self.destroy)
 
 
 class ToolTip:
@@ -4459,7 +4477,7 @@ SOURCES_UTILITAIRES = {
                                              r"%ProgramFiles(x86)%\MiniTool Partition Wizard*\partitionwizard.exe",
                                              r"%ProgramFiles%\MiniTool*\partitionwizard.exe"]},
 }
-_UA_UTILITAIRES = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AtelierPCBooster/" + "5.1"
+_UA_UTILITAIRES = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AtelierPCBooster/" + "5.2"
 
 
 def cle_utilitaire(filename):
@@ -4512,13 +4530,15 @@ def trouver_utilitaire(filename):
 
 def utilitaire_telechargeable(filename):
     s = SOURCES_UTILITAIRES.get(cle_utilitaire(filename), {})
+    if lien_en_echec(filename):   # le lien automatique a échoué récemment : on passe par la page officielle
+        return False
     return any(k in s for k in ("zip", "zip_page", "exe", "sfx_page"))
 
 
 def _http_get(url, timeout=60):
     import urllib.request
     # SourceForge sert une page d'attente aux navigateurs, et le fichier directement aux programmes
-    ua = "AtelierPCBooster/5.1" if "sourceforge.net" in url else _UA_UTILITAIRES
+    ua = "AtelierPCBooster/5.2" if "sourceforge.net" in url else _UA_UTILITAIRES
     req = urllib.request.Request(url, headers={"User-Agent": ua})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
@@ -4630,7 +4650,155 @@ def telecharger_utilitaire(filename):
     return chemin
 
 
-APP_VERSION = "v5.1.0"
+# ---------- Liens de secours : si un lien automatique ne marche plus, on bascule sur la page officielle ----------
+DELAI_NOUVEL_ESSAI = 3 * 24 * 3600   # après un échec, on réessaie le téléchargement automatique au bout de 3 jours
+
+
+def lien_en_echec(filename):
+    try:
+        t = (lire_preferences().get("liens_en_echec") or {}).get(cle_utilitaire(filename))
+        return bool(t) and time.time() - float(t) < DELAI_NOUVEL_ESSAI
+    except Exception:
+        return False
+
+
+def noter_lien(filename, echec):
+    d = dict(lire_preferences().get("liens_en_echec") or {})
+    if echec:
+        d[cle_utilitaire(filename)] = time.time()
+    else:
+        d.pop(cle_utilitaire(filename), None)
+    ecrire_preference("liens_en_echec", d)
+
+
+# Noms des fichiers tels que les sites officiels les donnent, pour les retrouver dans « Téléchargements »
+MOTIFS_TELECHARGEMENTS = {
+    "Autoruns": ["Autoruns*.zip"], "ProcessExplorer": ["ProcessExplorer*.zip"], "tcpview": ["TCPView*.zip"],
+    "BlueScreenView": ["bluescreenview*.zip"], "cpuz": ["cpu-z*.zip"], "HWMonitor": ["hwmonitor*.zip"],
+    "Malwarebytes AdwCleaner.exe": ["adwcleaner*.exe"], "CrystalDiskInfo": ["CrystalDiskInfo*.zip"],
+    "BleachBit": ["BleachBit*portable*.zip"], "GPU-Z.2.71.0.exe": ["GPU-Z*.exe"],
+    "WirelessKeyView": ["WirelessKeyView*.exe", "wirelesskeyview*.zip"],
+    "MiniTool Partition Magic": ["pw*portable*.zip"],
+}
+
+
+def dossier_telechargements():
+    """Dossier « Téléchargements » de Windows (même s'il a été déplacé sur un autre disque)."""
+    try:
+        import uuid as _uuid
+
+        class _GUID(ctypes.Structure):
+            _fields_ = [("d1", ctypes.c_ulong), ("d2", ctypes.c_ushort), ("d3", ctypes.c_ushort), ("d4", ctypes.c_ubyte * 8)]
+        u = _uuid.UUID("{374DE290-123F-4565-9164-39C4925E467B}")
+        g = _GUID(u.fields[0], u.fields[1], u.fields[2], (ctypes.c_ubyte * 8)(*u.bytes[8:]))
+        p = ctypes.c_wchar_p()
+        if ctypes.windll.shell32.SHGetKnownFolderPath(ctypes.byref(g), 0, None, ctypes.byref(p)) == 0:
+            chemin = p.value
+            ctypes.windll.ole32.CoTaskMemFree(p)
+            if chemin and os.path.isdir(chemin):
+                return chemin
+    except Exception:
+        pass
+    return os.path.join(os.path.expanduser("~"), "Downloads")
+
+
+def dossiers_telechargements():
+    """Dossier Téléchargements de Windows + dossiers réglés dans les navigateurs (Firefox, Chrome, Edge...),
+    car beaucoup de gens enregistrent leurs téléchargements ailleurs (autre disque, dossier perso)."""
+    import glob as _g
+    res = [dossier_telechargements()]
+    appdata, local = os.environ.get("APPDATA", ""), os.environ.get("LOCALAPPDATA", "")
+    # Firefox : prefs.js -> user_pref("browser.download.dir", "E:\\Dossier");
+    for prefs in _g.glob(os.path.join(appdata, "Mozilla", "Firefox", "Profiles", "*", "prefs.js")):
+        try:
+            with open(prefs, "r", encoding="utf-8", errors="ignore") as f:
+                m = re.search(r'user_pref\("browser\.download\.dir",\s*"(.+?)"\);', f.read())
+            if m:
+                res.append(m.group(1).replace("\\\\", "\\"))  # E:\\\\Dossier -> E:\\Dossier (accents conservés)
+        except Exception:
+            pass
+    # Chrome, Edge, Brave, Opera : fichier Preferences (JSON) -> download.default_directory
+    for motif in (os.path.join(local, "Google", "Chrome", "User Data", "*", "Preferences"),
+                  os.path.join(local, "Microsoft", "Edge", "User Data", "*", "Preferences"),
+                  os.path.join(local, "BraveSoftware", "Brave-Browser", "User Data", "*", "Preferences"),
+                  os.path.join(appdata, "Opera Software", "Opera Stable", "Preferences")):
+        for prefs in _g.glob(motif):
+            try:
+                with open(prefs, "r", encoding="utf-8", errors="ignore") as f:
+                    d = json.load(f).get("download", {})
+                for k in ("default_directory", "last_directory"):
+                    if d.get(k):
+                        res.append(d[k])
+            except Exception:
+                pass
+    vus, uniques = set(), []
+    for d in res:
+        cle = os.path.normcase(os.path.normpath(d or ""))
+        if d and cle not in vus and os.path.isdir(d):
+            vus.add(cle)
+            uniques.append(d)
+    return uniques
+
+
+def chercher_dans_telechargements(filename, depuis=0.0):
+    """Fichier de l'outil présent dans un dossier de téléchargements (le plus récent), ou None."""
+    import glob as _g
+    trouves = []
+    for base, motif in ((b, m) for b in dossiers_telechargements() for m in MOTIFS_TELECHARGEMENTS.get(cle_utilitaire(filename), [])):
+        for f in _g.glob(os.path.join(_g.escape(base), motif)):
+            if f.lower().endswith((".crdownload", ".part", ".tmp", ".partial")):
+                continue
+            try:
+                if os.path.getmtime(f) >= depuis and os.path.getsize(f) > 0:
+                    trouves.append(f)
+            except OSError:
+                pass
+    return max(trouves, key=os.path.getmtime) if trouves else None
+
+
+class ArchiveProtegee(Exception):
+    """Archive protégée par mot de passe : l'utilisateur la décompresse lui-même."""
+    def __init__(self, dossier):
+        super().__init__(dossier)
+        self.dossier = dossier
+
+
+def ranger_depuis_telechargements(filename, source):
+    """Range l'outil téléchargé à la main (zip décompressé, ou exe déplacé) là où l'appli le cherche."""
+    import io as _io
+    import zipfile as _zip
+    cle = cle_utilitaire(filename)
+    base = _dossier_ecriture_utilitaires()
+    if source.lower().endswith(".zip"):
+        dossier = os.path.join(base, cle)
+        os.makedirs(dossier, exist_ok=True)
+        try:
+            with _zip.ZipFile(source) as z:
+                if any(m.flag_bits & 0x1 for m in z.infolist()):
+                    raise RuntimeError("encrypted")
+                for m in z.infolist():
+                    cible = os.path.realpath(os.path.join(dossier, m.filename))
+                    if not cible.startswith(os.path.realpath(dossier) + os.sep):
+                        continue
+                    z.extract(m, dossier)
+        except RuntimeError:
+            shutil.move(source, os.path.join(dossier, os.path.basename(source)))
+            raise ArchiveProtegee(dossier)
+        shutil.move(source, os.path.join(dossier, os.path.basename(source)))
+    else:
+        if cle == filename:   # outil d'un seul fichier (GPU-Z, AdwCleaner)
+            cible = os.path.join(base, os.path.basename(source) if "*" in str(SOURCES_UTILITAIRES.get(cle, {}).get("motif", "")) else filename)
+        else:
+            cible = os.path.join(base, cle, os.path.basename(source))
+        os.makedirs(os.path.dirname(cible), exist_ok=True)
+        try:
+            shutil.move(source, cible)
+        except OSError:   # programme encore ouvert, ou fichier verrouillé : on le copie et on laisse l'original
+            shutil.copy2(source, cible)
+    return trouver_utilitaire(filename)
+
+
+APP_VERSION = "v5.2.0"
 
 # ---------- Verification des mises a jour (Releases GitHub) ----------
 DEPOT_GITHUB = "martial-atelier-reset/atelier-pc-booster-pro"
@@ -4657,6 +4825,33 @@ def derniere_version_github(timeout=8):
         return tag, d.get("html_url") or f"https://github.com/{DEPOT_GITHUB}/releases/latest", (d.get("body") or "").strip()
     except Exception:
         return None
+
+URL_PROJET = f"https://github.com/{DEPOT_GITHUB}"
+# QR code vers la page du projet (généré une fois pour toutes : aucune bibliothèque en plus)
+QR_PROJET_B64 = "iVBORw0KGgoAAAANSUhEUgAAAa4AAAGuAQAAAADgjt83AAAC20lEQVR42u1cMY7jMBDjnAKkVH6Qpzg/uDftz+yn7A+UMoAMXiGNJB+u2uKaoYpg4800AjEiOZSN+ME6f+FHS2UqU5nKVBa77LS+HgDwNgNwGo7HaWaP/hcO/5V2MlwZSFaQJLlnsn8tAIBEbCSxFWD9L6t2MmLZYaOD2A32yiR3byj8ejTO6u1GOxms7Pb3g43nDYelagDA4zdgQKraSZWNZWZ3ArmCOwBs33eS/Jh2UmUbOYyT0zovyRU4nhX2et8JINEJi3YyYlkTLy8A3HNFEzUTNF/PjwFvMzO7aSdjapy5ausqZElTz6wyyH+nnYyohHcAQPZjZ2vCuGL96j8RSiKjhCxAbyPFsUGS2KalgiSUREWJd4vUDhsHyJS/yZtMgVy1sLxkzyS20UaQe/Noz3bM1iLvNXYvadJ3K8OXbzx29BKnKUJJWI1TgN43cici2PzZRfeIvcZWwr1b5AGa1mQquCPRQaNeEngmXNb578RLA83uErnLIKEkJi+B267NJdmuyGkrD8UslMRFicdI+hGzgKZJnpJ8mCOUhOQli8YBXPp2ZdNt18lyhZKwZe+bd4v8MYfK2ZNJyGQPIHU5rJ0MeeL8o40swrikiwJSLwk6x8nVZW7xoV6f7aRlWDwMWO1kSO91EFe62dri0ONZt+nFS0LPhN1iHQ7aTNOvH5rjhL5pMeMDqU+Hdyx01S0V+SXR2eu05HvfWCWy5jjqJRz3svq0bwQcC5aQifyS8Hf7JhuZ4TTnsZfzSCiJnGi8JFuX/NoSLVGiURl6ruTED5s1Td/jbEJJ4Glfj5aka77E09G7ZsLiJdNBu4rgvF7KkasmXtKjAnP069nGxS/JctWEkiXCOKMly7RPvAR6M0Wnq9byArjTgEQcDxgB0I7nx6idROh3DiTyy27eMspp2L47juyF04bJpp0MrHHWu1rLhS3klaHoxAlXZnrfq8pUpjKVqey/lP0BgRbGs9FfYIoAAAAASUVORK5CYII="
+
+
+def _fichier_preferences():
+    return os.path.join(os.environ.get("SystemDrive", "C:") + os.sep, "Rapport_HDD", "preferences.json")
+
+
+def lire_preferences():
+    try:
+        with open(_fichier_preferences(), "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def ecrire_preference(cle, valeur):
+    try:
+        d = lire_preferences()
+        d[cle] = valeur
+        os.makedirs(os.path.dirname(_fichier_preferences()), exist_ok=True)
+        with open(_fichier_preferences(), "w", encoding="utf-8") as f:
+            json.dump(d, f, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
 
 # ==========================================================
 #  V5 : DIAGNOSTIC PRO, SÉCURITÉ ET TRAÇABILITÉ
@@ -4765,12 +4960,18 @@ RAPPORTS_CLIENTS_DIR = os.path.join(RAPPORT_DIR, "Rapports_Clients")
 
 
 def executer_powershell(script, timeout=180):
-    """Exécute un script PowerShell (encodé, sans fenêtre). Renvoie (code, sortie texte)."""
+    """Exécute un script PowerShell (sans fenêtre). Renvoie (code, sortie texte).
+    Le script est écrit en clair dans un fichier .ps1 temporaire, lisible et vérifiable,
+    au lieu d'une commande encodée (-EncodedCommand), que les antivirus jugent suspecte."""
+    import tempfile as _tf
+    chemin = None
     try:
-        entete = "[Console]::OutputEncoding=[Text.Encoding]::UTF8;$ProgressPreference='SilentlyContinue';"
-        enc = _b64.b64encode((entete + script).encode("utf-16-le")).decode("ascii")
+        entete = "[Console]::OutputEncoding=[Text.Encoding]::UTF8;$ProgressPreference='SilentlyContinue'\n"
+        fd, chemin = _tf.mkstemp(prefix="AtelierPCBooster_", suffix=".ps1")
+        with os.fdopen(fd, "w", encoding="utf-8-sig") as f:
+            f.write(entete + script)
         r = subprocess.run(
-            ["powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-EncodedCommand", enc],
+            ["powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "RemoteSigned", "-File", chemin],
             capture_output=True, text=True, encoding="utf-8", errors="ignore",
             timeout=timeout, creationflags=CREATE_NO_WINDOW,
         )
@@ -4779,6 +4980,12 @@ def executer_powershell(script, timeout=180):
         return -2, "TIMEOUT"
     except Exception as e:
         return -1, "ERR " + str(e)
+    finally:
+        if chemin:
+            try:
+                os.remove(chemin)
+            except OSError:
+                pass
 
 
 # ---------- DNS : mesure de rapidité (requêtes UDP directes, sans outil externe) ----------
@@ -5303,18 +5510,21 @@ def taille_lisible(octets, tr):
 def construire_rapport_html(d, tr, banniere_b64=""):
     """Rapport d'intervention client (HTML autonome, prêt à imprimer en PDF depuis le navigateur)."""
     e = lambda s: _html.escape(str(s))
-    titre = tr("Rapport d'intervention", "Service report", "Servicebericht", "Informe de intervención", "Rapporto di intervento")
+    titre = d.get("titre") or tr("Rapport d'intervention", "Service report", "Servicebericht", "Informe de intervención", "Rapporto di intervento")
     blocs = []
 
     def section(titre_s, contenu):
         blocs.append(f'<section><h2>{e(titre_s)}</h2>{contenu}</section>')
 
     # Résumé
-    lignes = [
-        (tr("Date", "Date", "Datum", "Fecha", "Data"), d.get("date", "")),
-        (tr("Client", "Customer", "Kunde", "Cliente", "Cliente"), d.get("client") or "—"),
-        (tr("N° de ticket", "Ticket no.", "Ticket-Nr.", "N.º de ticket", "N. ticket"), d.get("ticket") or "—"),
-    ]
+    lignes = [(tr("Date", "Date", "Datum", "Fecha", "Data"), d.get("date", ""))]
+    if not d.get("simple") or d.get("client") or d.get("ticket"):
+        lignes += [
+            (tr("Client", "Customer", "Kunde", "Cliente", "Cliente"), d.get("client") or "—"),
+            (tr("N° de ticket", "Ticket no.", "Ticket-Nr.", "N.º de ticket", "N. ticket"), d.get("ticket") or "—"),
+        ]
+    if d.get("pc"):
+        lignes.append((tr("Ordinateur", "Computer", "Computer", "Equipo", "Computer"), d["pc"]))
     resume = "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in lignes)
     section(tr("Informations", "Information", "Informationen", "Información", "Informazioni"), f'<table class="kv">{resume}</table>')
 
@@ -5330,6 +5540,12 @@ def construire_rapport_html(d, tr, banniere_b64=""):
     else:
         section(tr("Travaux réalisés", "Work performed", "Durchgeführte Arbeiten", "Trabajos realizados", "Lavori eseguiti"),
                 f'<p class="mut">{e(tr("Aucune action enregistrée pendant cette session.", "No action recorded during this session.", "Keine Aktion in dieser Sitzung aufgezeichnet.", "Ninguna acción registrada durante esta sesión.", "Nessuna azione registrata durante questa sessione."))}</p>')
+
+    # Sections supplémentaires (ex. mode Simple : état avant / après)
+    for titre_s, items in d.get("sections_extra") or []:
+        if items:
+            li = "".join(f'<li class="{e(n)}"><span class="ic">{ICONES_NIVEAU.get(n, "")}</span>{e(t)}</li>' for n, t in items if t != "")
+            section(titre_s, f'<ul class="lines">{li}</ul>')
 
     # Santé / plantages
     for cle, titre_s in (("sante", tr("Santé de Windows", "Windows health", "Windows-Zustand", "Estado de Windows", "Stato di Windows")),
@@ -5424,6 +5640,7 @@ class DiagnosticProMixin:
             return 0
 
     def dp_ecrire(self, texte, effacer=False):
+        journal_fichier(texte)
         def _w():
             try:
                 if effacer:
@@ -5460,7 +5677,7 @@ class DiagnosticProMixin:
     # ------------------------------------------------------------------ point de restauration
     def dp_creer_point_restauration(self):
         tr = self.tr
-        self.log_info(tr("🛟 Création d'un point de restauration Windows...", "🛟 Creating a Windows restore point...", "🛟 Windows-Wiederherstellungspunkt wird erstellt...", "🛟 Creando un punto de restauración de Windows...", "🛟 Creazione di un punto di ripristino di Windows..."))
+        self.log_info(tr("🛡 Création d'un point de restauration Windows...", "🛡 Creating a Windows restore point...", "🛡 Windows-Wiederherstellungspunkt wird erstellt...", "🛡 Creando un punto de restauración de Windows...", "🛡 Creazione di un punto di ripristino di Windows..."))
         code, sortie = executer_powershell(PS_POINT_RESTAURATION, 240)
         ok = sortie.strip().endswith("OK")
         if ok:
@@ -5646,7 +5863,7 @@ class DiagnosticProMixin:
         self.btn_dp_mem = action(s1, tr("🧠 Test mémoire (RAM)", "🧠 Memory test (RAM)", "🧠 Speichertest (RAM)", "🧠 Prueba de memoria (RAM)", "🧠 Test memoria (RAM)"),
                                  self.dp_memoire, COUL_VIOLET, COUL_VIOLET_H, 1, 0, span=2,
                                  tip=tr("Lance le diagnostic mémoire de Windows (redémarrage nécessaire).", "Starts the Windows memory diagnostic (restart required).", "Startet die Windows-Speicherdiagnose (Neustart erforderlich).", "Inicia el diagnóstico de memoria de Windows (requiere reinicio).", "Avvia la diagnostica memoria di Windows (richiede riavvio)."))
-        self.btn_dp_restore = action(s1, tr("🛟 Point de restauration", "🛟 Restore point", "🛟 Wiederherstellungspunkt", "🛟 Punto de restauración", "🛟 Punto di ripristino"),
+        self.btn_dp_restore = action(s1, tr("🛡 Point de restauration", "🛡 Restore point", "🛡 Wiederherstellungspunkt", "🛡 Punto de restauración", "🛡 Punto di ripristino"),
                                      self.dp_bouton_restauration, COUL_BLEU, COUL_BLEU_H, 1, 2, span=2,
                                      tip=tr("Crée tout de suite un point de restauration Windows.", "Creates a Windows restore point right now.", "Erstellt sofort einen Windows-Wiederherstellungspunkt.", "Crea ahora mismo un punto de restauración de Windows.", "Crea subito un punto di ripristino di Windows."))
 
@@ -6015,7 +6232,12 @@ class DiagnosticProMixin:
         try:
             volumes = (cache or {}).get("disques", {}).get("volumes", {})
             for lettre, v in sorted(volumes.items()):
-                res.append({"lettre": lettre, "label": v.get("label", ""), "free": v.get("free", 0), "total": v.get("total", 0),
+                libre, total = v.get("free", 0), v.get("total", 0)
+                try:  # valeurs du jour (le cache date du dernier audit, parfois vieux de plusieurs semaines)
+                    total, _u, libre = shutil.disk_usage(f"{lettre.strip(':')}:\\")
+                except Exception:
+                    pass
+                res.append({"lettre": lettre, "label": v.get("label", ""), "free": libre, "total": total,
                             "frag": v.get("fragmentation", ""), "date": v.get("date_scan")})
         except Exception:
             pass
@@ -6785,7 +7007,1633 @@ CODES_PERIPH = {
 # ========================== fin PATCH v5.1 moteur SAM / pilotes ==========================
 
 
-class AtelierBoosterApp(DiagnosticProMixin, ctk.CTk):
+
+# ============================================================================================
+#                          MODE SIMPLE : bilan automatique + maintenance en 1 clic
+# ============================================================================================
+# Le logiciel s'ouvre sur cet écran. Le bilan ne fait que LIRE (aucune modification).
+# Le gros bouton enchaîne des actions sans risque, déjà utilisées dans l'onglet Optimisation.
+# Tout ce qui est puissant ou délicat reste dans le mode Atelier (les 9 onglets habituels).
+
+SIMPLE_COULEURS = {"ok": "#2ECC71", "warn": "#FFB300", "bad": "#FF5252", "info": "#7C8BA0", "wait": "#4A5A70"}
+SIMPLE_VERT, SIMPLE_VERT_H = "#1E9E5A", "#178049"
+JOURNAL_TECHNIQUE = os.path.join(RAPPORT_DIR, "journal_technique.log")
+_verrou_journal = threading.Lock()
+
+
+def journal_fichier(texte):
+    """Ajoute une ligne horodatée au journal technique (pour l'assistance). Ne lève jamais d'erreur."""
+    try:
+        with _verrou_journal:
+            os.makedirs(RAPPORT_DIR, exist_ok=True)
+            try:
+                if os.path.getsize(JOURNAL_TECHNIQUE) > 2 * 1024 * 1024:  # rotation à 2 Mo
+                    ancien = JOURNAL_TECHNIQUE + ".old"
+                    if os.path.exists(ancien):
+                        os.remove(ancien)
+                    os.replace(JOURNAL_TECHNIQUE, ancien)
+            except OSError:
+                pass
+            with open(JOURNAL_TECHNIQUE, "a", encoding="utf-8") as f:
+                for ligne in str(texte).splitlines() or [""]:
+                    if ligne.strip():
+                        f.write(time.strftime("%Y-%m-%d %H:%M:%S ") + ligne.rstrip() + "\n")
+    except Exception:
+        pass
+
+
+def _journal_exception(type_, valeur, tb):
+    try:
+        import traceback as _tb
+        journal_fichier("[ERREUR] " + "".join(_tb.format_exception(type_, valeur, tb)))
+    except Exception:
+        pass
+
+
+def installer_journal_erreurs():
+    """Les erreurs imprévues sont aussi écrites dans le journal technique."""
+    ancien = sys.excepthook
+
+    def _hook(t, v, tb):
+        _journal_exception(t, v, tb)
+        try:
+            ancien(t, v, tb)
+        except Exception:
+            pass
+    sys.excepthook = _hook
+    try:
+        threading.excepthook = lambda a: _journal_exception(a.exc_type, a.exc_value, a.exc_traceback)
+    except Exception:
+        pass
+
+
+def taille_dossier(chemin):
+    total = 0
+    for racine, _dirs, fichiers in os.walk(chemin, onerror=lambda e: None):
+        for nom in fichiers:
+            try:
+                total += os.path.getsize(os.path.join(racine, nom))
+            except OSError:
+                pass
+    return total
+
+
+def vider_dossier(chemin):
+    """Supprime le CONTENU d'un dossier (pas le dossier lui-même). Les fichiers verrouillés sont ignorés.
+    Renvoie le nombre d'octets réellement supprimés."""
+    libere = 0
+    if not chemin or not os.path.isdir(chemin):
+        return 0
+    for racine, dirs, fichiers in os.walk(chemin, topdown=False, onerror=lambda e: None):
+        for nom in fichiers:
+            p = os.path.join(racine, nom)
+            try:
+                t = os.path.getsize(p)
+                os.remove(p)
+                libere += t
+            except OSError:
+                pass
+        if racine != chemin:
+            try:
+                os.rmdir(racine)
+            except OSError:
+                pass
+    return libere
+
+
+def _profils_chromium():
+    """(exe, dossier 'User Data') des navigateurs Chromium courants."""
+    local = os.environ.get("LOCALAPPDATA", "")
+    return [
+        ("chrome.exe", os.path.join(local, "Google", "Chrome", "User Data")),
+        ("msedge.exe", os.path.join(local, "Microsoft", "Edge", "User Data")),
+        ("brave.exe", os.path.join(local, "BraveSoftware", "Brave-Browser", "User Data")),
+        ("opera.exe", os.path.join(os.environ.get("APPDATA", ""), "Opera Software", "Opera Stable")),
+    ]
+
+
+def dossiers_cache_par_navigateur():
+    """{nom du navigateur: [dossiers de cache]} (pages web en mémoire : sans risque, le navigateur les recrée)."""
+    res = {}
+    for exe, base in _profils_chromium():
+        if not os.path.isdir(base):
+            continue
+        nom = NOMS_NAVIGATEURS.get(exe, exe)
+        profils = [base, os.path.join(base, "Default")] + _glob.glob(os.path.join(base, "Profile *"))
+        for prof in profils:
+            for sous in (("Cache",), ("Code Cache",), ("GPUCache",)):
+                p = os.path.join(prof, *sous)
+                if os.path.isdir(p) and p not in res.get(nom, []):
+                    res.setdefault(nom, []).append(p)
+    for p in _glob.glob(os.path.join(os.environ.get("LOCALAPPDATA", ""), "Mozilla", "Firefox", "Profiles", "*", "cache2")):
+        if os.path.isdir(p):
+            res.setdefault("Firefox", []).append(p)
+    return res
+
+
+def dossiers_cache_navigateurs():
+    return [d for liste in dossiers_cache_par_navigateur().values() for d in liste]
+
+
+def fichiers_cookies_navigateurs():
+    """{exe: [fichiers de cookies]}"""
+    res = {}
+    for exe, base in _profils_chromium():
+        if not os.path.isdir(base):
+            continue
+        profils = [base, os.path.join(base, "Default")] + _glob.glob(os.path.join(base, "Profile *"))
+        for prof in profils:
+            for rel in (("Network", "Cookies"), ("Network", "Cookies-journal"), ("Cookies",), ("Cookies-journal",)):
+                p = os.path.join(prof, *rel)
+                if os.path.isfile(p):
+                    res.setdefault(exe, []).append(p)
+    for prof in _glob.glob(os.path.join(os.environ.get("APPDATA", ""), "Mozilla", "Firefox", "Profiles", "*")):
+        for nom in ("cookies.sqlite", "cookies.sqlite-wal", "cookies.sqlite-shm"):
+            p = os.path.join(prof, nom)
+            if os.path.isfile(p):
+                res.setdefault("firefox.exe", []).append(p)
+    return res
+
+
+def processus_ouverts():
+    try:
+        r = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, text=True,
+                           encoding=page_oem(), errors="ignore", creationflags=CREATE_NO_WINDOW, timeout=20)
+        return {l.split('","')[0].strip('"').lower() for l in r.stdout.splitlines() if l.strip()}
+    except Exception:
+        return set()
+
+
+NOMS_NAVIGATEURS = {"chrome.exe": "Chrome", "msedge.exe": "Edge", "brave.exe": "Brave", "opera.exe": "Opera", "firefox.exe": "Firefox"}
+
+PS_BILAN_SIMPLE = r'''
+$ErrorActionPreference='SilentlyContinue'
+Get-PhysicalDisk | ForEach-Object {
+  $pd=$_; $c=$pd | Get-StorageReliabilityCounter; $l=@()
+  Get-Partition -DiskNumber $pd.DeviceId | ForEach-Object { if($_.DriveLetter){ $l += ($_.DriveLetter + ':') } }
+  "DISK|$($pd.DeviceId)|$($pd.FriendlyName)|$($pd.HealthStatus)|$($c.Wear)|$($c.ReadErrorsUncorrected)|$($l -join ',')"
+}
+$p=@(Get-CimInstance -Namespace root\wmi -ClassName MSStorageDriver_FailurePredictStatus | Where-Object { $_.PredictFailure })
+"PRED=$($p.Count)"
+$since=(Get-Date).AddDays(-30)
+"DISKEVT=" + @(Get-WinEvent -FilterHashtable @{LogName='System';ProviderName='disk';Id=7,55;StartTime=$since}).Count
+"STARTUP=" + @(Get-CimInstance Win32_StartupCommand).Count
+$rb=$false
+if(Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending'){$rb=$true}
+if(Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired'){$rb=$true}
+"REBOOT=$rb"
+$t=0; try { (New-Object -ComObject Shell.Application).NameSpace(10).Items() | ForEach-Object { $t += $_.Size } } catch {}
+"RECYCLE=$t"
+try { "IMG=" + (Repair-WindowsImage -Online -CheckHealth).ImageHealthState } catch { "IMG=?" }
+'''
+
+PS_BILAN_MAJ = r'''
+$ErrorActionPreference='SilentlyContinue'
+try { $s=New-Object -ComObject Microsoft.Update.Session; $r=$s.CreateUpdateSearcher().Search("IsInstalled=0 and IsHidden=0 and Type='Software'"); "UPD=$($r.Updates.Count)" } catch { "UPD=?" }
+'''
+
+
+def analyser_bilan_simple(sortie):
+    """Sortie de PS_BILAN_SIMPLE -> dict."""
+    info = {"disques": [], "pred": 0, "diskevt": 0, "startup": None, "reboot": False, "recycle": 0, "img": "?"}
+    etats = {"0": "Healthy", "1": "Warning", "2": "Unhealthy", "5": "Unknown"}
+    for ligne in (sortie or "").splitlines():
+        ligne = ligne.strip()
+        if ligne.startswith("DISK|"):
+            p = (ligne.split("|") + [""] * 8)[:8]
+            def _int(x):
+                try:
+                    return int(float(x.replace(",", ".")))
+                except Exception:
+                    return None
+            info["disques"].append({
+                "num": p[1], "nom": p[2].strip() or "?", "etat": etats.get(p[3].strip(), p[3].strip() or "Unknown"),
+                "usure": _int(p[4]), "erreurs": _int(p[5]),
+                "lettres": [x.strip().upper() for x in p[6].split(",") if x.strip()],
+            })
+        elif "=" in ligne:
+            k, v = ligne.split("=", 1)
+            k, v = k.strip(), v.strip()
+            if k in ("PRED", "DISKEVT", "STARTUP", "RECYCLE"):
+                try:
+                    info[k.lower()] = int(float(v.replace(",", ".")))
+                except Exception:
+                    pass
+            elif k == "REBOOT":
+                info["reboot"] = v.lower() == "true"
+            elif k == "IMG":
+                info["img"] = v or "?"
+    return info
+
+
+def evaluer_disques(info, tr, lecteur_systeme="C:"):
+    """-> (niveau, texte, disque_systeme_en_danger)"""
+    lecteur_systeme = (lecteur_systeme or "C:").upper()
+    graves, faibles = [], []
+    systeme_danger = False
+    for d in info.get("disques", []):
+        lettres = ", ".join(d["lettres"]) or "—"
+        nom = f'{d["nom"]} ({lettres})'
+        usure = d.get("usure") or 0
+        if d["etat"] == "Unhealthy" or usure >= 90:
+            graves.append(nom)
+            if lecteur_systeme in d["lettres"] or not d["lettres"]:
+                systeme_danger = True
+        elif d["etat"] == "Warning" or usure >= 70 or (d.get("erreurs") or 0) > 0:
+            faibles.append(nom)
+    if info.get("pred", 0) > 0 and not graves:
+        graves.append(tr("un disque", "a drive", "ein Laufwerk", "un disco", "un disco"))
+        if len(info.get("disques", [])) <= 1:
+            systeme_danger = True
+    if graves:
+        return ("bad", tr("Disque en danger : ", "Drive at risk: ", "Laufwerk gefährdet: ", "Disco en peligro: ", "Disco a rischio: ") + ", ".join(graves)
+                + tr(". Sauvegardez vos fichiers sans attendre.", ". Back up your files right away.", ". Sichern Sie Ihre Dateien sofort.", ". Haga una copia de sus archivos sin esperar.", ". Salvate subito i vostri file."), systeme_danger)
+    if faibles or info.get("diskevt", 0) > 0:
+        qui = ", ".join(faibles) if faibles else tr("un disque", "a drive", "ein Laufwerk", "un disco", "un disco")
+        return ("warn", tr("Signes de faiblesse sur ", "Signs of weakness on ", "Anzeichen von Schwäche bei ", "Signos de debilidad en ", "Segni di debolezza su ") + qui
+                + tr(" : pensez à sauvegarder vos fichiers.", ": consider backing up your files.", ": denken Sie an eine Sicherung Ihrer Dateien.", ": piense en copiar sus archivos.", ": pensate a salvare i vostri file."), False)
+    if not info.get("disques"):
+        return ("info", tr("État des disques non disponible.", "Drive status not available.", "Laufwerkszustand nicht verfügbar.", "Estado de los discos no disponible.", "Stato dei dischi non disponibile."), False)
+    return ("ok", tr("Vos disques sont en bonne santé.", "Your drives are healthy.", "Ihre Laufwerke sind in gutem Zustand.", "Sus discos están en buen estado.", "I vostri dischi sono in buona salute."), False)
+
+
+def evaluer_integrite(img, tr):
+    img = (img or "?").strip().lower()
+    if img == "healthy":
+        return ("ok", tr("Windows ne signale aucun fichier système abîmé.", "Windows reports no damaged system files.", "Windows meldet keine beschädigten Systemdateien.", "Windows no indica ningún archivo de sistema dañado.", "Windows non segnala file di sistema danneggiati."))
+    if img in ("repairable", "nonrepairable", "1", "2"):
+        return ("bad", tr("Des fichiers de Windows semblent abîmés.", "Some Windows files seem damaged.", "Einige Windows-Dateien scheinen beschädigt.", "Algunos archivos de Windows parecen dañados.", "Alcuni file di Windows sembrano danneggiati."))
+    return ("info", tr("Vérification des fichiers de Windows non disponible.", "Windows file check not available.", "Prüfung der Windows-Dateien nicht verfügbar.", "Comprobación de archivos de Windows no disponible.", "Verifica dei file di Windows non disponibile."))
+
+
+def evaluer_espace(libre, total, tr, lecteur="C:"):
+    if not total:
+        return ("info", tr("Espace disque non disponible.", "Disk space not available.", "Speicherplatz nicht verfügbar.", "Espacio en disco no disponible.", "Spazio su disco non disponibile."))
+    pct = libre * 100.0 / total
+    texte = tr(f"Disque {lecteur} — {taille_lisible(libre, tr)} libres sur {taille_lisible(total, tr)} ({pct:.0f} %)",
+               f"Drive {lecteur} — {taille_lisible(libre, tr)} free of {taille_lisible(total, tr)} ({pct:.0f}%)",
+               f"Laufwerk {lecteur} — {taille_lisible(libre, tr)} frei von {taille_lisible(total, tr)} ({pct:.0f} %)",
+               f"Disco {lecteur} — {taille_lisible(libre, tr)} libres de {taille_lisible(total, tr)} ({pct:.0f} %)",
+               f"Disco {lecteur} — {taille_lisible(libre, tr)} liberi su {taille_lisible(total, tr)} ({pct:.0f}%)")
+    return ("bad" if pct < 10 else "warn" if pct < 20 else "ok", texte)
+
+
+def evaluer_inutiles(octets, tr):
+    t = taille_lisible(octets, tr)
+    if octets >= 1024 ** 3:
+        return ("warn", tr(f"{t} de fichiers inutiles peuvent être supprimés.", f"{t} of unneeded files can be removed.", f"{t} unnötige Dateien können entfernt werden.", f"Se pueden eliminar {t} de archivos inútiles.", f"Si possono eliminare {t} di file inutili."))
+    return ("ok", tr(f"Peu de fichiers inutiles ({t}).", f"Few unneeded files ({t}).", f"Wenige unnötige Dateien ({t}).", f"Pocos archivos inútiles ({t}).", f"Pochi file inutili ({t})."))
+
+
+def evaluer_demarrage(n, tr):
+    if n is None:
+        return ("info", tr("Programmes au démarrage : non disponible.", "Startup programs: not available.", "Autostart-Programme: nicht verfügbar.", "Programas al inicio: no disponible.", "Programmi all'avvio: non disponibile."))
+    texte = tr(f"{n} programme(s) se lancent au démarrage du PC.", f"{n} program(s) start with the PC.", f"{n} Programm(e) starten mit dem PC.", f"{n} programa(s) se inician con el PC.", f"{n} programma/i si avviano con il PC.")
+    return ("warn" if n > 15 else "ok", texte)
+
+
+def evaluer_mises_a_jour(upd, reboot, tr):
+    if reboot:
+        return ("warn", tr("Un redémarrage est en attente pour terminer des mises à jour.", "A restart is pending to finish updates.", "Ein Neustart steht aus, um Updates abzuschließen.", "Hay un reinicio pendiente para terminar actualizaciones.", "È in sospeso un riavvio per completare gli aggiornamenti."))
+    if upd is None:
+        return ("info", tr("Mises à jour : vérification impossible (hors ligne ?).", "Updates: could not check (offline?).", "Updates: Prüfung nicht möglich (offline?).", "Actualizaciones: no se pudo comprobar (¿sin conexión?).", "Aggiornamenti: verifica impossibile (offline?)."))
+    if upd == 0:
+        return ("ok", tr("Windows est à jour.", "Windows is up to date.", "Windows ist aktuell.", "Windows está al día.", "Windows è aggiornato."))
+    return ("warn", tr(f"{upd} mise(s) à jour Windows en attente.", f"{upd} Windows update(s) pending.", f"{upd} Windows-Update(s) ausstehend.", f"{upd} actualización(es) de Windows pendiente(s).", f"{upd} aggiornamento/i di Windows in sospeso."))
+
+
+class ModeSimpleMixin:
+    """Écran « Simple » : bilan en lecture seule + maintenance en un clic + bascule vers le mode Atelier."""
+
+    MS_LIGNES = ("inutiles", "espace", "disques", "maj", "demarrage", "windows")
+
+    # ------------------------------------------------------------------ construction
+    def ms_creer_bascule(self, parent):
+        tr = self.tr
+        self.ms_noms_modes = [tr("🙂 Simple", "🙂 Simple", "🙂 Einfach", "🙂 Sencillo", "🙂 Semplice"),
+                              tr("🛠 Atelier", "🛠 Workshop", "🛠 Werkstatt", "🛠 Taller", "🛠 Officina")]
+        bloc = ctk.CTkFrame(parent, fg_color="transparent")
+        bloc.pack(side="right", padx=(0, 16))
+        self.ms_bascule = ctk.CTkSegmentedButton(
+            bloc, values=self.ms_noms_modes, command=self._ms_bascule_cliquee,
+            font=ctk.CTkFont(size=12, weight="bold"), height=30,
+            selected_color=COUL_BLEU, selected_hover_color="#3B93EE",
+            unselected_color=COUL_CARTE, unselected_hover_color="#1D2E45")
+        self.ms_bascule.pack(side="top")
+        self.ms_bascule.set(self.ms_noms_modes[0])
+        ctk.CTkButton(bloc, text=tr("📤 Partager l'appli", "📤 Share the app", "📤 App teilen", "📤 Compartir la app", "📤 Condividi l'app"),
+                      command=self.ms_partager, fg_color="transparent", hover_color="#1D2E45", text_color="#7FB8F0",
+                      font=ctk.CTkFont(size=12, weight="bold"), height=24, width=150).pack(side="top", pady=(4, 0))
+
+    def ms_construire(self):
+        tr = self.tr
+        self._ms_bilan_en_cours = 0
+        self._ms_maintenance = False
+        self._ms_attente_rapport = False
+        self._ms_disque_critique = False
+        self._ms_corbeille = 0
+        self._ms_textes = {}
+        self._ms_avant = []
+        self._ms_bilan_heure = ""
+
+        f = self.simple_frame = ctk.CTkFrame(self, corner_radius=12, fg_color=COUL_PANNEAU)
+
+        haut = ctk.CTkFrame(f, fg_color="transparent")
+        haut.pack(fill="x", padx=18, pady=(12, 4))
+        self.ms_titre_bilan = ctk.CTkLabel(haut, text=tr("🩺 Bilan de votre PC", "🩺 Your PC check-up", "🩺 Check-up Ihres PCs", "🩺 Revisión de su PC", "🩺 Controllo del vostro PC"),
+                                           font=ctk.CTkFont(size=16, weight="bold"), text_color=COUL_TEXTE)
+        self.ms_titre_bilan.pack(side="left")
+        # Clic droit sur le titre : lancer un guide sans problème réel (test, démonstration à un client).
+        # Plus fiable qu'un raccourci clavier, que les logiciels des cartes graphiques (AMD...) interceptent.
+        self.ms_titre_bilan.bind("<Button-3>", self._ms_menu_guides, add="+")
+        self.ms_btn_rebilan = ctk.CTkButton(haut, text=tr("🔄 Relancer le bilan", "🔄 Run check-up again", "🔄 Check-up wiederholen", "🔄 Repetir la revisión", "🔄 Ripeti il controllo"),
+                                            command=self.ms_lancer_bilan, fg_color=COUL_CARTE, hover_color="#1D2E45",
+                                            font=ctk.CTkFont(size=12, weight="bold"), width=150, height=28)
+        self.ms_btn_rebilan.pack(side="right")
+        self.ms_etat_bilan = ctk.CTkLabel(haut, text="", font=ctk.CTkFont(size=11), text_color="gray60")
+        self.ms_etat_bilan.pack(side="right", padx=12)
+
+        self.ms_lignes = {}
+        cadre = ctk.CTkFrame(f, fg_color="transparent")
+        cadre.pack(fill="x", padx=18, pady=(2, 6))
+        for cle in self.MS_LIGNES:
+            ligne = ctk.CTkFrame(cadre, fg_color=COUL_CARTE, corner_radius=6, height=36)
+            ligne.pack(fill="x", pady=2)
+            ligne.grid_columnconfigure(1, weight=1)
+            pastille = ctk.CTkLabel(ligne, text="●", font=ctk.CTkFont(size=18), width=26, text_color=SIMPLE_COULEURS["wait"])
+            pastille.grid(row=0, column=0, padx=(10, 4), pady=3)
+            texte = ctk.CTkLabel(ligne, text="", font=ctk.CTkFont(size=13), anchor="w", justify="left", wraplength=FENETRE_LARGEUR - 330)
+            texte.grid(row=0, column=1, sticky="w", pady=3)
+            bouton = ctk.CTkButton(ligne, text="", width=10, height=26, font=ctk.CTkFont(size=11, weight="bold"),
+                                   fg_color=COUL_BLEU, hover_color=COUL_BLEU_H)
+            bouton.grid(row=0, column=2, padx=8, pady=4, sticky="e")
+            bouton.grid_remove()
+            self.ms_lignes[cle] = {"pastille": pastille, "texte": texte, "bouton": bouton, "niveau": "wait"}
+
+        opts = ctk.CTkFrame(f, fg_color="transparent")
+        opts.pack(fill="x", padx=18, pady=(4, 2))
+        ctk.CTkLabel(opts, text=tr("Options :", "Options:", "Optionen:", "Opciones:", "Opzioni:"), font=ctk.CTkFont(size=12, weight="bold"), text_color="gray70").pack(side="left", padx=(0, 10))
+        self.ms_var_cache = ctk.BooleanVar(value=True)
+        self.ms_var_cookies = ctk.BooleanVar(value=False)
+        self.ms_var_corbeille = ctk.BooleanVar(value=False)
+        police_opt = ctk.CTkFont(size=12)
+        c1 = ctk.CTkCheckBox(opts, text=tr("Cache des navigateurs", "Browser cache", "Browser-Cache", "Caché de los navegadores", "Cache dei browser"), variable=self.ms_var_cache, font=police_opt, checkbox_width=18, checkbox_height=18)
+        c1.pack(side="left", padx=(0, 14))
+        self.ms_aide(c1, tr("Pages web gardées en mémoire. Sans risque : le navigateur les recrée.", "Web pages kept in memory. Safe: the browser recreates them.", "Zwischengespeicherte Webseiten. Unbedenklich: der Browser erstellt sie neu.", "Páginas web guardadas en memoria. Sin riesgo: el navegador las recrea.", "Pagine web in memoria. Nessun rischio: il browser le ricrea."))
+        c2 = ctk.CTkCheckBox(opts, text=tr("Cookies (il faudra se reconnecter aux sites)", "Cookies (you'll have to sign in again)", "Cookies (erneute Anmeldung nötig)", "Cookies (habrá que volver a iniciar sesión)", "Cookie (bisognerà riaccedere ai siti)"), variable=self.ms_var_cookies, font=police_opt, checkbox_width=18, checkbox_height=18)
+        c2.pack(side="left", padx=(0, 14))
+        self.ms_aide(c2, tr("Fermez vos navigateurs avant : un navigateur ouvert garde ses cookies.", "Close your browsers first: an open browser keeps its cookies.", "Schließen Sie vorher Ihre Browser: ein geöffneter Browser behält seine Cookies.", "Cierre antes sus navegadores: uno abierto conserva sus cookies.", "Chiudete prima i browser: un browser aperto conserva i suoi cookie."))
+        self.ms_chk_corbeille = ctk.CTkCheckBox(opts, text=tr("Vider la corbeille", "Empty the recycle bin", "Papierkorb leeren", "Vaciar la papelera", "Svuota il cestino"), variable=self.ms_var_corbeille, font=police_opt, checkbox_width=18, checkbox_height=18)
+        self.ms_chk_corbeille.pack(side="left")
+
+        self.ms_btn_go = ctk.CTkButton(f, text=tr("✨ Nettoyer et réparer mon PC", "✨ Clean and fix my PC", "✨ Meinen PC reinigen und reparieren", "✨ Limpiar y reparar mi PC", "✨ Pulisci e ripara il mio PC"),
+                                       command=self.ms_clic_principal, fg_color=SIMPLE_VERT, hover_color=SIMPLE_VERT_H,
+                                       font=ctk.CTkFont(size=17, weight="bold"), height=52, corner_radius=10)
+        self.ms_btn_go.pack(fill="x", padx=18, pady=(8, 2))
+        self.ms_btn_quand_meme = ctk.CTkButton(f, text=tr("Nettoyer quand même (déconseillé)", "Clean anyway (not recommended)", "Trotzdem reinigen (nicht empfohlen)", "Limpiar de todos modos (no recomendado)", "Pulisci comunque (sconsigliato)"),
+                                               command=self.ms_lancer_maintenance, fg_color="transparent", hover_color="#1D2E45",
+                                               text_color="gray60", font=ctk.CTkFont(size=11), height=22)
+        self.ms_note = ctk.CTkLabel(f, text=tr("🛡 Un point de restauration est créé avant toute modification.", "🛡 A restore point is created before any change.", "🛡 Vor jeder Änderung wird ein Wiederherstellungspunkt erstellt.", "🛡 Se crea un punto de restauración antes de cualquier cambio.", "🛡 Prima di ogni modifica viene creato un punto di ripristino."),
+                                    font=ctk.CTkFont(size=11), text_color="gray60")
+        self.ms_note.pack(pady=(0, 4))
+
+        # Zone d'aide fixe : les explications s'affichent ici au survol (pas de bulle qui cache un bouton)
+        self.ms_aide_cadre = ctk.CTkFrame(f, fg_color=COUL_CARTE, corner_radius=8, border_width=1, border_color="#22344D")
+        self.ms_aide_cadre.pack(fill="x", padx=18, pady=(2, 6))
+        self.ms_aide_defaut = tr("💡 Passez la souris sur une option ou un bouton : son explication s'affiche ici.",
+                                 "💡 Hover over an option or a button: its explanation appears here.",
+                                 "💡 Fahren Sie mit der Maus über eine Option oder Schaltfläche: die Erklärung erscheint hier.",
+                                 "💡 Pase el ratón sobre una opción o un botón: su explicación aparece aquí.",
+                                 "💡 Passate il mouse su un'opzione o un pulsante: la spiegazione appare qui.")
+        self.ms_aide_lbl = ctk.CTkLabel(self.ms_aide_cadre, text=self.ms_aide_defaut, font=ctk.CTkFont(size=12), text_color="#9FC3E8",
+                                        anchor="w", justify="left", wraplength=FENETRE_LARGEUR - 140, height=36)
+        self.ms_aide_lbl.pack(fill="x", padx=12, pady=4)
+        self.ms_aide(self.ms_btn_go, tr("Crée un point de restauration, puis supprime les fichiers temporaires, le cache des navigateurs (et les options cochées), nettoie les anciennes mises à jour Windows et vide le cache DNS. Un nouveau bilan suit.",
+                                        "Creates a restore point, then removes temporary files, browser cache (and the ticked options), cleans old Windows updates and flushes the DNS cache. A new check-up follows.",
+                                        "Erstellt einen Wiederherstellungspunkt, entfernt dann temporäre Dateien, den Browser-Cache (und die angehakten Optionen), bereinigt alte Windows-Updates und leert den DNS-Cache. Danach folgt ein neuer Check-up.",
+                                        "Crea un punto de restauración y luego elimina los archivos temporales, la caché de los navegadores (y las opciones marcadas), limpia actualizaciones antiguas de Windows y vacía la caché DNS. Después, una nueva revisión.",
+                                        "Crea un punto di ripristino, poi elimina i file temporanei, la cache dei browser (e le opzioni spuntate), pulisce i vecchi aggiornamenti di Windows e svuota la cache DNS. Segue un nuovo controllo."))
+        self.ms_aide(self.ms_chk_corbeille, tr("Supprime définitivement les fichiers de la corbeille. Vérifiez qu'elle ne contient rien d'important.",
+                                               "Permanently deletes the files in the recycle bin. Check it holds nothing important.",
+                                               "Löscht die Dateien im Papierkorb endgültig. Prüfen Sie, dass nichts Wichtiges darin liegt.",
+                                               "Borra definitivamente los archivos de la papelera. Compruebe que no contiene nada importante.",
+                                               "Elimina definitivamente i file nel cestino. Verificate che non contenga nulla di importante."))
+        self.ms_aide(self.ms_btn_rebilan, tr("Refait le bilan (lecture seule : rien n'est modifié).", "Runs the check-up again (read-only: nothing is changed).", "Führt den Check-up erneut aus (nur lesend: nichts wird geändert).", "Repite la revisión (solo lectura: no se modifica nada).", "Ripete il controllo (sola lettura: nulla viene modificato)."))
+        self.ms_aide(self.ms_btn_quand_meme, tr("Déconseillé : le nettoyage écrit sur un disque déjà fragile. Sauvegardez d'abord vos fichiers.", "Not recommended: cleaning writes to an already fragile drive. Back up your files first.", "Nicht empfohlen: die Reinigung schreibt auf ein bereits schwaches Laufwerk. Sichern Sie zuerst Ihre Dateien.", "No recomendado: la limpieza escribe en un disco ya frágil. Copie primero sus archivos.", "Sconsigliato: la pulizia scrive su un disco già fragile. Salvate prima i vostri file."))
+        l_in = self.ms_lignes["inutiles"]
+        for w in (l_in["texte"], l_in["pastille"]):
+            self.ms_aide(w, self.ms_texte_detail_inutiles)
+        aide_ligne = tr("Ouvre le guide pas à pas : il vous montre quel bouton utiliser, étape par étape.", "Opens the step-by-step guide: it shows you which button to use, step by step.", "Öffnet die Schritt-für-Schritt-Anleitung: sie zeigt Ihnen, welche Schaltfläche Sie nutzen sollen.", "Abre la guía paso a paso: le muestra qué botón usar, paso a paso.", "Apre la guida passo passo: vi mostra quale pulsante usare, passo dopo passo.")
+        for cle, l in self.ms_lignes.items():
+            self.ms_aide(l["bouton"], aide_ligne if cle != "espace" else tr("Propose d'abord le nettoyage ; s'il est déjà fait, ouvre la page « Stockage » de Windows.", "Offers the cleanup first; if already done, opens Windows' “Storage” page.", "Schlägt zuerst die Reinigung vor; ist sie erledigt, öffnet sich die Windows-Seite „Speicher“.", "Propone primero la limpieza; si ya está hecha, abre la página «Almacenamiento» de Windows.", "Propone prima la pulizia; se è già fatta, apre la pagina «Archiviazione» di Windows."))
+
+        bas = ctk.CTkFrame(f, fg_color="transparent")
+        bas.pack(fill="x", padx=18, pady=(2, 10))
+        self.ms_etape = ctk.CTkLabel(bas, text="", font=ctk.CTkFont(size=12), anchor="w", text_color="gray70")
+        self.ms_etape.pack(fill="x")
+        self.ms_barre = ctk.CTkProgressBar(bas, progress_color=SIMPLE_VERT, height=10)
+        self.ms_barre.set(0)  # affichée seulement pendant / après le nettoyage
+        ligne_cr = ctk.CTkFrame(bas, fg_color="transparent")
+        ligne_cr.pack(fill="x")
+        self.ms_compte_rendu = ctk.CTkLabel(ligne_cr, text="", font=ctk.CTkFont(size=13, weight="bold"), text_color=SIMPLE_COULEURS["ok"], anchor="w", justify="left", wraplength=FENETRE_LARGEUR - 380)
+        self.ms_compte_rendu.pack(side="left", fill="x", expand=True)
+        self.ms_btn_journal = ctk.CTkButton(ligne_cr, text=tr("🧾 Journal technique", "🧾 Technical log", "🧾 Technisches Protokoll", "🧾 Registro técnico", "🧾 Registro tecnico"),
+                                            command=self.ms_ouvrir_journal, fg_color="transparent", hover_color="#1D2E45", text_color="gray60",
+                                            font=ctk.CTkFont(size=11), width=120, height=26)
+        self.ms_btn_journal.pack(side="right")
+        self.ms_aide(self.ms_btn_journal, tr("Ce fichier aide à comprendre un problème : vous pouvez le joindre via « Contact & Feedback ».",
+                                        "This file helps understand a problem: you can attach it via “Contact & Feedback”.",
+                                        "Diese Datei hilft, ein Problem zu verstehen: Sie können sie über „Kontakt & Feedback“ anhängen.",
+                                        "Este archivo ayuda a entender un problema: puede adjuntarlo mediante «Contacto y opiniones».",
+                                        "Questo file aiuta a capire un problema: potete allegarlo tramite «Contatto e feedback»."))
+        self.ms_btn_rapport = ctk.CTkButton(ligne_cr, text=tr("📄 Compte-rendu", "📄 Report", "📄 Bericht", "📄 Informe", "📄 Resoconto"),
+                                            command=self.ms_rapport, fg_color=COUL_BLEU, hover_color=COUL_BLEU_H,
+                                            font=ctk.CTkFont(size=12, weight="bold"), width=130, height=28)
+        self.ms_aide(self.ms_btn_rapport, tr("Page « avant / après » à enregistrer ou imprimer.", "“Before / after” page to save or print.", "„Vorher / nachher“-Seite zum Speichern oder Drucken.", "Página «antes / después» para guardar o imprimir.", "Pagina «prima / dopo» da salvare o stampare."))
+
+        self.ms_afficher_mode("simple")
+        self.after(900, self.ms_lancer_bilan)
+        # Raccourcis de démonstration / test : lancer un guide sans problème réel sur le PC
+        # Ctrl+Maj+F1 = Windows abîmé, Ctrl+Maj+F2 = sauvegarde (disque en danger), Ctrl+Maj+F3 = démarrage
+        # Doublés par Ctrl+Maj+F5 / F6 / F7, au cas où un autre logiciel s'est déjà réservé F1 à F3.
+        # Un seul écouteur : chaque touche reçue avec Ctrl+Maj est notée dans le journal (diagnostic),
+        # puis F1/F5 = Windows, F2/F6/S = sauvegarde, F3/F7/D = démarrage.
+        self.bind_all("<Control-Shift-KeyPress>", self._ms_raccourci_guide, add="+")
+
+    def ms_partager(self):
+        """Fenêtre de partage : QR code vers la page du projet + réseaux sociaux + copier le lien."""
+        tr = self.tr
+        if getattr(self, "_fen_partage", None) is not None and self._fen_partage.winfo_exists():
+            self._fen_partage.lift()
+            return
+        from urllib.parse import quote
+        message = tr("Atelier PC Booster Pro : un logiciel gratuit pour entretenir et réparer son PC, en mode simple ou atelier.",
+                     "Atelier PC Booster Pro: a free tool to maintain and repair your PC, in simple or workshop mode.",
+                     "Atelier PC Booster Pro: eine kostenlose Software, um den PC zu pflegen und zu reparieren, im einfachen oder Werkstatt-Modus.",
+                     "Atelier PC Booster Pro: un programa gratuito para mantener y reparar su PC, en modo sencillo o taller.",
+                     "Atelier PC Booster Pro: un software gratuito per mantenere e riparare il PC, in modalità semplice o officina.")
+        w = self._fen_partage = ctk.CTkToplevel(self)
+        w.title(tr("Partager l'appli", "Share the app", "App teilen", "Compartir la app", "Condividi l'app"))
+        self._centrer_fenetre_fille(w, 520, 520)
+        w.resizable(False, False)
+        w.configure(fg_color=COUL_PANNEAU)
+        w.transient(self)
+        w.after(150, w.lift)
+        ctk.CTkLabel(w, text="📤 " + tr("Faites connaître Atelier PC Booster Pro", "Spread the word about Atelier PC Booster Pro", "Machen Sie Atelier PC Booster Pro bekannt", "Dé a conocer Atelier PC Booster Pro", "Fate conoscere Atelier PC Booster Pro"),
+                     font=ctk.CTkFont(size=16, weight="bold"), text_color=COUL_TEXTE).pack(pady=(16, 2))
+        ctk.CTkLabel(w, text=tr("Gratuit et open source. Scannez le QR code avec un téléphone :", "Free and open source. Scan the QR code with a phone:", "Kostenlos und Open Source. Scannen Sie den QR-Code mit einem Handy:", "Gratuito y de código abierto. Escanee el código QR con un teléfono:", "Gratuito e open source. Scansionate il codice QR con un telefono:"),
+                     font=ctk.CTkFont(size=12), text_color="gray70").pack()
+        try:
+            img = Image.open(io.BytesIO(_b64.b64decode(QR_PROJET_B64))).convert("RGB")
+            self._img_qr = ctk.CTkImage(light_image=img, dark_image=img, size=(230, 230))
+            ctk.CTkLabel(w, image=self._img_qr, text="").pack(pady=(10, 4))
+        except Exception as ex:
+            journal_fichier(f"[PARTAGE] QR : {ex}")
+        ctk.CTkLabel(w, text=URL_PROJET, font=ctk.CTkFont(size=11), text_color="#7FB8F0").pack()
+
+        def _ouvrir(url, nom):
+            journal_fichier(f"[PARTAGE] {nom}")
+            webbrowser.open(url)
+        u, t = quote(URL_PROJET, safe=""), quote(message, safe="")
+        reseaux = ctk.CTkFrame(w, fg_color="transparent")
+        reseaux.pack(pady=(12, 4))
+        for i, (nom, url, coul) in enumerate((
+                ("Facebook", f"https://www.facebook.com/sharer/sharer.php?u={u}", "#1877F2"),
+                ("WhatsApp", f"https://wa.me/?text={t}%20{u}", "#1FA855"),
+                ("X", f"https://twitter.com/intent/tweet?text={t}&url={u}", "#333333"),
+                ("LinkedIn", f"https://www.linkedin.com/sharing/share-offsite/?url={u}", "#0A66C2"),
+                (tr("E-mail", "E-mail", "E-Mail", "Correo", "E-mail"), "mailto:?subject=" + quote("Atelier PC Booster Pro") + f"&body={t}%0A%0A{u}", "#6B7A90"))):
+            ctk.CTkButton(reseaux, text=nom, width=88, height=32, fg_color=coul, hover_color=coul,
+                          font=ctk.CTkFont(size=12, weight="bold"), command=lambda a=url, n=nom: _ouvrir(a, n)).grid(row=0, column=i, padx=4)
+        bas = ctk.CTkFrame(w, fg_color="transparent")
+        bas.pack(pady=(10, 14))
+        etat = ctk.CTkLabel(w, text="", font=ctk.CTkFont(size=12, weight="bold"), text_color="#2ECC71")
+
+        def _copier():
+            self.clipboard_clear()
+            self.clipboard_append(URL_PROJET)
+            etat.configure(text=tr("✔ Lien copié : collez-le où vous voulez (Ctrl+V).", "✔ Link copied: paste it anywhere (Ctrl+V).", "✔ Link kopiert: überall einfügen (Strg+V).", "✔ Enlace copiado: péguelo donde quiera (Ctrl+V).", "✔ Link copiato: incollatelo dove volete (Ctrl+V)."))
+            etat.pack()
+
+        def _enregistrer_qr():
+            chemin = filedialog.asksaveasfilename(parent=w, defaultextension=".png", initialfile="QR_Atelier_PC_Booster_Pro.png", filetypes=[("PNG", "*.png")])
+            if chemin:
+                try:
+                    Image.open(io.BytesIO(_b64.b64decode(QR_PROJET_B64))).convert("RGB").resize((860, 860), Image.NEAREST).save(chemin)
+                    etat.configure(text=tr("✔ QR code enregistré : prêt à imprimer.", "✔ QR code saved: ready to print.", "✔ QR-Code gespeichert: druckbereit.", "✔ Código QR guardado: listo para imprimir.", "✔ Codice QR salvato: pronto da stampare."))
+                    etat.pack()
+                except Exception as ex:
+                    messagebox.showerror("QR", str(ex), parent=w)
+        ctk.CTkButton(bas, text=tr("📋 Copier le lien", "📋 Copy the link", "📋 Link kopieren", "📋 Copiar el enlace", "📋 Copia il link"), command=_copier,
+                      fg_color=COUL_BLEU, hover_color=COUL_BLEU_H, font=ctk.CTkFont(size=12, weight="bold"), height=32, width=170).grid(row=0, column=0, padx=6)
+        ctk.CTkButton(bas, text=tr("💾 Enregistrer le QR code", "💾 Save the QR code", "💾 QR-Code speichern", "💾 Guardar el código QR", "💾 Salva il codice QR"), command=_enregistrer_qr,
+                      fg_color=COUL_CARTE, hover_color="#1D2E45", font=ctk.CTkFont(size=12, weight="bold"), height=32, width=190).grid(row=0, column=1, padx=6)
+
+    def _ms_menu_guides(self, e):
+        tr = self.tr
+        menu = tk.Menu(self, tearoff=0)
+        menu.add_command(label=tr("Lancer un guide (test / démonstration) :", "Start a guide (test / demo):", "Anleitung starten (Test / Vorführung):", "Iniciar una guía (prueba / demostración):", "Avvia una guida (test / dimostrazione):"), state="disabled")
+        menu.add_separator()
+        for nom, libelle in (("windows", tr("🛠 Windows abîmé", "🛠 Damaged Windows", "🛠 Beschädigtes Windows", "🛠 Windows dañado", "🛠 Windows danneggiato")),
+                             ("recup", tr("🛡 Disque en danger : sauvegarde", "🛡 Drive at risk: backup", "🛡 Laufwerk gefährdet: Sicherung", "🛡 Disco en peligro: copia", "🛡 Disco a rischio: backup")),
+                             ("demarrage", tr("🚀 Démarrage chargé", "🚀 Busy startup", "🚀 Überladener Autostart", "🚀 Inicio cargado", "🚀 Avvio carico"))):
+            menu.add_command(label=libelle, command=lambda n=nom: self.guide_demarrer(n))
+        try:
+            menu.tk_popup(e.x_root, e.y_root)
+        finally:
+            menu.grab_release()
+
+    def _ms_raccourci_guide(self, e):
+        touche = (e.keysym or "").upper()
+        correspondance = {"F1": "windows", "F5": "windows",
+                          "F2": "recup", "F6": "recup", "S": "recup",
+                          "F3": "demarrage", "F7": "demarrage", "D": "demarrage"}
+        if touche in correspondance or touche.startswith("F"):
+            journal_fichier(f"[TOUCHE] Ctrl+Maj+{e.keysym} (code {e.keycode})")
+        nom = correspondance.get(touche)
+        if nom:
+            self.guide_demarrer(nom)
+            return "break"
+
+    def ms_aide(self, widget, texte):
+        """Explication affichée dans la zone d'aide fixe du mode Simple (au lieu d'une bulle flottante)."""
+        def _entrer(_e=None):
+            try:
+                t = texte() if callable(texte) else texte
+                self.ms_aide_lbl.configure(text="💡 " + t, text_color=COUL_TEXTE)
+            except Exception:
+                pass
+
+        def _sortir(_e=None):
+            try:
+                self.ms_aide_lbl.configure(text=self.ms_aide_defaut, text_color="#9FC3E8")
+            except Exception:
+                pass
+        try:
+            widget.bind("<Enter>", _entrer, add="+")
+            widget.bind("<Leave>", _sortir, add="+")
+        except Exception:
+            pass
+
+    def ms_detail_inutiles(self):
+        tr = self.tr
+        return [(l, t) for l, t in getattr(self, "_ms_detail_inutiles", []) if t >= 1024 * 1024]
+
+    def ms_texte_detail_inutiles(self):
+        tr = self.tr
+        d = self.ms_detail_inutiles()
+        if not d:
+            return tr("Détail : rien de notable.", "Breakdown: nothing notable.", "Aufschlüsselung: nichts Nennenswertes.", "Detalle: nada destacable.", "Dettaglio: niente di rilevante.")
+        return tr("Détail : ", "Breakdown: ", "Aufschlüsselung: ", "Detalle: ", "Dettaglio: ") + " · ".join(f"{l}{' :' if self.lang == 'fr' else ':'} {taille_lisible(t, tr)}" for l, t in d)
+
+    def ms_etat_pour_rapport(self):
+        """Lignes du bilan + détail des fichiers inutiles (pour le compte-rendu)."""
+        res = []
+        for c in self.MS_LIGNES:
+            if c in self._ms_textes:
+                res.append(self._ms_textes[c])
+                if c == "inutiles":
+                    res += [("info", f"   • {l}{' :' if self.lang == 'fr' else ':'} {taille_lisible(t, self.tr)}") for l, t in self.ms_detail_inutiles()]
+        return res
+
+    # ------------------------------------------------------------------ bascule
+    def _ms_bascule_cliquee(self, valeur):
+        if self.guide_actif():  # changer de mode à la main arrête le guide
+            self.guide_terminer(retour_simple=False)
+        self.ms_afficher_mode("atelier" if valeur == self.ms_noms_modes[1] else "simple")
+
+    def ms_afficher_mode(self, mode, onglet=None):
+        if mode == "atelier":
+            self.simple_frame.pack_forget()
+            if not self.tabview.winfo_ismapped():
+                self.tabview.pack(fill="both", expand=True, padx=15, pady=5)
+            if onglet:
+                try:
+                    self.tabview.set(onglet)
+                except Exception:
+                    pass
+            self.ms_bascule.set(self.ms_noms_modes[1])
+        else:
+            self.tabview.pack_forget()
+            if not self.simple_frame.winfo_ismapped():
+                self.simple_frame.pack(fill="both", expand=True, padx=15, pady=5)
+            self.ms_bascule.set(self.ms_noms_modes[0])
+        journal_fichier(f"[MODE] {mode}" + (f" -> {onglet}" if onglet else ""))
+
+    def ms_ouvrir_atelier(self, quoi):
+        """Bascule vers le mode Atelier sur l'onglet utile (le guide pas à pas viendra s'y greffer)."""
+        if quoi in ("windows", "recup", "demarrage"):
+            self.guide_demarrer(quoi)
+        elif quoi == "disques":
+            self.ms_afficher_mode("atelier", self.t("tab_disks"))
+        elif quoi == "espace":
+            self.ms_faire_de_la_place()
+        else:
+            self.ms_afficher_mode("atelier")
+
+    def ms_faire_de_la_place(self):
+        """1) pas encore nettoyé : on propose le nettoyage ; 2) déjà nettoyé : page « Stockage » de Windows."""
+        tr = self.tr
+        if not getattr(self, "_ms_nettoye", False):
+            estim = getattr(self, "_ms_inutiles", 0) + (getattr(self, "_ms_corbeille", 0) if self.ms_var_corbeille.get() else 0)
+            if messagebox.askyesno(
+                    tr("Faire de la place", "Free up space", "Platz schaffen", "Liberar espacio", "Liberare spazio"),
+                    tr(f"Commencez par le nettoyage : il peut libérer environ {taille_lisible(estim, tr)}.\n\nLancer le nettoyage maintenant ?",
+                       f"Start with the cleanup: it can free about {taille_lisible(estim, tr)}.\n\nStart the cleanup now?",
+                       f"Beginnen Sie mit der Reinigung: sie kann etwa {taille_lisible(estim, tr)} freigeben.\n\nReinigung jetzt starten?",
+                       f"Empiece por la limpieza: puede liberar unos {taille_lisible(estim, tr)}.\n\n¿Iniciar la limpieza ahora?",
+                       f"Iniziate dalla pulizia: può liberare circa {taille_lisible(estim, tr)}.\n\nAvviare la pulizia ora?")):
+                self.ms_clic_principal()
+            return
+        journal_fichier("[SIMPLE] ouverture de la page Stockage de Windows")
+        messagebox.showinfo(
+            tr("Faire de la place", "Free up space", "Platz schaffen", "Liberar espacio", "Liberare spazio"),
+            tr("Le nettoyage est déjà fait. La page « Stockage » de Windows va s'ouvrir : elle montre ce qui prend de la place (applications, téléchargements, fichiers…) et propose de le libérer en toute sécurité.",
+               "The cleanup is already done. Windows' “Storage” page will open: it shows what takes up space (apps, downloads, files…) and offers to free it safely.",
+               "Die Reinigung ist bereits erledigt. Die Windows-Seite „Speicher“ wird geöffnet: Sie zeigt, was Platz belegt (Apps, Downloads, Dateien…), und bietet an, ihn sicher freizugeben.",
+               "La limpieza ya está hecha. Se abrirá la página «Almacenamiento» de Windows: muestra lo que ocupa espacio (aplicaciones, descargas, archivos…) y propone liberarlo de forma segura.",
+               "La pulizia è già stata fatta. Si aprirà la pagina «Archiviazione» di Windows: mostra cosa occupa spazio (app, download, file…) e propone di liberarlo in sicurezza."))
+        try:
+            os.startfile("ms-settings:storagesense")
+        except Exception:
+            self.ms_afficher_mode("atelier", self.t("tab_utils"))
+
+    # ------------------------------------------------------------------ lignes du bilan
+    def ms_maj_ligne(self, cle, niveau, texte, action=None):
+        """action : (libellé, commande) ou None. Appelé dans le fil principal."""
+        l = self.ms_lignes.get(cle)
+        if not l:
+            return
+        l["niveau"] = niveau
+        l["pastille"].configure(text_color=SIMPLE_COULEURS.get(niveau, SIMPLE_COULEURS["info"]))
+        l["texte"].configure(text=texte, text_color=COUL_TEXTE if niveau != "wait" else "gray60")
+        self._ms_textes[cle] = (niveau if niveau != "wait" else "info", texte)
+        if action:
+            l["bouton"].configure(text=action[0] + "  ➜", command=action[1], width=10)
+            l["bouton"].grid()
+        else:
+            l["bouton"].grid_remove()
+
+    def _ms_ui(self, fonction, *args, **kw):
+        self.after(0, lambda: fonction(*args, **kw))
+
+    def ms_lancer_bilan(self):
+        if self._ms_bilan_en_cours:
+            return
+        tr = self.tr
+        attente = tr("Analyse en cours…", "Checking…", "Wird geprüft…", "Analizando…", "Analisi in corso…")
+        for cle in self.MS_LIGNES:
+            self.ms_maj_ligne(cle, "wait", attente)
+        self.ms_btn_rebilan.configure(state="disabled")
+        self.ms_etat_bilan.configure(text=tr("⏳ Analyse (lecture seule, rien n'est modifié)…", "⏳ Checking (read-only, nothing is changed)…", "⏳ Prüfung (nur lesend, nichts wird geändert)…", "⏳ Analizando (solo lectura, no se modifica nada)…", "⏳ Analisi (sola lettura, nulla viene modificato)…"))
+        self._ms_bilan_en_cours = 3
+        self._ms_disque_critique = False
+        self._ms_upd = "attente"
+        self._ms_reboot = False
+        journal_fichier("[BILAN] début")
+        for cible in (self._ms_bilan_fichiers, self._ms_bilan_systeme, self._ms_bilan_maj):
+            threading.Thread(target=self._ms_bilan_tache, args=(cible,), daemon=True).start()
+
+    def _ms_bilan_tache(self, cible):
+        try:
+            cible()
+        except Exception as e:
+            journal_fichier(f"[BILAN] erreur {cible.__name__} : {e}")
+        finally:
+            self.after(0, self._ms_bilan_partie_finie)
+
+    def _ms_bilan_partie_finie(self):
+        self._ms_bilan_en_cours = max(0, self._ms_bilan_en_cours - 1)
+        if self._ms_bilan_en_cours:
+            return
+        tr = self.tr
+        self.ms_btn_rebilan.configure(state="normal")
+        self._ms_bilan_heure = time.strftime("%H:%M")
+        self.ms_etat_bilan.configure(text=tr(f"✔ Bilan de {self._ms_bilan_heure}", f"✔ Check-up at {self._ms_bilan_heure}", f"✔ Check-up um {self._ms_bilan_heure}", f"✔ Revisión de las {self._ms_bilan_heure}", f"✔ Controllo delle {self._ms_bilan_heure}"))
+        self.ms_appliquer_bouton_principal()
+        resume = " | ".join(f"{k}={v[0]}" for k, v in self._ms_textes.items())
+        journal_fichier("[BILAN] fin : " + resume)
+        if self._ms_attente_rapport:
+            self._ms_attente_rapport = False
+            self.ms_btn_rapport.pack(side="right", padx=(8, 0))
+
+    def _ms_bilan_fichiers(self):
+        tr = self.tr
+        lecteur = os.environ.get("SystemDrive", "C:")
+        try:
+            total, _u, libre = shutil.disk_usage(lecteur + "\\")
+        except Exception:
+            total, libre = 0, 0
+        niv, txt = evaluer_espace(libre, total, tr, lecteur)
+        action = (tr("Faire de la place", "Free up space", "Platz schaffen", "Liberar espacio", "Liberare spazio"), lambda: self.ms_ouvrir_atelier("espace")) if niv != "ok" else None
+        self._ms_ui(self.ms_maj_ligne, "espace", niv, txt, action)
+        detail = []
+        for libelle, d in ((tr("Temporaires de votre compte", "Your account's temporary files", "Temporäre Dateien Ihres Kontos", "Temporales de su cuenta", "File temporanei del vostro account"), os.environ.get("TEMP", "")),
+                           (tr("Temporaires de Windows", "Windows temporary files", "Temporäre Windows-Dateien", "Temporales de Windows", "File temporanei di Windows"), os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "Temp"))):
+            if d and os.path.isdir(d):
+                detail.append((libelle, taille_dossier(d)))
+        for nom, dossiers in dossiers_cache_par_navigateur().items():
+            detail.append((tr(f"Cache {nom}", f"{nom} cache", f"{nom}-Cache", f"Caché de {nom}", f"Cache di {nom}"), sum(taille_dossier(d) for d in dossiers)))
+        detail.sort(key=lambda x: -x[1])
+        self._ms_detail_inutiles = detail
+        octets = sum(t for _l, t in detail)
+        self._ms_inutiles = octets
+        journal_fichier("[BILAN] inutiles : " + " | ".join(f"{l} = {taille_lisible(t, tr)}" for l, t in detail))
+        niv, txt = evaluer_inutiles(octets, tr)
+        self._ms_ui(self.ms_maj_ligne, "inutiles", niv, txt)
+
+    def _ms_bilan_systeme(self):
+        tr = self.tr
+        code, sortie = executer_powershell(PS_BILAN_SIMPLE, 240)
+        info = analyser_bilan_simple(sortie)
+        self._ms_dernier_info = info
+        journal_fichier("[BILAN] disques : " + json.dumps(info.get("disques", []), ensure_ascii=False))
+        niv, txt, critique = evaluer_disques(info, tr, os.environ.get("SystemDrive", "C:"))
+        self._ms_disque_critique = critique
+        action = None
+        if niv in ("bad", "warn"):
+            action = (tr("Me guider pour sauvegarder", "Guide me to back up", "Mich beim Sichern führen", "Guiarme para copiar", "Guidami nel backup"), lambda: self.ms_ouvrir_atelier("recup"))
+        self._ms_ui(self.ms_maj_ligne, "disques", niv, txt, action)
+        niv, txt = evaluer_demarrage(info.get("startup"), tr)
+        action = (tr("Me guider", "Guide me", "Mich führen", "Guiarme", "Guidami"), lambda: self.ms_ouvrir_atelier("demarrage")) if niv == "warn" else None
+        self._ms_ui(self.ms_maj_ligne, "demarrage", niv, txt, action)
+        niv, txt = evaluer_integrite(info.get("img"), tr)
+        action = (tr("Me guider pour réparer", "Guide me to repair", "Mich beim Reparieren führen", "Guiarme para reparar", "Guidami nella riparazione"), lambda: self.ms_ouvrir_atelier("windows")) if niv == "bad" else None
+        self._ms_ui(self.ms_maj_ligne, "windows", niv, txt, action)
+        self._ms_reboot = bool(info.get("reboot"))
+        self._ms_corbeille = info.get("recycle", 0) or 0
+        def _maj_corbeille():
+            base = tr("Vider la corbeille", "Empty the recycle bin", "Papierkorb leeren", "Vaciar la papelera", "Svuota il cestino")
+            self.ms_chk_corbeille.configure(text=base + (f" ({taille_lisible(self._ms_corbeille, tr)})" if self._ms_corbeille > 0 else ""))
+        self.after(0, _maj_corbeille)
+        if getattr(self, "_ms_upd", "attente") != "attente":
+            niv, txt = evaluer_mises_a_jour(self._ms_upd, self._ms_reboot, tr)
+            self._ms_ui(self.ms_maj_ligne, "maj", niv, txt)
+
+    def _ms_bilan_maj(self):
+        tr = self.tr
+        self._ms_ui(self.ms_maj_ligne, "maj", "wait", tr("Recherche des mises à jour Windows (jusqu'à une minute)…", "Looking for Windows updates (up to a minute)…", "Suche nach Windows-Updates (bis zu einer Minute)…", "Buscando actualizaciones de Windows (hasta un minuto)…", "Ricerca degli aggiornamenti di Windows (fino a un minuto)…"))
+        code, sortie = executer_powershell(PS_BILAN_MAJ, 150)
+        m = re.search(r"UPD=(\d+)", sortie or "")
+        self._ms_upd = int(m.group(1)) if m else None
+        niv, txt = evaluer_mises_a_jour(self._ms_upd, getattr(self, "_ms_reboot", False), tr)
+        self._ms_ui(self.ms_maj_ligne, "maj", niv, txt)
+
+    def ms_appliquer_bouton_principal(self):
+        tr = self.tr
+        if self._ms_maintenance:
+            return
+        if self._ms_disque_critique:
+            self.ms_btn_go.configure(text=tr("🛡 Sauvegarder mes fichiers d'abord", "🛡 Back up my files first", "🛡 Zuerst meine Dateien sichern", "🛡 Copiar primero mis archivos", "🛡 Prima salvare i miei file"),
+                                     fg_color=COUL_ORANGE, hover_color=COUL_ORANGE_H)
+            self.ms_btn_quand_meme.pack(after=self.ms_btn_go, pady=(0, 2))
+        else:
+            self.ms_btn_go.configure(text=tr("✨ Nettoyer et réparer mon PC", "✨ Clean and fix my PC", "✨ Meinen PC reinigen und reparieren", "✨ Limpiar y reparar mi PC", "✨ Pulisci e ripara il mio PC"),
+                                     fg_color=SIMPLE_VERT, hover_color=SIMPLE_VERT_H)
+            self.ms_btn_quand_meme.pack_forget()
+
+    def ms_clic_principal(self):
+        if self._ms_disque_critique:
+            journal_fichier("[SIMPLE] disque critique : ouverture de la sauvegarde")
+            self.ms_ouvrir_atelier("recup")
+        else:
+            self.ms_lancer_maintenance()
+
+    # ------------------------------------------------------------------ maintenance en un clic
+    def ms_lancer_maintenance(self):
+        tr = self.tr
+        if self._ms_maintenance:
+            return
+        if self._ms_disque_critique and not messagebox.askyesno(
+                tr("Disque en danger", "Drive at risk", "Laufwerk gefährdet", "Disco en peligro", "Disco a rischio"),
+                tr("Votre disque montre des signes de panne. Le nettoyage écrit sur le disque et peut l'user davantage.\n\nIl est conseillé de sauvegarder vos fichiers d'abord.\n\nNettoyer quand même ?",
+                   "Your drive shows signs of failure. Cleaning writes to the drive and may wear it further.\n\nBacking up your files first is recommended.\n\nClean anyway?",
+                   "Ihr Laufwerk zeigt Ausfallanzeichen. Die Reinigung schreibt auf das Laufwerk und kann es weiter abnutzen.\n\nSichern Sie am besten zuerst Ihre Dateien.\n\nTrotzdem reinigen?",
+                   "Su disco muestra signos de fallo. La limpieza escribe en el disco y puede desgastarlo más.\n\nSe recomienda copiar primero sus archivos.\n\n¿Limpiar de todos modos?",
+                   "Il disco mostra segni di guasto. La pulizia scrive sul disco e può usurarlo ulteriormente.\n\nSi consiglia di salvare prima i file.\n\nPulire comunque?"), icon="warning"):
+            return
+        if self._ms_bilan_en_cours:
+            messagebox.showinfo(tr("Patientez", "Please wait", "Bitte warten", "Espere", "Attendere"),
+                                tr("Le bilan est encore en cours. Le nettoyage pourra démarrer dans quelques secondes.", "The check-up is still running. Cleaning can start in a few seconds.", "Der Check-up läuft noch. Die Reinigung kann in wenigen Sekunden starten.", "La revisión sigue en curso. La limpieza podrá empezar en unos segundos.", "Il controllo è ancora in corso. La pulizia potrà iniziare tra qualche secondo."))
+            return
+        if not self.verifier_action_en_cours("Maintenance"):
+            return
+        self._ms_maintenance = True
+        self._ms_avant = self.ms_etat_pour_rapport()
+        self.ms_btn_go.configure(state="disabled")
+        self.ms_btn_quand_meme.configure(state="disabled")
+        self.ms_btn_rebilan.configure(state="disabled")
+        self.ms_btn_rapport.pack_forget()
+        self.ms_compte_rendu.configure(text="")
+        self.ms_barre.set(0)
+        if not self.ms_barre.winfo_ismapped():
+            self.ms_barre.pack(fill="x", pady=(3, 3), after=self.ms_etape)
+        self.bloquer_boutons_taches_lourdes()
+        threading.Thread(target=self._ms_maintenance_tache, daemon=True).start()
+
+    def _ms_etape(self, texte, avance):
+        journal_fichier("[SIMPLE] " + texte)
+        self.after(0, lambda: (self.ms_etape.configure(text=texte), self.ms_barre.set(avance)))
+
+    def _ms_maintenance_tache(self):
+        tr = self.tr
+        t0 = time.time()
+        libre_avant = self.espace_libre_systeme()
+        remarques = []
+        restau_ok = False
+        try:
+            self._ms_etape(tr("🛡 Création du point de restauration…", "🛡 Creating the restore point…", "🛡 Wiederherstellungspunkt wird erstellt…", "🛡 Creando el punto de restauración…", "🛡 Creazione del punto di ripristino…"), 0.05)
+            restau_ok = self.dp_creer_point_restauration()
+            if not restau_ok:
+                remarques.append(tr("point de restauration impossible", "restore point not possible", "Wiederherstellungspunkt nicht möglich", "punto de restauración imposible", "punto di ripristino impossibile"))
+
+            self._ms_etape(tr("🗑 Fichiers temporaires…", "🗑 Temporary files…", "🗑 Temporäre Dateien…", "🗑 Archivos temporales…", "🗑 File temporanei…"), 0.20)
+            for d in (os.environ.get("TEMP", ""), os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "Temp")):
+                vider_dossier(d)
+
+            if self.ms_var_cache.get():
+                self._ms_etape(tr("🌐 Cache des navigateurs…", "🌐 Browser cache…", "🌐 Browser-Cache…", "🌐 Caché de los navegadores…", "🌐 Cache dei browser…"), 0.30)
+                for d in dossiers_cache_navigateurs():
+                    vider_dossier(d)
+
+            if self.ms_var_cookies.get():
+                self._ms_etape(tr("🍪 Cookies…", "🍪 Cookies…", "🍪 Cookies…", "🍪 Cookies…", "🍪 Cookie…"), 0.35)
+                ouverts = processus_ouverts()
+                for exe, fichiers in fichiers_cookies_navigateurs().items():
+                    if exe in ouverts:
+                        remarques.append(tr(f"cookies de {NOMS_NAVIGATEURS.get(exe, exe)} gardés (navigateur ouvert)", f"{NOMS_NAVIGATEURS.get(exe, exe)} cookies kept (browser open)", f"Cookies von {NOMS_NAVIGATEURS.get(exe, exe)} behalten (Browser geöffnet)", f"cookies de {NOMS_NAVIGATEURS.get(exe, exe)} conservadas (navegador abierto)", f"cookie di {NOMS_NAVIGATEURS.get(exe, exe)} conservati (browser aperto)"))
+                        continue
+                    for p in fichiers:
+                        try:
+                            os.remove(p)
+                        except OSError:
+                            pass
+
+            if self.ms_var_corbeille.get():
+                self._ms_etape(tr("♻ Corbeille…", "♻ Recycle bin…", "♻ Papierkorb…", "♻ Papelera…", "♻ Cestino…"), 0.40)
+                executer_powershell("Clear-RecycleBin -Force -ErrorAction SilentlyContinue", 120)
+
+            self._ms_etape(tr("🔄 Nettoyage des anciennes mises à jour Windows (plusieurs minutes, une fenêtre noire s'ouvre : c'est normal)…",
+                              "🔄 Cleaning old Windows updates (several minutes, a black window opens: that's normal)…",
+                              "🔄 Alte Windows-Updates werden bereinigt (mehrere Minuten, ein schwarzes Fenster öffnet sich: das ist normal)…",
+                              "🔄 Limpiando actualizaciones antiguas de Windows (varios minutos, se abre una ventana negra: es normal)…",
+                              "🔄 Pulizia dei vecchi aggiornamenti di Windows (alcuni minuti, si apre una finestra nera: è normale)…"), 0.45)
+            executer_commande_visible("Dism.exe /online /Cleanup-Image /StartComponentCleanup", "Atelier PC Booster Pro - Windows Update")
+
+            self._ms_etape(tr("📡 Cache DNS…", "📡 DNS cache…", "📡 DNS-Cache…", "📡 Caché DNS…", "📡 Cache DNS…"), 0.92)
+            subprocess.run("ipconfig /flushdns", shell=True, capture_output=True, creationflags=CREATE_NO_WINDOW)
+        except Exception as e:
+            journal_fichier(f"[SIMPLE] erreur maintenance : {e}")
+            remarques.append(str(e))
+
+        gagne = max(0, self.espace_libre_systeme() - libre_avant)
+        try:
+            self.rapport_data["libere"] = self.rapport_data.get("libere", 0) + gagne
+        except Exception:
+            pass
+        duree = round(time.time() - t0)
+        self.noter_action(tr("Maintenance en un clic (mode Simple)", "One-click maintenance (Simple mode)", "Wartung mit einem Klick (Einfacher Modus)", "Mantenimiento en un clic (modo Sencillo)", "Manutenzione in un clic (modalità Semplice)"),
+                          f"{duree} s — {taille_lisible(gagne, tr)} " + tr("libérés", "freed", "freigegeben", "liberados", "liberati"))
+        resume = tr(f"✅ Terminé : {taille_lisible(gagne, tr)} libérés", f"✅ Done: {taille_lisible(gagne, tr)} freed", f"✅ Fertig: {taille_lisible(gagne, tr)} freigegeben", f"✅ Terminado: {taille_lisible(gagne, tr)} liberados", f"✅ Fatto: {taille_lisible(gagne, tr)} liberati")
+        resume += tr(", point de restauration créé", ", restore point created", ", Wiederherstellungspunkt erstellt", ", punto de restauración creado", ", punto di ripristino creato") if restau_ok else ""
+        if remarques:
+            resume += "\n⚠ " + " · ".join(remarques)
+        journal_fichier("[SIMPLE] " + resume)
+        self._ms_resume = resume
+        self._ms_nettoye = True
+
+        def _fin():
+            self._ms_maintenance = False
+            self.ms_barre.set(1.0)
+            self.ms_etape.configure(text=tr("🔎 Nouveau bilan pour vérifier le résultat…", "🔎 New check-up to verify the result…", "🔎 Neuer Check-up zur Kontrolle…", "🔎 Nueva revisión para comprobar el resultado…", "🔎 Nuovo controllo per verificare il risultato…"))
+            self.ms_compte_rendu.configure(text=resume, text_color=SIMPLE_COULEURS["warn"] if remarques else SIMPLE_COULEURS["ok"])
+            self.ms_btn_go.configure(state="normal")
+            self.ms_btn_quand_meme.configure(state="normal")
+            self.debloquer_boutons_taches_lourdes()
+            self._ms_attente_rapport = True
+            self.ms_lancer_bilan()
+            self.after(1500, lambda: self.ms_etape.configure(text=""))
+        self.after(0, _fin)
+
+    # ------------------------------------------------------------------ compte-rendu & journal
+    def ms_rapport(self):
+        tr = self.tr
+        apres = self.ms_etat_pour_rapport()
+        d = dict(self.rapport_data)
+        d.update({
+            "client": "", "ticket": "", "notes": "", "lang": self.lang, "version": APP_VERSION,
+            "date": datetime.now().strftime("%d/%m/%Y %H:%M"),
+            "disques": [],  # l'état avant / après montre déjà le disque système, à jour
+            "simple": True, "pc": os.environ.get("COMPUTERNAME", ""),
+            "titre": tr("Compte-rendu d'entretien", "Maintenance report", "Wartungsbericht", "Informe de mantenimiento", "Resoconto di manutenzione"),
+            "sections_extra": [
+                (tr("État avant le nettoyage", "Status before cleaning", "Zustand vor der Reinigung", "Estado antes de la limpieza", "Stato prima della pulizia"), self._ms_avant),
+                (tr("État après le nettoyage", "Status after cleaning", "Zustand nach der Reinigung", "Estado después de la limpieza", "Stato dopo la pulizia"), apres),
+            ],
+        })
+        try:
+            contenu = construire_rapport_html(d, tr, BANNIERE_B64)
+            os.makedirs(RAPPORTS_CLIENTS_DIR, exist_ok=True)
+            chemin = os.path.join(RAPPORTS_CLIENTS_DIR, f"Compte-rendu_{datetime.now().strftime('%Y%m%d_%H%M')}.html")
+            with open(chemin, "w", encoding="utf-8") as f:
+                f.write(contenu)
+            journal_fichier("[SIMPLE] compte-rendu : " + chemin)
+            os.startfile(chemin)
+        except Exception as e:
+            messagebox.showerror(tr("Erreur", "Error", "Fehler", "Error", "Errore"), str(e))
+
+    def ms_ouvrir_journal(self):
+        tr = self.tr
+        try:
+            if not os.path.exists(JOURNAL_TECHNIQUE):
+                journal_fichier("[JOURNAL] créé")
+            subprocess.Popen(["notepad.exe", JOURNAL_TECHNIQUE], creationflags=CREATE_NO_WINDOW)
+        except Exception as e:
+            messagebox.showerror(tr("Erreur", "Error", "Fehler", "Error", "Errore"), str(e))
+
+
+
+# ============================================================================================
+#                 GUIDE PAS À PAS (mode Simple -> outils du mode Atelier)
+# ============================================================================================
+# Un bandeau « Mode guidé », une bulle d'aide à côté du bouton à utiliser, et ce bouton qui
+# clignote. L'étape suivante arrive toute seule quand l'utilisateur clique sur le bon bouton.
+# Quand on bascule soi-même en mode Atelier, rien de tout cela n'apparaît.
+
+GUIDE_JAUNE = "#FFD400"
+
+
+def meme_disque_physique(lettre_a, lettre_b):
+    """True si les deux lecteurs sont sur le même disque physique, False sinon, None si inconnu."""
+    a, b = lettre_a.strip(":\\/ ").upper()[:1], lettre_b.strip(":\\/ ").upper()[:1]
+    if not a or not b:
+        return None
+    if a == b:
+        return True
+    code, sortie = executer_powershell(
+        f"$ErrorActionPreference='SilentlyContinue'; 'A=' + (Get-Partition -DriveLetter {a}).DiskNumber; 'B=' + (Get-Partition -DriveLetter {b}).DiskNumber", 60)
+    va = re.search(r"A=(\d+)", sortie or "")
+    vb = re.search(r"B=(\d+)", sortie or "")
+    if not va or not vb:
+        return None
+    return va.group(1) == vb.group(1)
+
+
+def trouver_fenetre(prefixe):
+    """Fenêtre visible dont le titre commence par prefixe (ex. « Autoruns »). Renvoie son handle ou None."""
+    try:
+        user32 = ctypes.windll.user32
+    except Exception:
+        return None
+    trouve = []
+
+    @ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.wintypes.HWND, ctypes.wintypes.LPARAM)
+    def _rappel(hwnd, _lp):
+        if user32.IsWindowVisible(hwnd):
+            n = user32.GetWindowTextLengthW(hwnd)
+            if n:
+                buf = ctypes.create_unicode_buffer(n + 1)
+                user32.GetWindowTextW(hwnd, buf, n + 1)
+                if buf.value.lower().startswith(prefixe.lower()):
+                    trouve.append(hwnd)
+                    return False
+        return True
+    try:
+        user32.EnumWindows(_rappel, 0)
+    except Exception:
+        return None
+    return trouve[0] if trouve else None
+
+
+def centrer_fenetre_sur(hwnd, cx, cy):
+    """Centre une fenêtre (handle Windows) sur le point (cx, cy) de l'écran, sans changer sa taille."""
+    try:
+        user32 = ctypes.windll.user32
+        r = ctypes.wintypes.RECT()
+        user32.GetWindowRect(hwnd, ctypes.byref(r))
+        w, h = r.right - r.left, r.bottom - r.top
+        SWP_NOSIZE, SWP_NOZORDER, SWP_NOACTIVATE = 0x0001, 0x0004, 0x0010
+        user32.SetWindowPos(hwnd, 0, int(cx - w / 2), int(cy - h / 2), 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE)
+        return True
+    except Exception:
+        return False
+
+
+def amener_devant(hwnd):
+    try:
+        user32 = ctypes.windll.user32
+        user32.ShowWindow(hwnd, 9)  # SW_RESTORE
+        user32.SetWindowPos(hwnd, 0, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0040)  # HWND_TOP, garde taille/position
+        user32.SetForegroundWindow(hwnd)
+    except Exception:
+        pass
+
+
+class GuideMixin:
+
+    # ------------------------------------------------------------------ moteur
+    def guide_actif(self):
+        return bool(getattr(self, "_g", None))
+
+    def guide_demarrer(self, nom):
+        if self.guide_actif():
+            self.guide_terminer(retour_simple=False)
+        etapes = self._guide_parcours(nom)
+        if not etapes:
+            return
+        self._g = {"nom": nom, "etapes": etapes, "i": -1, "widget": None, "orig": None, "cmd": None,
+                   "tick": None, "phase": False, "bulle": None, "attente": None}
+        journal_fichier(f"[GUIDE] début : {nom}")
+        self.ms_afficher_mode("atelier")
+        self._guide_bandeau_afficher()
+        self._guide_suivant()
+
+    def _guide_bandeau_afficher(self):
+        tr = self.tr
+        if getattr(self, "guide_bandeau", None) is None:
+            self.guide_bandeau = ctk.CTkFrame(self, fg_color="#3A2E05", corner_radius=8, border_width=1, border_color=GUIDE_JAUNE)
+            self.guide_bandeau_txt = ctk.CTkLabel(self.guide_bandeau, text="", font=ctk.CTkFont(size=13, weight="bold"), text_color=GUIDE_JAUNE, anchor="w")
+            self.guide_bandeau_txt.pack(side="left", padx=12, pady=6, fill="x", expand=True)
+            ctk.CTkButton(self.guide_bandeau, text=tr("✖ Quitter le guide", "✖ Exit the guide", "✖ Anleitung beenden", "✖ Salir de la guía", "✖ Esci dalla guida"),
+                          command=lambda: self.guide_terminer(retour_simple=True), fg_color="#5A4708", hover_color="#715A0A",
+                          font=ctk.CTkFont(size=12, weight="bold"), width=140, height=28).pack(side="right", padx=8, pady=6)
+        self.guide_bandeau.pack(fill="x", padx=15, pady=(0, 4), after=self.header_frame)
+
+    def _guide_maj_bandeau(self):
+        tr = self.tr
+        g = self._g
+        visibles = [e for e in g["etapes"] if e.get("compte", True)]
+        try:
+            n = visibles.index(g["etapes"][g["i"]]) + 1
+        except ValueError:
+            n = len(visibles)
+        titre = g["etapes"][g["i"]].get("titre", "")
+        self.guide_bandeau_txt.configure(text=tr("🧭 Mode guidé", "🧭 Guided mode", "🧭 Geführter Modus", "🧭 Modo guiado", "🧭 Modalità guidata")
+                                         + f" — {tr('étape', 'step', 'Schritt', 'paso', 'passo')} {n}/{len(visibles)}" + (f" : {titre}" if titre else ""))
+
+    def _guide_nettoyer_etape(self):
+        g = self._g
+        if not g:
+            return
+        for cle in ("tick", "attente"):
+            if g.get(cle):
+                try:
+                    self.after_cancel(g[cle])
+                except Exception:
+                    pass
+                g[cle] = None
+        w = g.get("widget")
+        if w is not None:
+            try:
+                if g.get("orig"):
+                    w.configure(**g["orig"])
+                if g.get("cmd") is not None:
+                    w.configure(command=g["cmd"])
+            except Exception:
+                pass
+        g["widget"], g["orig"], g["cmd"] = None, None, None
+        try:
+            self.attributes("-topmost", False)
+        except Exception:
+            pass
+        if g.get("bulle") is not None:
+            try:
+                g["bulle"].destroy()
+            except Exception:
+                pass
+            g["bulle"] = None
+
+    def guide_terminer(self, retour_simple=True):
+        g = getattr(self, "_g", None)
+        if not g:
+            return
+        self._guide_nettoyer_etape()
+        self._g = None
+        try:
+            self.guide_bandeau.pack_forget()
+        except Exception:
+            pass
+        journal_fichier(f"[GUIDE] fin : {g['nom']}")
+        if retour_simple:
+            self.ms_afficher_mode("simple")
+            if not self._ms_bilan_en_cours:
+                self.ms_lancer_bilan()
+
+    def _guide_suivant(self, saut=None):
+        g = self._g
+        if not g:
+            return
+        if not saut and 0 <= g["i"] < len(g["etapes"]) and g["etapes"][g["i"]]["mode"] == "fin":
+            self.guide_terminer(retour_simple=True)
+            return
+        self._guide_nettoyer_etape()
+        if saut:
+            g["i"] = next((k for k, e in enumerate(g["etapes"]) if e.get("id") == saut), len(g["etapes"]))
+        else:
+            g["i"] += 1
+        if g["i"] >= len(g["etapes"]):
+            self.guide_terminer(retour_simple=True)
+            return
+        e = g["etapes"][g["i"]]
+        journal_fichier(f"[GUIDE] {g['nom']} étape {g['i'] + 1} ({e.get('mode')})")
+        if e.get("onglet"):
+            try:
+                self.tabview.set(e["onglet"])
+            except Exception:
+                pass
+        if e.get("avant"):
+            try:
+                e["avant"]()
+            except Exception as ex:
+                journal_fichier(f"[GUIDE] avant : {ex}")
+        if e.get("pret"):
+            self._guide_attendre_pret(e, time.time())
+        else:
+            self._guide_montrer(e)
+
+    def _guide_attendre_pret(self, e, t0):
+        g = self._g
+        if not g:
+            return
+        try:
+            ok = e["pret"]()
+        except Exception:
+            ok = False
+        if ok or time.time() - t0 > e.get("pret_max", 20):
+            if e.get("quand_pret"):
+                try:
+                    e["quand_pret"]()
+                except Exception:
+                    pass
+            self._guide_montrer(e)
+        else:
+            g["attente"] = self.after(400, lambda: self._guide_attendre_pret(e, t0))
+
+    def _guide_montrer(self, e):
+        g = self._g
+        self._guide_maj_bandeau()
+        w = e["widget"]() if e.get("widget") else None
+        g["widget"] = w
+        if w is not None:
+            self._guide_rendre_visible(w)
+            orig = {}
+            for k in ("border_width", "border_color", "fg_color"):
+                try:
+                    orig[k] = w.cget(k)
+                except Exception:
+                    pass
+            g["orig"] = orig
+            if e["mode"] == "clic":
+                try:
+                    cmd = w.cget("command")
+                    g["cmd"] = cmd
+
+                    def _clic(*a, _cmd=cmd, _e=e):
+                        r = _cmd(*a) if _cmd else None
+                        self.after(150, lambda: self._guide_clic(_e))
+                        return r
+                    w.configure(command=_clic)
+                except Exception:
+                    pass
+        self._guide_bulle(e)
+        if e.get("fenetre_externe"):
+            g["attente"] = self.after(500, lambda: self._guide_attendre_fenetre(e, time.time()))
+        if e["mode"] == "tache":
+            g["attente"] = self.after(2500, lambda: self._guide_surveiller_tache(e))
+        self._guide_tick()
+
+    # ------------------------------------------------------------------ fenêtre d'un autre logiciel (ex. Autoruns)
+    def _guide_attendre_fenetre(self, e, t0):
+        """Attend que le logiciel s'ouvre, le recentre, puis garde l'aide au premier plan quelques secondes."""
+        g = self._g
+        if not g or g["etapes"][g["i"]] is not e:
+            return
+        hwnd = trouver_fenetre(e["fenetre_externe"])
+        if not hwnd:
+            if time.time() - t0 < 180:  # le téléchargement peut prendre un moment
+                g["attente"] = self.after(700, lambda: self._guide_attendre_fenetre(e, t0))
+            return
+        journal_fichier(f"[GUIDE] fenêtre « {e['fenetre_externe']} » trouvée : recentrage + aide au premier plan")
+        try:
+            self.update_idletasks()
+            centrer_fenetre_sur(hwnd, self.winfo_rootx() + self.winfo_width() // 2, self.winfo_rooty() + self.winfo_height() // 2)
+        except Exception:
+            pass
+        try:
+            self.deiconify()
+            self.attributes("-topmost", True)
+            self.lift()
+        except Exception:
+            pass
+        self._guide_compte_a_rebours(e, hwnd, e.get("premier_plan", 8))
+
+    def _guide_compte_a_rebours(self, e, hwnd, reste):
+        tr = self.tr
+        g = self._g
+        b = g.get("bulle") if g else None
+        if not g or g["etapes"][g["i"]] is not e:
+            try:
+                self.attributes("-topmost", False)
+            except Exception:
+                pass
+            return
+        if reste > 0:
+            if b is not None:
+                b._info.configure(text=tr(f"⏱ Prenez le temps de lire : {e['fenetre_externe']} revient devant dans {reste} s.",
+                                          f"⏱ Take your time to read: {e['fenetre_externe']} comes back in front in {reste} s.",
+                                          f"⏱ Lesen Sie in Ruhe: {e['fenetre_externe']} kommt in {reste} s wieder nach vorne.",
+                                          f"⏱ Tómese su tiempo para leer: {e['fenetre_externe']} vuelve al frente en {reste} s.",
+                                          f"⏱ Leggete con calma: {e['fenetre_externe']} torna in primo piano tra {reste} s."))
+                b._info.pack(padx=14, pady=(0, 8), fill="x", after=b._lbl)
+                self._guide_placer_bulle()
+            g["attente"] = self.after(1000, lambda: self._guide_compte_a_rebours(e, hwnd, reste - 1))
+            return
+        try:
+            self.attributes("-topmost", False)
+        except Exception:
+            pass
+        amener_devant(hwnd)
+        if b is not None:
+            b._info.configure(text=tr("🔁 Pour relire cette aide, cliquez sur la fenêtre d'Atelier PC Booster.",
+                                      "🔁 To read this help again, click the Atelier PC Booster window.",
+                                      "🔁 Um diese Hilfe erneut zu lesen, klicken Sie auf das Fenster von Atelier PC Booster.",
+                                      "🔁 Para releer esta ayuda, haga clic en la ventana de Atelier PC Booster.",
+                                      "🔁 Per rileggere questo aiuto, cliccate sulla finestra di Atelier PC Booster."))
+            self._guide_placer_bulle()
+
+    def _guide_clic(self, e):
+        g = self._g
+        if not g or g["etapes"][g["i"]] is not e:
+            return
+        if e.get("verifier"):
+            self._guide_texte_bulle("⏳ " + self.tr("Vérification…", "Checking…", "Wird geprüft…", "Comprobando…", "Verifica…"))
+
+            def _t():
+                try:
+                    res = e["verifier"]()
+                except Exception as ex:
+                    res = str(ex)
+                self.after(0, lambda: self._guide_resultat_verif(e, res))
+            threading.Thread(target=_t, daemon=True).start()
+        else:
+            self._guide_suivant()
+
+    def _guide_resultat_verif(self, e, res):
+        g = self._g
+        if not g or g["etapes"][g["i"]] is not e:
+            return
+        if res is True:
+            self._guide_suivant()
+        else:  # message d'erreur : on reste sur l'étape
+            journal_fichier(f"[GUIDE] vérification refusée : {res}")
+            consigne = e["texte"]() if callable(e["texte"]) else e["texte"]
+            self._guide_texte_bulle("⚠ " + str(res) + "\n\n" + consigne)
+
+    def _guide_surveiller_tache(self, e):
+        g = self._g
+        if not g or g["etapes"][g["i"]] is not e:
+            return
+        if getattr(self, "action_lourde_en_cours", False):
+            g["attente"] = self.after(2000, lambda: self._guide_surveiller_tache(e))
+            return
+        saut = e["apres_tache"]() if e.get("apres_tache") else None
+        self._guide_suivant(saut=saut)
+
+    def _guide_rendre_visible(self, w):
+        """Fait défiler une zone déroulante pour que le bouton soit à l'écran."""
+        try:
+            self.update_idletasks()
+            p = w.master
+            while p is not None:
+                if isinstance(p, ctk.CTkScrollableFrame):
+                    total = max(1, p.winfo_height())
+                    y = w.winfo_rooty() - p.winfo_rooty()
+                    p._parent_canvas.yview_moveto(max(0.0, (y - 60) / total))
+                    break
+                p = getattr(p, "master", None)
+        except Exception:
+            pass
+
+    def _guide_tick(self):
+        """Clignotement du bouton + bulle collée au bouton (suit la fenêtre)."""
+        g = self._g
+        if not g:
+            return
+        e = g["etapes"][g["i"]]
+        w = g["widget"]
+        g["phase"] = not g["phase"]
+        if w is not None and e["mode"] in ("clic", "suivant"):
+            try:
+                allume = g["phase"] or e["mode"] == "suivant"
+                if "border_width" in g["orig"] and not isinstance(w, ctk.CTkOptionMenu):
+                    w.configure(border_width=3, border_color=GUIDE_JAUNE if allume else g["orig"].get("fg_color") or "#000000")
+                elif "fg_color" in g["orig"]:
+                    w.configure(fg_color="#C9A100" if allume else g["orig"]["fg_color"])
+            except Exception:
+                pass
+        self._guide_placer_bulle()
+        g["tick"] = self.after(550, self._guide_tick)
+
+    # ------------------------------------------------------------------ bulle
+    def _guide_bulle(self, e):
+        tr = self.tr
+        g = self._g
+        # Bulle dessinée DANS la fenêtre (place), pas une fenêtre séparée : rien ne peut la cacher
+        # ou la faire passer derrière, et elle suit la fenêtre quand on la déplace.
+        b = ctk.CTkFrame(self, fg_color="#18263A", corner_radius=10, border_width=2, border_color=GUIDE_JAUNE)
+        cadre = b
+        texte = e["texte"]() if callable(e["texte"]) else e["texte"]
+        b._lbl = ctk.CTkLabel(cadre, text=texte, font=ctk.CTkFont(size=13), text_color=COUL_TEXTE, justify="left", anchor="w", wraplength=380)
+        b._lbl.pack(padx=14, pady=(12, 8), fill="x")
+        b._info = ctk.CTkLabel(cadre, text="", font=ctk.CTkFont(size=12, weight="bold"), text_color=GUIDE_JAUNE, justify="left", anchor="w", wraplength=380)
+        if e["mode"] in ("suivant", "fin"):
+            libelle = tr("Suivant  ➜", "Next  ➜", "Weiter  ➜", "Siguiente  ➜", "Avanti  ➜") if e["mode"] == "suivant" else tr("✔ Terminer", "✔ Finish", "✔ Fertig", "✔ Terminar", "✔ Fine")
+            ctk.CTkButton(cadre, text=libelle, command=self._guide_suivant, fg_color=COUL_ORANGE, hover_color=COUL_ORANGE_H,
+                          font=ctk.CTkFont(size=13, weight="bold"), height=32, width=130).pack(anchor="e", padx=14, pady=(0, 12))
+        elif e["mode"] == "clic":
+            ctk.CTkLabel(cadre, text=tr("👉 Cliquez sur le bouton qui clignote", "👉 Click the flashing button", "👉 Klicken Sie auf die blinkende Schaltfläche", "👉 Haga clic en el botón que parpadea", "👉 Cliccate sul pulsante lampeggiante"),
+                         font=ctk.CTkFont(size=12, weight="bold"), text_color=GUIDE_JAUNE).pack(anchor="w", padx=14, pady=(0, 12))
+        else:
+            ctk.CTkLabel(cadre, text=tr("⏳ Le guide continue tout seul à la fin.", "⏳ The guide carries on by itself when done.", "⏳ Die Anleitung geht danach von selbst weiter.", "⏳ La guía continúa sola al terminar.", "⏳ La guida prosegue da sola alla fine."),
+                         font=ctk.CTkFont(size=12), text_color="gray70").pack(anchor="w", padx=14, pady=(0, 12))
+        g["bulle"] = b
+        self._guide_placer_bulle()
+
+    def _guide_texte_bulle(self, texte):
+        g = self._g
+        if g and g.get("bulle") is not None:
+            try:
+                g["bulle"]._lbl.configure(text=texte)
+            except Exception:
+                pass
+
+    def _guide_placer_bulle(self):
+        g = self._g
+        b = g.get("bulle") if g else None
+        if b is None:
+            return
+        try:
+            b.update_idletasks()
+            bw, bh = b.winfo_reqwidth(), b.winfo_reqheight()
+            W, H = self.winfo_width(), self.winfo_height()
+            w = g.get("widget")
+            if w is not None and w.winfo_viewable():
+                x = w.winfo_rootx() - self.winfo_rootx()
+                y = w.winfo_rooty() - self.winfo_rooty() + w.winfo_height() + 8
+                if y + bh > H - 10:
+                    y = w.winfo_rooty() - self.winfo_rooty() - bh - 8
+            elif w is not None:
+                b.place_forget()
+                return
+            else:
+                x, y = (W - bw) // 2, (H - bh) // 2
+            x = max(10, min(x, W - bw - 10))
+            y = max(10, min(y, H - bh - 10))
+            # Les coordonnées ci-dessus sont en pixels réels ; CustomTkinter multiplie celles de place()
+            # par l'agrandissement de Windows (125 %, 150 %...) : on le retire pour ne pas l'appliquer deux fois.
+            try:
+                echelle = ctk.ScalingTracker.get_widget_scaling(b) or 1.0
+            except Exception:
+                echelle = 1.0
+            b.place(x=int(x / echelle), y=int(y / echelle))
+            b.lift()
+        except Exception as ex:
+            journal_fichier(f"[GUIDE] bulle : {ex}")
+
+    # ------------------------------------------------------------------ parcours
+    def _guide_parcours(self, nom):
+        tr = self.tr
+        if nom == "windows":
+            return self._guide_parcours_windows(tr)
+        if nom == "demarrage":
+            return self._guide_parcours_demarrage(tr)
+        if nom == "recup":
+            return self._guide_parcours_recup(tr)
+        return []
+
+    def _guide_parcours_windows(self, tr):
+        def _profil():
+            self.profil_menu.set(self.profil_noms[2])
+            self.dp_appliquer_profil(self.profil_noms[2])
+            self.post_menu.set(self.post_noms[0])
+            self.var_restore.set(True)
+        return [
+            {"titre": tr("Le bon réglage", "The right setting", "Die richtige Einstellung", "El ajuste correcto", "L'impostazione giusta"),
+             "onglet": self.t("tab_opti"), "avant": _profil, "widget": lambda: self.profil_menu, "mode": "suivant",
+             "texte": tr("Le profil « Approfondi » est choisi pour vous : il vérifie les fichiers de Windows (SFC), puis répare Windows lui-même (DISM). Un point de restauration est créé avant.",
+                         "The “Thorough” profile is selected for you: it checks Windows files (SFC), then repairs Windows itself (DISM). A restore point is created first.",
+                         "Das Profil „Gründlich“ ist für Sie gewählt: es prüft die Windows-Dateien (SFC) und repariert dann Windows selbst (DISM). Vorher wird ein Wiederherstellungspunkt erstellt.",
+                         "Se ha elegido el perfil «A fondo»: comprueba los archivos de Windows (SFC) y luego repara el propio Windows (DISM). Antes se crea un punto de restauración.",
+                         "È scelto il profilo «Approfondito»: controlla i file di Windows (SFC), poi ripara Windows stesso (DISM). Prima viene creato un punto di ripristino.")},
+            {"titre": tr("Lancer la réparation", "Start the repair", "Reparatur starten", "Iniciar la reparación", "Avviare la riparazione"),
+             "widget": lambda: self.btn_run, "mode": "clic",
+             "texte": tr("Cliquez sur ce bouton pour lancer la réparation.\nComptez 20 à 40 minutes. Des fenêtres noires s'ouvrent : c'est normal, ne les fermez pas.",
+                         "Click this button to start the repair.\nAllow 20 to 40 minutes. Black windows open: that's normal, don't close them.",
+                         "Klicken Sie auf diese Schaltfläche, um die Reparatur zu starten.\nRechnen Sie mit 20 bis 40 Minuten. Schwarze Fenster öffnen sich: das ist normal, schließen Sie sie nicht.",
+                         "Haga clic en este botón para iniciar la reparación.\nCuente de 20 a 40 minutos. Se abren ventanas negras: es normal, no las cierre.",
+                         "Cliccate su questo pulsante per avviare la riparazione.\nContate da 20 a 40 minuti. Si aprono finestre nere: è normale, non chiudetele.")},
+            {"titre": tr("Réparation en cours", "Repair in progress", "Reparatur läuft", "Reparación en curso", "Riparazione in corso"),
+             "widget": lambda: self.log_textbox, "mode": "tache",
+             "texte": tr("Réparation en cours… Vous pouvez suivre l'avancement ici.\nLaissez le PC allumé.", "Repair in progress… You can follow it here.\nLeave the PC on.",
+                         "Reparatur läuft… Sie können sie hier verfolgen.\nLassen Sie den PC eingeschaltet.", "Reparación en curso… Puede seguirla aquí.\nDeje el PC encendido.",
+                         "Riparazione in corso… Potete seguirla qui.\nLasciate il PC acceso.")},
+            {"titre": tr("Terminé", "Done", "Fertig", "Terminado", "Fatto"), "mode": "fin",
+             "texte": tr("✅ Réparation terminée !\n\nRedémarrez le PC dès que possible pour finir le travail. Le guide vous ramène au mode Simple pour un nouveau bilan.",
+                         "✅ Repair finished!\n\nRestart the PC as soon as you can to complete the work. The guide takes you back to Simple mode for a new check-up.",
+                         "✅ Reparatur abgeschlossen!\n\nStarten Sie den PC so bald wie möglich neu. Die Anleitung bringt Sie für einen neuen Check-up zum einfachen Modus zurück.",
+                         "✅ ¡Reparación terminada!\n\nReinicie el PC en cuanto pueda para completar el trabajo. La guía le devuelve al modo Sencillo para una nueva revisión.",
+                         "✅ Riparazione terminata!\n\nRiavviate il PC appena possibile per completare il lavoro. La guida vi riporta alla modalità Semplice per un nuovo controllo.")},
+        ]
+
+    def _guide_bouton_utilitaire(self, mot):
+        for fichier, (_titre, bouton, _nom) in self.widgets_utils.items():
+            if mot.lower() in fichier.lower():
+                return bouton
+        return None
+
+    def _guide_parcours_demarrage(self, tr):
+        return [
+            {"titre": tr("Ouvrir Autoruns", "Open Autoruns", "Autoruns öffnen", "Abrir Autoruns", "Aprire Autoruns"),
+             "onglet": self.t("tab_utils"), "widget": lambda: self._guide_bouton_utilitaire("autoruns"), "mode": "clic",
+             "texte": tr("Cliquez ici : Autoruns, un outil gratuit de Microsoft, se télécharge depuis le site officiel (si besoin) puis s'ouvre.\nWindows peut demander une autorisation : acceptez.",
+                         "Click here: Autoruns, a free Microsoft tool, downloads from the official site (if needed) and opens.\nWindows may ask for permission: accept.",
+                         "Klicken Sie hier: Autoruns, ein kostenloses Microsoft-Werkzeug, wird (falls nötig) von der offiziellen Seite geladen und geöffnet.\nWindows fragt eventuell nach einer Erlaubnis: bestätigen Sie.",
+                         "Haga clic aquí: Autoruns, una herramienta gratuita de Microsoft, se descarga del sitio oficial (si hace falta) y se abre.\nWindows puede pedir permiso: acepte.",
+                         "Cliccate qui: Autoruns, uno strumento gratuito di Microsoft, si scarica dal sito ufficiale (se serve) e si apre.\nWindows può chiedere un'autorizzazione: accettate.")},
+            {"titre": tr("Trier le démarrage", "Tidy up startup", "Autostart aufräumen", "Ordenar el inicio", "Riordinare l'avvio"), "mode": "suivant",
+             "fenetre_externe": "Autoruns", "premier_plan": 14,
+             "texte": tr("Dans Autoruns, ouvrez l'onglet « Logon ».\n\n• Décochez seulement les programmes que vous reconnaissez et dont vous n'avez pas besoin dès l'allumage (lanceurs de jeux, logiciels de mise à jour…).\n• Ne touchez pas aux lignes « Microsoft » ou « Windows ».\n• En cas de doute, laissez coché : on peut toujours recocher.\n• Ligne jaune : le programme n'existe plus (reste d'un logiciel désinstallé), vous pouvez la décocher sans risque.\n• Ligne rose : éditeur non vérifié. Ce n'est pas forcément dangereux : ne décochez que si vous reconnaissez le programme.\n\nFermez Autoruns quand vous avez fini, puis cliquez sur « Suivant ».",
+                         "In Autoruns, open the “Logon” tab.\n\n• Untick only the programs you recognise and don't need at power-on (game launchers, updaters…).\n• Don't touch “Microsoft” or “Windows” lines.\n• If in doubt, leave it ticked: you can always tick it again.\n• Yellow line: the program no longer exists (left over from an uninstalled app), you can untick it safely.\n• Pink line: unverified publisher. Not necessarily dangerous: only untick it if you recognise the program.\n\nClose Autoruns when you're done, then click “Next”.",
+                         "Öffnen Sie in Autoruns den Reiter „Logon“.\n\n• Entfernen Sie den Haken nur bei Programmen, die Sie kennen und beim Start nicht brauchen (Spiele-Launcher, Updater…).\n• Zeilen mit „Microsoft“ oder „Windows“ nicht anfassen.\n• Im Zweifel angehakt lassen: man kann den Haken jederzeit wieder setzen.\n• Gelbe Zeile: das Programm existiert nicht mehr (Rest einer deinstallierten Software), Sie können den Haken gefahrlos entfernen.\n• Rosa Zeile: Herausgeber nicht verifiziert. Nicht unbedingt gefährlich: entfernen Sie den Haken nur, wenn Sie das Programm kennen.\n\nSchließen Sie Autoruns danach und klicken Sie auf „Weiter“.",
+                         "En Autoruns, abra la pestaña «Logon».\n\n• Desmarque solo los programas que reconozca y no necesite al encender (lanzadores de juegos, actualizadores…).\n• No toque las líneas «Microsoft» o «Windows».\n• Ante la duda, déjelo marcado: siempre se puede volver a marcar.\n• Línea amarilla: el programa ya no existe (resto de un programa desinstalado), puede desmarcarla sin riesgo.\n• Línea rosa: editor no verificado. No es necesariamente peligroso: desmárquela solo si reconoce el programa.\n\nCierre Autoruns al terminar y haga clic en «Siguiente».",
+                         "In Autoruns, aprite la scheda «Logon».\n\n• Togliete la spunta solo ai programmi che riconoscete e che non servono all'accensione (launcher di giochi, programmi di aggiornamento…).\n• Non toccate le righe «Microsoft» o «Windows».\n• Nel dubbio, lasciate la spunta: si può sempre rimettere.\n• Riga gialla: il programma non esiste più (resto di un software disinstallato), potete togliere la spunta senza rischi.\n• Riga rosa: editore non verificato. Non è per forza pericoloso: togliete la spunta solo se riconoscete il programma.\n\nChiudete Autoruns quando avete finito, poi cliccate su «Avanti».")},
+            {"titre": tr("Terminé", "Done", "Fertig", "Terminado", "Fatto"), "mode": "fin",
+             "texte": tr("✅ C'est fait ! Les changements comptent au prochain démarrage du PC.\nLe guide vous ramène au mode Simple.",
+                         "✅ Done! The changes apply at the next PC start.\nThe guide takes you back to Simple mode.",
+                         "✅ Erledigt! Die Änderungen gelten beim nächsten PC-Start.\nDie Anleitung bringt Sie zum einfachen Modus zurück.",
+                         "✅ ¡Hecho! Los cambios se aplican en el próximo arranque.\nLa guía le devuelve al modo Sencillo.",
+                         "✅ Fatto! Le modifiche valgono dal prossimo avvio del PC.\nLa guida vi riporta alla modalità Semplice.")},
+        ]
+
+    # --- sauvegarde des fichiers (disque en danger)
+    def _guide_lettre_systeme(self):
+        return os.environ.get("SystemDrive", "C:").strip(":\\")[:1].upper() or "C"
+
+    def _guide_recup_preparer(self):
+        lettre = self._guide_lettre_systeme()
+        self.rec_drive_entry.delete(0, "end")
+        self.rec_drive_entry.insert(0, lettre)
+        self.verifier_etat_champs_recup()
+        self.start_recovery_scan_thread()
+
+    def _guide_recup_profil_pret(self):
+        try:
+            return len(self.rec_client_combo.cget("values")) > 1 and len(self.rec_folder_combo.cget("values")) > 1
+        except Exception:
+            return False
+
+    def _guide_recup_choisir_profil(self):
+        moi = os.environ.get("USERNAME", "")
+        valeurs = list(self.rec_client_combo.cget("values"))
+        if moi and moi in valeurs and self.rec_client_combo.get() != moi:
+            self.rec_client_combo.set(moi)
+            self.on_profile_changed(moi)
+
+    def _guide_recup_essentiels(self):
+        try:
+            self.rec_folder_combo.set(list(self.rec_folder_combo.cget("values"))[0])
+        except Exception:
+            pass
+
+    def _guide_taille_essentiels(self):
+        """Taille de ce qui sera copié : tous les essentiels, ou seulement le dossier choisi dans la liste."""
+        choix = self.rec_folder_combo.get()
+        if choix in self.detected_matches_dict:
+            return self.get_folder_size(self.detected_matches_dict[choix])
+        return sum(self.get_folder_size(p) for p in self.detected_matches_dict.values())
+
+    def _guide_verifier_destination(self):
+        tr = self.tr
+        dest = self.rec_dest_entry.get().strip().strip('"')
+        if not dest or not os.path.isdir(dest):
+            return tr("Aucun dossier choisi. Cliquez sur le bouton 📁 et choisissez votre disque externe ou votre clé USB.",
+                      "No folder chosen. Click the 📁 button and choose your external drive or USB stick.",
+                      "Kein Ordner gewählt. Klicken Sie auf 📁 und wählen Sie Ihre externe Festplatte oder Ihren USB-Stick.",
+                      "No se eligió ninguna carpeta. Haga clic en 📁 y elija su disco externo o su memoria USB.",
+                      "Nessuna cartella scelta. Cliccate su 📁 e scegliete il disco esterno o la chiavetta USB.")
+        lettre = os.path.splitdrive(dest)[0][:1].upper()
+        meme = meme_disque_physique(lettre, self._guide_lettre_systeme())
+        if meme:
+            return tr(f"Le lecteur {lettre}: est sur le même disque que vos fichiers : si ce disque tombe en panne, la copie serait perdue aussi. Choisissez un disque externe ou une clé USB.",
+                      f"Drive {lettre}: is on the same disk as your files: if that disk fails, the copy would be lost too. Choose an external drive or a USB stick.",
+                      f"Laufwerk {lettre}: liegt auf derselben Festplatte wie Ihre Dateien: fällt sie aus, wäre auch die Kopie verloren. Wählen Sie eine externe Festplatte oder einen USB-Stick.",
+                      f"La unidad {lettre}: está en el mismo disco que sus archivos: si ese disco falla, la copia también se perdería. Elija un disco externo o una memoria USB.",
+                      f"L'unità {lettre}: è sullo stesso disco dei vostri file: se il disco si guasta, anche la copia andrebbe persa. Scegliete un disco esterno o una chiavetta USB.")
+        try:
+            libre = shutil.disk_usage(dest).free
+        except Exception:
+            libre = None
+        besoin = self._guide_taille_essentiels()
+        self._g_tailles = (besoin, libre)
+        if libre is not None and besoin > libre:
+            return tr(f"Pas assez de place : il faut {taille_lisible(besoin, tr)} et ce support n'a que {taille_lisible(libre, tr)} de libre. Branchez un support plus grand.",
+                      f"Not enough space: {taille_lisible(besoin, tr)} are needed and this drive only has {taille_lisible(libre, tr)} free. Plug in a bigger one.",
+                      f"Nicht genug Platz: benötigt werden {taille_lisible(besoin, tr)}, frei sind nur {taille_lisible(libre, tr)}. Schließen Sie einen größeren Datenträger an.",
+                      f"No hay espacio suficiente: se necesitan {taille_lisible(besoin, tr)} y este soporte solo tiene {taille_lisible(libre, tr)} libres. Conecte uno más grande.",
+                      f"Spazio insufficiente: servono {taille_lisible(besoin, tr)} e questo supporto ha solo {taille_lisible(libre, tr)} liberi. Collegate un supporto più grande.")
+        return True
+
+    def _guide_texte_lancer_copie(self):
+        tr = self.tr
+        besoin, libre = getattr(self, "_g_tailles", (0, None))
+        info = tr(f"Tout est prêt : {taille_lisible(besoin, tr)} à copier", f"All set: {taille_lisible(besoin, tr)} to copy", f"Alles bereit: {taille_lisible(besoin, tr)} zu kopieren", f"Todo listo: {taille_lisible(besoin, tr)} por copiar", f"Tutto pronto: {taille_lisible(besoin, tr)} da copiare")
+        if libre is not None:
+            info += tr(f", {taille_lisible(libre, tr)} libres ✅", f", {taille_lisible(libre, tr)} free ✅", f", {taille_lisible(libre, tr)} frei ✅", f", {taille_lisible(libre, tr)} libres ✅", f", {taille_lisible(libre, tr)} liberi ✅")
+        return info + ".\n\n" + tr("Cliquez pour lancer la copie. Une fenêtre noire montre l'avancement : ne la fermez pas. Les photos et documents passent en premier.",
+                                   "Click to start the copy. A black window shows progress: don't close it. Photos and documents go first.",
+                                   "Klicken Sie, um das Kopieren zu starten. Ein schwarzes Fenster zeigt den Fortschritt: nicht schließen. Fotos und Dokumente kommen zuerst.",
+                                   "Haga clic para iniciar la copia. Una ventana negra muestra el progreso: no la cierre. Las fotos y documentos van primero.",
+                                   "Cliccate per avviare la copia. Una finestra nera mostra l'avanzamento: non chiudetela. Foto e documenti vengono copiati per primi.")
+
+    def _guide_apres_copie(self):
+        p = getattr(self, "last_backup_path", None)
+        try:
+            if p and os.path.isdir(p) and os.listdir(p):
+                return None
+        except Exception:
+            pass
+        return "echec"
+
+    def _guide_texte_fin_recup(self):
+        tr = self.tr
+        mail = charger_config_contact()
+        return tr("✅ Vos fichiers sont à l'abri.\n\nConseils :\n• utilisez ce PC le moins possible jusqu'à la réparation ;\n• faites remplacer le disque ;\n• gardez le disque externe dans un endroit sûr.",
+                  "✅ Your files are safe.\n\nAdvice:\n• use this PC as little as possible until it's repaired;\n• have the drive replaced;\n• keep the external drive somewhere safe.",
+                  "✅ Ihre Dateien sind in Sicherheit.\n\nTipps:\n• nutzen Sie diesen PC bis zur Reparatur so wenig wie möglich;\n• lassen Sie die Festplatte austauschen;\n• bewahren Sie die externe Festplatte sicher auf.",
+                  "✅ Sus archivos están a salvo.\n\nConsejos:\n• use este PC lo menos posible hasta la reparación;\n• haga cambiar el disco;\n• guarde el disco externo en un lugar seguro.",
+                  "✅ I vostri file sono al sicuro.\n\nConsigli:\n• usate questo PC il meno possibile fino alla riparazione;\n• fate sostituire il disco;\n• conservate il disco esterno in un luogo sicuro.") + (
+            "\n\n" + tr("Besoin d'aide ? Contactez l'atelier : ", "Need help? Contact the workshop: ", "Hilfe nötig? Kontaktieren Sie die Werkstatt: ", "¿Necesita ayuda? Contacte con el taller: ", "Serve aiuto? Contattate l'officina: ") + mail if mail else "")
+
+    def _guide_parcours_recup(self, tr):
+        onglet = self.t("tab_recovery")
+        return [
+            {"titre": tr("Préparer la sauvegarde", "Get ready", "Sicherung vorbereiten", "Preparar la copia", "Preparare il backup"), "onglet": onglet, "mode": "suivant",
+             "texte": tr("Pas de panique : vos fichiers sont encore lisibles, mettons-les à l'abri.\n\nBranchez maintenant un disque externe ou une clé USB assez grande, puis cliquez sur « Suivant ».",
+                         "Don't panic: your files can still be read, let's put them somewhere safe.\n\nPlug in an external drive or a large enough USB stick now, then click “Next”.",
+                         "Keine Sorge: Ihre Dateien sind noch lesbar, bringen wir sie in Sicherheit.\n\nSchließen Sie jetzt eine externe Festplatte oder einen ausreichend großen USB-Stick an und klicken Sie auf „Weiter“.",
+                         "Tranquilo: sus archivos aún se pueden leer, pongámoslos a salvo.\n\nConecte ahora un disco externo o una memoria USB con espacio suficiente y haga clic en «Siguiente».",
+                         "Niente panico: i vostri file sono ancora leggibili, mettiamoli al sicuro.\n\nCollegate ora un disco esterno o una chiavetta USB abbastanza grande, poi cliccate su «Avanti».")},
+            {"titre": tr("Votre compte", "Your account", "Ihr Konto", "Su cuenta", "Il vostro account"), "avant": self._guide_recup_preparer,
+             "pret": self._guide_recup_profil_pret, "quand_pret": self._guide_recup_choisir_profil, "pret_max": 25,
+             "widget": lambda: self.rec_client_combo, "mode": "suivant",
+             "texte": lambda: tr(f"Vérifiez que c'est bien votre nom : « {self.rec_client_combo.get()} » (votre compte Windows). Sinon, choisissez-le dans la liste.",
+                                 f"Check that this is your name: “{self.rec_client_combo.get()}” (your Windows account). Otherwise, pick it from the list.",
+                                 f"Prüfen Sie, ob das Ihr Name ist: „{self.rec_client_combo.get()}“ (Ihr Windows-Konto). Andernfalls wählen Sie ihn in der Liste.",
+                                 f"Compruebe que es su nombre: «{self.rec_client_combo.get()}» (su cuenta de Windows). Si no, elíjalo en la lista.",
+                                 f"Verificate che sia il vostro nome: «{self.rec_client_combo.get()}» (il vostro account Windows). Altrimenti sceglietelo nell'elenco.")},
+            {"titre": tr("Vos dossiers", "Your folders", "Ihre Ordner", "Sus carpetas", "Le vostre cartelle"), "avant": self._guide_recup_essentiels,
+             "widget": lambda: self.rec_folder_combo, "mode": "suivant",
+             "texte": tr("« Tous les essentiels » est choisi : Bureau, Documents, Images, Vidéos, Musique et Téléchargements. Laissez ce choix.",
+                         "“All essentials” is selected: Desktop, Documents, Pictures, Videos, Music and Downloads. Keep this choice.",
+                         "„Alle wichtigen Ordner“ ist gewählt: Desktop, Dokumente, Bilder, Videos, Musik und Downloads. Lassen Sie diese Auswahl.",
+                         "«Todos los esenciales» está elegido: Escritorio, Documentos, Imágenes, Vídeos, Música y Descargas. Deje esta opción.",
+                         "«Tutti gli essenziali» è scelto: Desktop, Documenti, Immagini, Video, Musica e Download. Lasciate questa scelta.")},
+            {"titre": tr("Où copier", "Where to copy", "Wohin kopieren", "Dónde copiar", "Dove copiare"),
+             "avant": lambda: self.rec_dest_entry.delete(0, "end"),
+             "widget": lambda: self.btn_browse_dest, "mode": "clic", "verifier": self._guide_verifier_destination,
+             "texte": tr("Cliquez sur ce bouton 📁 et choisissez votre disque externe ou votre clé USB.",
+                         "Click this 📁 button and choose your external drive or USB stick.",
+                         "Klicken Sie auf diese Schaltfläche 📁 und wählen Sie Ihre externe Festplatte oder Ihren USB-Stick.",
+                         "Haga clic en este botón 📁 y elija su disco externo o su memoria USB.",
+                         "Cliccate su questo pulsante 📁 e scegliete il disco esterno o la chiavetta USB.")},
+            {"titre": tr("Lancer la copie", "Start the copy", "Kopieren starten", "Iniciar la copia", "Avviare la copia"),
+             "widget": lambda: self.btn_rec_start, "mode": "clic", "texte": self._guide_texte_lancer_copie},
+            {"titre": tr("Copie en cours", "Copying", "Kopieren läuft", "Copia en curso", "Copia in corso"),
+             "widget": lambda: self.rec_textbox, "mode": "tache", "apres_tache": self._guide_apres_copie,
+             "texte": tr("Copie en cours… Cela peut être long s'il y a beaucoup de photos ou de vidéos. Laissez le PC allumé et le disque externe branché.",
+                         "Copying… This can take a while if there are many photos or videos. Leave the PC on and the external drive plugged in.",
+                         "Kopieren läuft… Das kann bei vielen Fotos oder Videos dauern. Lassen Sie den PC an und die externe Festplatte angeschlossen.",
+                         "Copiando… Puede tardar si hay muchas fotos o vídeos. Deje el PC encendido y el disco externo conectado.",
+                         "Copia in corso… Può richiedere tempo se ci sono molte foto o video. Lasciate il PC acceso e il disco esterno collegato.")},
+            {"titre": tr("Vérifier", "Check", "Prüfen", "Comprobar", "Verificare"),
+             "widget": lambda: self.btn_open_folder, "mode": "clic",
+             "texte": tr("Copie terminée ! Cliquez ici pour voir vos fichiers sur le disque externe.",
+                         "Copy finished! Click here to see your files on the external drive.",
+                         "Kopieren beendet! Klicken Sie hier, um Ihre Dateien auf der externen Festplatte zu sehen.",
+                         "¡Copia terminada! Haga clic aquí para ver sus archivos en el disco externo.",
+                         "Copia terminata! Cliccate qui per vedere i vostri file sul disco esterno.")},
+            {"titre": tr("Terminé", "Done", "Fertig", "Terminado", "Fatto"), "mode": "fin", "texte": self._guide_texte_fin_recup},
+            {"id": "echec", "compte": False, "titre": tr("Copie interrompue", "Copy interrupted", "Kopieren unterbrochen", "Copia interrumpida", "Copia interrotta"), "mode": "fin",
+             "widget": lambda: self.rec_textbox,
+             "texte": tr("⚠ La copie n'a pas pu se faire. Le message en dessous explique pourquoi (souvent : pas assez de place ou support débranché).\n\nVous pouvez relancer le guide depuis le mode Simple, ou demander de l'aide à l'atelier.",
+                         "⚠ The copy couldn't be done. The message below explains why (often: not enough space or the drive was unplugged).\n\nYou can restart the guide from Simple mode, or ask the workshop for help.",
+                         "⚠ Das Kopieren war nicht möglich. Die Meldung darunter erklärt warum (oft: zu wenig Platz oder Datenträger getrennt).\n\nSie können die Anleitung im einfachen Modus neu starten oder die Werkstatt um Hilfe bitten.",
+                         "⚠ No se pudo hacer la copia. El mensaje de abajo explica por qué (a menudo: falta de espacio o soporte desconectado).\n\nPuede relanzar la guía desde el modo Sencillo o pedir ayuda al taller.",
+                         "⚠ La copia non è riuscita. Il messaggio qui sotto spiega perché (spesso: spazio insufficiente o supporto scollegato).\n\nPotete riavviare la guida dalla modalità Semplice o chiedere aiuto all'officina.")},
+        ]
+
+
+class AtelierBoosterApp(GuideMixin, ModeSimpleMixin, DiagnosticProMixin, ctk.CTk):
 
     def __init__(self):
         super().__init__()
@@ -6850,7 +8698,7 @@ class AtelierBoosterApp(DiagnosticProMixin, ctk.CTk):
             text=self.t("header_title"),
             font=ctk.CTkFont(size=14, weight="bold"),
             text_color=COUL_TEXTE,
-            wraplength=480,
+            wraplength=360,
             justify="left",
         )
         self.title_label.pack(side="left", padx=5)
@@ -6897,6 +8745,7 @@ class AtelierBoosterApp(DiagnosticProMixin, ctk.CTk):
         ToolTip(self.btn_contact_link, self.t("btn_contact_tt"))
         self._header_droite = header_right_frame
         self.after(3000, self._verifier_mise_a_jour)
+        self.ms_creer_bascule(header_content_frame)  # bascule Simple / Atelier
 
         # Onglets principaux de l'application (Exactement 8)
         self.tabview = ctk.CTkTabview(
@@ -6993,7 +8842,7 @@ class AtelierBoosterApp(DiagnosticProMixin, ctk.CTk):
         self.post_menu = ctk.CTkOptionMenu(opts_frame, values=self.post_noms, height=26, font=ctk.CTkFont(size=11))
         self.post_menu.grid(row=1, column=1, sticky="ew", padx=(8, 0), pady=3)
         self.post_menu.set(self.post_noms[0])
-        self.chk_restore = ctk.CTkCheckBox(opts_frame, text=self.tr("🛟 Point de restauration avant", "🛟 Restore point first", "🛟 Zuerst Wiederherstellungspunkt", "🛟 Punto de restauración antes", "🛟 Prima il punto di ripristino"),
+        self.chk_restore = ctk.CTkCheckBox(opts_frame, text=self.tr("🛡 Point de restauration avant", "🛡 Restore point first", "🛡 Zuerst Wiederherstellungspunkt", "🛡 Punto de restauración antes", "🛡 Prima il punto di ripristino"),
                                            variable=self.var_restore, font=ctk.CTkFont(size=11))
         self.chk_restore.grid(row=2, column=0, columnspan=2, sticky="w", pady=(3, 4))
         ToolTip(self.chk_restore, self.tr("Crée un point de restauration Windows avant la maintenance et avant la suppression de bloatwares : on peut revenir en arrière si besoin.",
@@ -7801,6 +9650,9 @@ class AtelierBoosterApp(DiagnosticProMixin, ctk.CTk):
         self.progress_bar.set(0)
         self.progress_bar.pack(fill="x", padx=10, pady=4)
 
+        # Mode Simple : écran d'accueil (le mode Atelier reste à un clic, en haut à droite)
+        self.ms_construire()
+
         self.log_info(self.t("log_start_ready"))
         self.detected_matches_dict = {}
 
@@ -7878,6 +9730,11 @@ class AtelierBoosterApp(DiagnosticProMixin, ctk.CTk):
         tab_index = 0
         if current_tab_name in app_tab_keys:
             tab_index = app_tab_keys.index(current_tab_name)
+        try:
+            if self.simple_frame.winfo_ismapped():
+                tab_index = 9   # onglet « ★ Mode Simple » de la notice
+        except Exception:
+            pass
 
         NoticeWindow(self, self.lang, initial_tab_index=tab_index)
 
@@ -8021,6 +9878,12 @@ class AtelierBoosterApp(DiagnosticProMixin, ctk.CTk):
             return self.t("disk_to_optimize"), "gray50"
 
     def generate_battery_report(self):
+        try:
+            self.btn_battery_report.configure(state="disabled")
+            self.after(15000, lambda: self.btn_battery_report.configure(state="normal"))
+        except Exception:
+            pass
+
         def run_report():
             report_path = os.path.join(os.environ.get("TEMP", r"C:\Windows\Temp"), "battery_report.html")
             cmd = f'powercfg /batteryreport /output "{report_path}"'
@@ -8377,6 +10240,7 @@ class AtelierBoosterApp(DiagnosticProMixin, ctk.CTk):
         # n'est pas thread-safe, donc on passe systématiquement par self.after()
         # pour que l'écriture widget se fasse bien sur le thread principal.
         ts = time.strftime("[%H:%M:%S] ")
+        journal_fichier(message)
         def _do():
             self.log_textbox.insert("end", ts + message + "\n")
             self.log_textbox.see("end")
@@ -8384,6 +10248,7 @@ class AtelierBoosterApp(DiagnosticProMixin, ctk.CTk):
 
     def rec_log(self, message):
         ts = time.strftime("[%H:%M:%S] ")
+        journal_fichier(message)
         def _do():
             self.rec_textbox.insert("end", ts + message + "\n")
             self.rec_textbox.see("end")
@@ -8391,6 +10256,7 @@ class AtelierBoosterApp(DiagnosticProMixin, ctk.CTk):
 
     def runtime_log(self, message):
         ts = time.strftime("[%H:%M:%S] ")
+        journal_fichier(message)
         def _do():
             self.runtime_textbox.insert("end", ts + message + "\n")
             self.runtime_textbox.see("end")
@@ -8421,22 +10287,60 @@ class AtelierBoosterApp(DiagnosticProMixin, ctk.CTk):
             f"Eine neue Version ist verfügbar (Sie haben {APP_VERSION}).",
             f"Hay una nueva versión disponible (tiene {APP_VERSION}).",
             f"È disponibile una nuova versione (hai {APP_VERSION})."))
+        journal_fichier(f"[MAJ] nouvelle version disponible : {tag}")
+        # La fenêtre s'ouvre toute seule, sauf si l'utilisateur a demandé de ne plus être prévenu pour cette version
+        if lire_preferences().get("maj_ignoree") != tag:
+            self.after(2500, lambda: self._proposer_mise_a_jour(tag, page, notes))
+
+    def _centrer_fenetre_fille(self, w, larg, haut):
+        try:
+            self.update_idletasks()
+            x = self.winfo_rootx() + (self.winfo_width() - larg) // 2
+            y = self.winfo_rooty() + (self.winfo_height() - haut) // 2
+            w.geometry(f"{larg}x{haut}+{max(0, x)}+{max(0, y)}")
+        except Exception:
+            w.geometry(f"{larg}x{haut}")
 
     def _proposer_mise_a_jour(self, tag, page, notes):
-        extrait = notes if len(notes) <= 900 else notes[:900].rsplit("\n", 1)[0] + "\n…"
-        if messagebox.askyesno(
-                self.tr("Mise à jour disponible", "Update available", "Update verfügbar",
-                        "Actualización disponible", "Aggiornamento disponibile"),
-                self.tr(f"Atelier PC Booster Pro {tag} est disponible (vous avez {APP_VERSION}).",
-                        f"Atelier PC Booster Pro {tag} is available (you have {APP_VERSION}).",
-                        f"Atelier PC Booster Pro {tag} ist verfügbar (Sie haben {APP_VERSION}).",
-                        f"Atelier PC Booster Pro {tag} está disponible (tiene {APP_VERSION}).",
-                        f"Atelier PC Booster Pro {tag} è disponibile (hai {APP_VERSION}).")
-                + ("\n\n" + extrait if extrait else "") + "\n\n"
-                + self.tr("Ouvrir la page de téléchargement ?", "Open the download page?",
-                          "Download-Seite öffnen?", "¿Abrir la página de descarga?",
-                          "Aprire la pagina di download?")):
-            webbrowser.open(page)
+        tr = self.tr
+        if getattr(self, "_fen_maj", None) is not None and self._fen_maj.winfo_exists():
+            self._fen_maj.lift()
+            return
+        w = self._fen_maj = ctk.CTkToplevel(self)
+        w.title(tr("Mise à jour disponible", "Update available", "Update verfügbar", "Actualización disponible", "Aggiornamento disponibile"))
+        self._centrer_fenetre_fille(w, 560, 460)
+        w.resizable(False, False)
+        w.configure(fg_color=COUL_PANNEAU)
+        w.transient(self)
+        w.after(150, w.lift)
+        ctk.CTkLabel(w, text="⬆ " + tr(f"Atelier PC Booster Pro {tag} est disponible", f"Atelier PC Booster Pro {tag} is available", f"Atelier PC Booster Pro {tag} ist verfügbar", f"Atelier PC Booster Pro {tag} está disponible", f"Atelier PC Booster Pro {tag} è disponibile"),
+                     font=ctk.CTkFont(size=17, weight="bold"), text_color=COUL_TEXTE).pack(padx=20, pady=(18, 2), anchor="w")
+        ctk.CTkLabel(w, text=tr(f"Vous avez la version {APP_VERSION}.", f"You have version {APP_VERSION}.", f"Sie haben Version {APP_VERSION}.", f"Tiene la versión {APP_VERSION}.", f"Avete la versione {APP_VERSION}."),
+                     font=ctk.CTkFont(size=12), text_color="gray65").pack(padx=20, anchor="w")
+        ctk.CTkLabel(w, text=tr("Nouveautés :", "What's new:", "Neuigkeiten:", "Novedades:", "Novità:"), font=ctk.CTkFont(size=13, weight="bold"), text_color=COUL_TEXTE).pack(padx=20, pady=(12, 4), anchor="w")
+        boite = ctk.CTkTextbox(w, height=220, font=ctk.CTkFont(size=12), wrap="word", fg_color=COUL_CARTE)
+        boite.pack(fill="both", expand=True, padx=20)
+        # Notes GitHub en Markdown : on enlève les ## et ** pour un affichage lisible
+        notes = "\n".join(re.sub(r"^\s*[-*]\s+", "• ", re.sub(r"^#+\s*", "", l)).replace("**", "") for l in (notes or "").splitlines())
+        boite.insert("1.0", notes or tr("(Aucune note pour cette version.)", "(No notes for this version.)", "(Keine Hinweise zu dieser Version.)", "(Sin notas para esta versión.)", "(Nessuna nota per questa versione.)"))
+        boite.configure(state="disabled")
+        var_ignorer = ctk.BooleanVar(value=lire_preferences().get("maj_ignoree") == tag)
+        ctk.CTkCheckBox(w, text=tr("Ne plus me le rappeler pour cette version", "Don't remind me about this version", "Für diese Version nicht mehr erinnern", "No volver a avisarme de esta versión", "Non ricordarmelo più per questa versione"),
+                        variable=var_ignorer, font=ctk.CTkFont(size=12), checkbox_width=18, checkbox_height=18).pack(padx=20, pady=(10, 4), anchor="w")
+        bas = ctk.CTkFrame(w, fg_color="transparent")
+        bas.pack(fill="x", padx=20, pady=(4, 16))
+
+        def _fermer(ouvrir):
+            ecrire_preference("maj_ignoree", tag if var_ignorer.get() else "")
+            journal_fichier(f"[MAJ] {tag} : {'page ouverte' if ouvrir else 'plus tard'}" + (" (ne plus rappeler)" if var_ignorer.get() else ""))
+            if ouvrir:
+                webbrowser.open(URL_PROJET)
+            w.destroy()
+        ctk.CTkButton(bas, text=tr("🌐 Télécharger la mise à jour", "🌐 Download the update", "🌐 Update herunterladen", "🌐 Descargar la actualización", "🌐 Scarica l'aggiornamento"),
+                      command=lambda: _fermer(True), fg_color="#EE5A24", hover_color="#C9461A", font=ctk.CTkFont(size=13, weight="bold"), height=34).pack(side="right")
+        ctk.CTkButton(bas, text=tr("Plus tard", "Later", "Später", "Más tarde", "Più tardi"), command=lambda: _fermer(False),
+                      fg_color=COUL_CARTE, hover_color="#1D2E45", font=ctk.CTkFont(size=12), height=34, width=110).pack(side="right", padx=8)
+        w.protocol("WM_DELETE_WINDOW", lambda: _fermer(False))
 
     def rafraichir_etat_utilitaires(self):
         """Colore chaque ligne de l'onglet 7 selon que l'outil est present ou non dans assets_arcade."""
@@ -8486,6 +10390,7 @@ class AtelierBoosterApp(DiagnosticProMixin, ctk.CTk):
                 self._utilitaires_en_cours.add(filename)
                 try:
                     self.configure(cursor="watch")
+                    self.widgets_utils[filename][1].configure(state="disabled", text=self.tr("⏳ Téléchargement…", "⏳ Downloading…", "⏳ Wird geladen…", "⏳ Descargando…", "⏳ Download…"))
                 except Exception:
                     pass
                 threading.Thread(target=self._telecharger_puis_lancer, args=(filename, name, page), daemon=True).start()
@@ -8500,6 +10405,16 @@ class AtelierBoosterApp(DiagnosticProMixin, ctk.CTk):
                     f"{name} non è installato.\n\nAprire la pagina ufficiale?\n\nInstallalo nel percorso proposto dal suo programma di installazione (Program Files), non in assets_arcade: il software lo troverà automaticamente.")):
                 webbrowser.open(page)
             return
+        # Déjà téléchargé à la main ? On le range tout de suite au lieu de renvoyer vers la page.
+        deja = chercher_dans_telechargements(filename)
+        if deja:
+            self._proposer_rangement(filename, name, deja)
+            return
+        if page and lien_en_echec(filename):
+            if messagebox.askyesno(titre, self._texte_page_secours(name)):
+                webbrowser.open(page)
+                self._surveiller_telechargements(filename, name)
+            return
         if page and messagebox.askyesno(titre, self.tr(
                 f"{name} n'est pas présent, et son éditeur ne propose pas de lien de téléchargement direct.\n\nOuvrir sa page officielle ?\n\nPlacez ensuite le programme ici :\n{dossier}",
                 f"{name} is not installed, and its publisher offers no direct download link.\n\nOpen its official page?\n\nThen place the program here:\n{dossier}",
@@ -8507,6 +10422,79 @@ class AtelierBoosterApp(DiagnosticProMixin, ctk.CTk):
                 f"{name} no está presente y su editor no ofrece un enlace de descarga directa.\n\n¿Abrir su página oficial?\n\nLuego coloque el programa aquí:\n{dossier}",
                 f"{name} non è presente e il suo editore non offre un link di download diretto.\n\nAprire la pagina ufficiale?\n\nPoi posiziona il programma qui:\n{dossier}")):
             webbrowser.open(page)
+            self._surveiller_telechargements(filename, name)
+
+    def _texte_page_secours(self, name):
+        return self.tr(
+            f"Le téléchargement automatique de {name} ne fonctionne plus (le site de l'éditeur a sans doute changé).\n\nOuvrir sa page officielle ?\n\nTéléchargez-le normalement : dès qu'il arrive dans votre dossier « Téléchargements », l'appli le range toute seule.",
+            f"The automatic download of {name} no longer works (the publisher's site has probably changed).\n\nOpen its official page?\n\nDownload it as usual: as soon as it lands in your “Downloads” folder, the app puts it in place by itself.",
+            f"Der automatische Download von {name} funktioniert nicht mehr (die Website des Herstellers hat sich wohl geändert).\n\nOffizielle Seite öffnen?\n\nLaden Sie es normal herunter: sobald es im Ordner „Downloads“ liegt, räumt die App es selbst ein.",
+            f"La descarga automática de {name} ya no funciona (el sitio del editor probablemente ha cambiado).\n\n¿Abrir su página oficial?\n\nDescárguelo normalmente: en cuanto llegue a su carpeta «Descargas», la aplicación lo coloca sola.",
+            f"Il download automatico di {name} non funziona più (il sito dell'editore è probabilmente cambiato).\n\nAprire la pagina ufficiale?\n\nScaricatelo normalmente: appena arriva nella cartella «Download», l'app lo sistema da sola.")
+
+    def _surveiller_telechargements(self, filename, name, duree=20 * 60):
+        """Surveille « Téléchargements » pendant 20 minutes et propose de ranger l'outil dès qu'il arrive."""
+        if not hasattr(self, "_surveillances"):
+            self._surveillances = set()
+        if filename in self._surveillances:
+            return
+        self._surveillances.add(filename)
+        t0 = time.time() - 5
+        journal_fichier(f"[UTILITAIRES] surveillance des téléchargements pour {name} : " + " | ".join(dossiers_telechargements()))
+
+        def _boucle():
+            vu, taille_prec = None, -1
+            try:
+                while time.time() - t0 < duree:
+                    time.sleep(3)
+                    f = chercher_dans_telechargements(filename, depuis=t0)
+                    if not f:
+                        continue
+                    try:
+                        taille = os.path.getsize(f)
+                    except OSError:
+                        continue
+                    if f == vu and taille == taille_prec:   # taille stable : téléchargement terminé
+                        self.after(0, lambda: self._proposer_rangement(filename, name, f))
+                        return
+                    vu, taille_prec = f, taille
+            finally:
+                self._surveillances.discard(filename)
+        threading.Thread(target=_boucle, daemon=True).start()
+
+    def _proposer_rangement(self, filename, name, source):
+        titre = self.tr("Outil trouvé", "Tool found", "Werkzeug gefunden", "Herramienta encontrada", "Strumento trovato")
+        if not messagebox.askyesno(titre, self.tr(
+                f"{name} est dans votre dossier « Téléchargements » :\n{os.path.basename(source)}\n\nLe ranger dans l'appli et le lancer ?",
+                f"{name} is in your “Downloads” folder:\n{os.path.basename(source)}\n\nPut it in place in the app and launch it?",
+                f"{name} liegt in Ihrem Ordner „Downloads“:\n{os.path.basename(source)}\n\nIn der App einräumen und starten?",
+                f"{name} está en su carpeta «Descargas»:\n{os.path.basename(source)}\n\n¿Colocarlo en la aplicación y ejecutarlo?",
+                f"{name} è nella cartella «Download»:\n{os.path.basename(source)}\n\nSistemarlo nell'app e avviarlo?")):
+            return
+        try:
+            chemin = ranger_depuis_telechargements(filename, source)
+        except ArchiveProtegee as ap:
+            journal_fichier(f"[UTILITAIRES] {name} : archive protégée, rangée dans {ap.dossier}")
+            messagebox.showinfo(titre, self.tr(
+                f"L'archive de {name} est protégée par un mot de passe (l'éditeur l'indique sur sa page).\n\nElle a été rangée ici : décompressez-la dans ce même dossier, puis cliquez à nouveau sur le bouton.\n{ap.dossier}",
+                f"The {name} archive is password-protected (the publisher gives it on its page).\n\nIt was put here: extract it into this same folder, then click the button again.\n{ap.dossier}",
+                f"Das Archiv von {name} ist passwortgeschützt (der Hersteller nennt es auf seiner Seite).\n\nEs wurde hier abgelegt: entpacken Sie es in denselben Ordner und klicken Sie erneut auf die Schaltfläche.\n{ap.dossier}",
+                f"El archivo de {name} está protegido con contraseña (el editor la indica en su página).\n\nSe colocó aquí: descomprímalo en esta misma carpeta y vuelva a pulsar el botón.\n{ap.dossier}",
+                f"L'archivio di {name} è protetto da password (l'editore la indica sulla sua pagina).\n\nÈ stato messo qui: estraetelo nella stessa cartella, poi cliccate di nuovo sul pulsante.\n{ap.dossier}"))
+            try:
+                os.startfile(ap.dossier)
+            except Exception:
+                pass
+            return
+        except Exception as e:
+            journal_fichier(f"[UTILITAIRES] rangement de {name} impossible : {e}")
+            messagebox.showerror(titre, str(e))
+            return
+        journal_fichier(f"[UTILITAIRES] {name} rangé depuis Téléchargements : {chemin}")
+        noter_lien(filename, echec=False)
+        self.rafraichir_etat_utilitaires()
+        if chemin:
+            self._executer_utilitaire(chemin, name)
 
     def _telecharger_puis_lancer(self, filename, name, page):
         try:
@@ -8515,18 +10503,29 @@ class AtelierBoosterApp(DiagnosticProMixin, ctk.CTk):
         except Exception as e:
             chemin, err = None, e
 
+        journal_fichier(f"[UTILITAIRES] téléchargement de {name} : " + ("réussi" if chemin else f"échec ({err})"))
+        try:
+            noter_lien(filename, echec=chemin is None)
+        except Exception:
+            pass
+
         def _fin():
             self._utilitaires_en_cours.discard(filename)
             try:
                 self.configure(cursor="")
+                self.widgets_utils[filename][1].configure(state="normal")
             except Exception:
                 pass
+            self.rafraichir_etat_utilitaires()
             if chemin:
-                self.rafraichir_etat_utilitaires()
                 self._executer_utilitaire(chemin, name)
                 return
             titre = self.tr("Téléchargement impossible", "Download failed", "Download fehlgeschlagen",
                             "Descarga imposible", "Download non riuscito")
+            if page and messagebox.askyesno(titre, self.tr(f"Erreur : {err}\n\n", f"Error: {err}\n\n", f"Fehler: {err}\n\n", f"Error: {err}\n\n", f"Errore: {err}\n\n") + self._texte_page_secours(name)):
+                webbrowser.open(page)
+                self._surveiller_telechargements(filename, name)
+            return
             if messagebox.askyesno(titre, self.tr(
                     f"Impossible de télécharger {name} :\n{err}\n\nOuvrir la page officielle pour le télécharger manuellement ?",
                     f"Could not download {name}:\n{err}\n\nOpen the official page to download it manually?",
@@ -10115,6 +12114,15 @@ class AtelierBoosterApp(DiagnosticProMixin, ctk.CTk):
         else:
             sources_to_copy.append((target_path, final_dest))
 
+        # Le plus précieux et le plus léger d'abord : si le disque lâche en pleine copie,
+        # les photos et les documents sont déjà à l'abri.
+        _priorite = {"pictures": 0, "images": 0, "bilder": 0, "imágenes": 0, "immagini": 0,
+                     "documents": 1, "dokumente": 1, "documentos": 1, "documenti": 1,
+                     "desktop": 2, "bureau": 2, "escritorio": 2,
+                     "music": 3, "musique": 3, "musik": 3, "música": 3, "musica": 3,
+                     "videos": 4, "vidéos": 4, "vídeos": 4, "video": 4,
+                     "downloads": 5, "téléchargements": 5, "descargas": 5, "download": 5}
+        sources_to_copy.sort(key=lambda sd: _priorite.get(os.path.basename(sd[0]).lower(), 9))
         if not self.dp_controle_espace_avant_copie(sources_to_copy, dest_path, is_full_disk, drive):
             self.debloquer_boutons_taches_lourdes()
             return
@@ -10154,5 +12162,8 @@ if __name__ == "__main__":
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("LAtelierReset.AtelierPCBoosterPro")
     except Exception:
         pass
+    installer_journal_erreurs()
+    journal_fichier(f"===== Démarrage Atelier PC Booster Pro {APP_VERSION} =====")
     app = AtelierBoosterApp()
+    app.report_callback_exception = _journal_exception
     app.mainloop()

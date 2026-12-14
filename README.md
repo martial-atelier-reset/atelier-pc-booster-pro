@@ -1,4 +1,4 @@
-# Atelier PC Booster Pro — v5.1.0
+# Atelier PC Booster Pro — v5.2.0
 
 Boîte à outils gratuite, portable et tout-en-un pour remettre un PC Windows en forme.
 Disponible en français, anglais, allemand, espagnol et italien.
@@ -10,7 +10,24 @@ comme suspect à cause de son comportement (droits administrateur, modifications
 registre, etc.), alors qu'il ne contient aucun code malveillant. Ce dépôt permet à
 quiconque de vérifier le code par soi-même, ou de le recompiler.
 
-## Fonctionnalités principales
+## Nouveau en v5.2.0 : le mode Simple
+
+Le logiciel s'ouvre désormais sur un écran pensé pour tout le monde :
+
+- **Bilan automatique en lecture seule** : fichiers inutiles (avec le détail), espace disque, santé des disques,
+  mises à jour Windows, programmes au démarrage, intégrité de Windows — avec des feux de couleur.
+- **Maintenance en un clic** : point de restauration, fichiers temporaires, cache des navigateurs, anciennes
+  mises à jour Windows, cache DNS, puis un compte-rendu « avant / après » à enregistrer ou imprimer.
+- **Guide pas à pas** : quand un problème demande un outil du mode Atelier, le logiciel ouvre le bon onglet,
+  fait clignoter le bouton à utiliser et explique chaque étape (réparation de Windows, démarrage chargé,
+  sauvegarde des fichiers quand un disque est en danger).
+- **Partager l'appli** (QR code, réseaux sociaux) et fenêtre des nouveautés lors d'une mise à jour.
+- Onglet 7 : liens de secours quand un éditeur change son site, et rangement automatique des outils
+  téléchargés à la main.
+
+Le mode Atelier (les 9 onglets ci-dessous) reste accessible en un clic.
+
+## Fonctionnalités principales (mode Atelier)
 
 - Optimisation système (nettoyage, réparation SFC/DISM, cache DNS)
 - Informations système complètes

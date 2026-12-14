@@ -36,8 +36,11 @@ assets_arcade\
 ✅ en vert s'il est présent, bouton orange **📥 Télécharger** si le logiciel peut le récupérer
 tout seul, bouton gris **🌐 Page officielle** sinon. Au premier clic, le logiciel télécharge la
 dernière version depuis le site officiel de l'éditeur (après votre accord), la range dans
-`assets_arcade` et la lance. Pour les éditeurs sans lien direct, il ouvre la page officielle et
-indique où placer le fichier. Le nom exact du dossier ou de la version n'a pas d'importance.
+`assets_arcade` et la lance. Pour les éditeurs sans lien direct, il ouvre la page officielle puis
+surveille les dossiers de téléchargement (Windows, Firefox, Chrome, Edge, Brave, Opera) : dès que le
+fichier arrive, il propose de le ranger et de le lancer. Si un lien automatique cesse de fonctionner,
+il bascule de la même façon sur la page officielle. Le nom exact du dossier ou de la version n'a pas
+d'importance.
 
 Pour un exécutable complet dès la compilation, on peut aussi placer les outils à l'avance dans
 `assets_arcade` (colonne « Au premier clic » : 📥 = téléchargement automatique, 🌐 = page officielle) :
